@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
   Archive,
   Bot,
@@ -421,9 +422,9 @@ export default function AdminDashboard() {
 
   if (!token) {
     return (
-      <main className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(14,165,233,.18),transparent_36%),linear-gradient(135deg,#020617,#061826)] px-4 py-16 text-white">
-        <section className="mx-auto max-w-md rounded-[2rem] border border-cyan-400/15 bg-slate-950/72 p-8 shadow-2xl shadow-cyan-950/30 backdrop-blur-2xl">
-          <div className="mb-8 inline-flex rounded-2xl border border-cyan-300/20 bg-cyan-300/10 p-3 text-cyan-200">
+      <main className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(14,165,233,.18),transparent_36%),linear-gradient(135deg,#00100D,#061826)] px-4 py-16 text-white">
+        <section className="mx-auto max-w-md rounded-[2rem] border border-emerald-400/15 bg-slate-950/72 p-8 shadow-2xl shadow-emerald-950/30 backdrop-blur-2xl">
+          <div className="mb-8 inline-flex rounded-2xl border border-emerald-300/20 bg-emerald-300/10 p-3 text-emerald-200">
             <Lock size={24} />
           </div>
           <h1 className="text-3xl font-black tracking-tight">Portfolio Admin</h1>
@@ -431,33 +432,33 @@ export default function AdminDashboard() {
           <form onSubmit={login} className="mt-8 grid gap-4">
             <label className="grid gap-2 text-sm font-bold text-slate-200">
               Email
-              <input value={email} onChange={(event) => setEmail(event.target.value)} type="email" className="rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white outline-none transition focus:border-cyan-300/60 focus:ring-4 focus:ring-cyan-300/10" />
+              <input value={email} onChange={(event) => setEmail(event.target.value)} type="email" className="rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white outline-none transition focus:border-emerald-300/60 focus:ring-4 focus:ring-emerald-300/10" />
             </label>
             <label className="grid gap-2 text-sm font-bold text-slate-200">
               Password
-              <input value={password} onChange={(event) => setPassword(event.target.value)} type="password" className="rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white outline-none transition focus:border-cyan-300/60 focus:ring-4 focus:ring-cyan-300/10" />
+              <input value={password} onChange={(event) => setPassword(event.target.value)} type="password" className="rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white outline-none transition focus:border-emerald-300/60 focus:ring-4 focus:ring-emerald-300/10" />
             </label>
-            <button disabled={loading} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 to-cyan-400 px-5 py-3 font-black text-white shadow-xl shadow-cyan-500/20 transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70">
+            <button disabled={loading} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-400 px-5 py-3 font-black text-white shadow-xl shadow-emerald-500/20 transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70">
               {loading ? <Loader2 className="animate-spin" size={18} /> : <Lock size={18} />} Sign in
             </button>
           </form>
-          {message ? <p className="mt-5 rounded-2xl border border-cyan-300/15 bg-cyan-300/10 p-3 text-sm text-cyan-100">{message}</p> : null}
+          {message ? <p className="mt-5 rounded-2xl border border-emerald-300/15 bg-emerald-300/10 p-3 text-sm text-emerald-100">{message}</p> : null}
         </section>
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-950 dark:bg-[#020617] dark:text-white">
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_10%_0%,rgba(14,165,233,.14),transparent_30%),linear-gradient(180deg,#f8fafc,#eef6ff_48%,#f8fafc)] dark:bg-[radial-gradient(circle_at_10%_0%,rgba(34,211,238,.12),transparent_30%),linear-gradient(180deg,#020617,#061826_48%,#020617)]" />
+    <main className="min-h-screen bg-slate-50 text-slate-950 dark:bg-[#00100D] dark:text-white">
+      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_10%_0%,rgba(14,165,233,.14),transparent_30%),linear-gradient(180deg,#f8fafc,#eef6ff_48%,#f8fafc)] dark:bg-[radial-gradient(circle_at_10%_0%,rgba(34,211,238,.12),transparent_30%),linear-gradient(180deg,#00100D,#061826_48%,#00100D)]" />
       <div className="relative mx-auto grid max-w-7xl gap-6 px-4 py-6 lg:grid-cols-[280px_1fr]">
-        <aside className="rounded-[2rem] border border-sky-200/70 bg-white/85 p-4 shadow-xl shadow-sky-100/80 backdrop-blur-2xl dark:border-cyan-400/15 dark:bg-slate-950/72 dark:shadow-none lg:sticky lg:top-6 lg:h-[calc(100vh-3rem)] lg:overflow-auto">
+        <aside className="rounded-[2rem] border border-emerald-200/70 bg-white/85 p-4 shadow-xl shadow-emerald-100/80 backdrop-blur-2xl dark:border-emerald-400/15 dark:bg-slate-950/72 dark:shadow-none lg:sticky lg:top-6 lg:h-[calc(100vh-3rem)] lg:overflow-auto">
           <div className="flex items-start justify-between gap-3 px-2 py-3">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.28em] text-sky-700 dark:text-cyan-300">CMS</p>
+              <p className="text-xs font-black uppercase tracking-[0.28em] text-emerald-700 dark:text-emerald-300">CMS</p>
               <h1 className="mt-1 text-xl font-black">Portfolio Admin</h1>
             </div>
-            <button onClick={logout} className="rounded-2xl border border-sky-200/80 bg-white/80 p-2 text-slate-600 transition hover:border-sky-400/50 hover:text-sky-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:text-cyan-100" aria-label="Log out">
+            <button onClick={logout} className="rounded-2xl border border-emerald-200/80 bg-white/80 p-2 text-slate-600 transition hover:border-emerald-400/50 hover:text-emerald-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:text-emerald-100" aria-label="Log out">
               <LogOut size={18} />
             </button>
           </div>
@@ -471,8 +472,8 @@ export default function AdminDashboard() {
                   onClick={() => setActiveKey(resource.key)}
                   className={`flex items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm font-bold transition ${
                     active
-                      ? "border border-sky-300/70 bg-sky-100 text-sky-900 shadow-lg shadow-sky-100 dark:border-cyan-300/30 dark:bg-cyan-300/12 dark:text-cyan-100 dark:shadow-none"
-                      : "text-slate-600 hover:bg-sky-50 hover:text-sky-800 dark:text-slate-300 dark:hover:bg-white/[0.05] dark:hover:text-cyan-100"
+                      ? "border border-emerald-300/70 bg-emerald-100 text-emerald-900 shadow-lg shadow-emerald-100 dark:border-emerald-300/30 dark:bg-emerald-300/12 dark:text-emerald-100 dark:shadow-none"
+                      : "text-slate-600 hover:bg-emerald-50 hover:text-emerald-800 dark:text-slate-300 dark:hover:bg-white/[0.05] dark:hover:text-emerald-100"
                   }`}
                 >
                   <Icon size={17} />
@@ -484,36 +485,36 @@ export default function AdminDashboard() {
         </aside>
 
         <section className="grid gap-6">
-          <header className="rounded-[2rem] border border-sky-200/70 bg-white/88 p-6 shadow-xl shadow-sky-100/70 backdrop-blur-2xl dark:border-cyan-400/15 dark:bg-slate-950/70 dark:shadow-none">
+          <header className="rounded-[2rem] border border-emerald-200/70 bg-white/88 p-6 shadow-xl shadow-emerald-100/70 backdrop-blur-2xl dark:border-emerald-400/15 dark:bg-slate-950/70 dark:shadow-none">
             <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.28em] text-sky-700 dark:text-cyan-300">Private dashboard</p>
+                <p className="text-xs font-black uppercase tracking-[0.28em] text-emerald-700 dark:text-emerald-300">Private dashboard</p>
                 <h2 className="mt-2 text-3xl font-black tracking-tight">{activeResource.label}</h2>
                 <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300">{activeResource.description}</p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <button onClick={() => loadRecords(activeKey)} className="inline-flex items-center gap-2 rounded-2xl border border-sky-200/80 bg-white/75 px-4 py-2 text-sm font-black text-slate-700 transition hover:border-sky-400/50 hover:text-sky-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:text-cyan-100">
+                <button onClick={() => loadRecords(activeKey)} className="inline-flex items-center gap-2 rounded-2xl border border-emerald-200/80 bg-white/75 px-4 py-2 text-sm font-black text-slate-700 transition hover:border-emerald-400/50 hover:text-emerald-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:text-emerald-100">
                   <Eye size={16} /> Refresh
                 </button>
                 {!readOnlyResources.includes(activeKey) ? (
-                  <button onClick={startCreate} className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 to-cyan-400 px-4 py-2 text-sm font-black text-white shadow-lg shadow-cyan-500/20 transition hover:-translate-y-0.5">
+                  <button onClick={startCreate} className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-400 px-4 py-2 text-sm font-black text-white shadow-lg shadow-emerald-500/20 transition hover:-translate-y-0.5">
                     <Plus size={16} /> New
                   </button>
                 ) : null}
               </div>
             </div>
-            {message ? <p className="mt-5 rounded-2xl border border-sky-200/80 bg-sky-50 p-3 text-sm font-semibold text-sky-800 dark:border-cyan-300/15 dark:bg-cyan-300/10 dark:text-cyan-100">{message}</p> : null}
+            {message ? <p className="mt-5 rounded-2xl border border-emerald-200/80 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800 dark:border-emerald-300/15 dark:bg-emerald-300/10 dark:text-emerald-100">{message}</p> : null}
           </header>
 
-          <form onSubmit={uploadMedia} className="rounded-[1.5rem] border border-sky-200/70 bg-white/82 p-4 shadow-lg shadow-sky-100/60 backdrop-blur-xl dark:border-cyan-400/12 dark:bg-slate-900/55 dark:shadow-none">
+          <form onSubmit={uploadMedia} className="rounded-[1.5rem] border border-emerald-200/70 bg-white/82 p-4 shadow-lg shadow-emerald-100/60 backdrop-blur-xl dark:border-emerald-400/12 dark:bg-slate-900/55 dark:shadow-none">
             <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
               <div>
                 <p className="font-black">Media upload</p>
                 <p className="text-sm text-slate-600 dark:text-slate-400">Images, PDFs and project assets are stored through Laravel media.</p>
               </div>
               <div className="flex flex-col gap-2 sm:flex-row">
-                <input name="file" type="file" className="max-w-full rounded-2xl border border-sky-200/80 bg-white px-3 py-2 text-sm dark:border-white/10 dark:bg-white/[0.04]" />
-                <button disabled={uploading} className="inline-flex items-center justify-center gap-2 rounded-2xl border border-sky-300/70 bg-sky-100 px-4 py-2 text-sm font-black text-sky-800 transition hover:border-sky-400 dark:border-cyan-300/25 dark:bg-cyan-300/10 dark:text-cyan-100">
+                <input name="file" type="file" className="max-w-full rounded-2xl border border-emerald-200/80 bg-white px-3 py-2 text-sm dark:border-white/10 dark:bg-white/[0.04]" />
+                <button disabled={uploading} className="inline-flex items-center justify-center gap-2 rounded-2xl border border-emerald-300/70 bg-emerald-100 px-4 py-2 text-sm font-black text-emerald-800 transition hover:border-emerald-400 dark:border-emerald-300/25 dark:bg-emerald-300/10 dark:text-emerald-100">
                   {uploading ? <Loader2 className="animate-spin" size={16} /> : <Upload size={16} />} Upload
                 </button>
               </div>
@@ -521,7 +522,7 @@ export default function AdminDashboard() {
           </form>
 
           <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(420px,.82fr)]">
-            <section className="rounded-[2rem] border border-sky-200/70 bg-white/88 p-4 shadow-xl shadow-sky-100/70 backdrop-blur-2xl dark:border-cyan-400/15 dark:bg-slate-950/64 dark:shadow-none">
+            <section className="rounded-[2rem] border border-emerald-200/70 bg-white/88 p-4 shadow-xl shadow-emerald-100/70 backdrop-blur-2xl dark:border-emerald-400/15 dark:bg-slate-950/64 dark:shadow-none">
               {loading ? (
                 <div className="flex min-h-64 items-center justify-center text-slate-500 dark:text-slate-400">
                   <Loader2 className="mr-2 animate-spin" size={18} /> Loading records
@@ -529,7 +530,7 @@ export default function AdminDashboard() {
               ) : records.length ? (
                 <div className="grid gap-3">
                   {records.map((record) => (
-                    <article key={record.id ?? titleFor(record)} className="rounded-2xl border border-sky-200/70 bg-slate-50/80 p-4 transition hover:border-sky-400/50 hover:bg-white dark:border-white/10 dark:bg-white/[0.035] dark:hover:border-cyan-300/25 dark:hover:bg-white/[0.06]">
+                    <article key={record.id ?? titleFor(record)} className="rounded-2xl border border-emerald-200/70 bg-slate-50/80 p-4 transition hover:border-emerald-400/50 hover:bg-white dark:border-white/10 dark:bg-white/[0.035] dark:hover:border-emerald-300/25 dark:hover:bg-white/[0.06]">
                       <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                         <div>
                           <h3 className="font-black">{titleFor(record)}</h3>
@@ -538,7 +539,7 @@ export default function AdminDashboard() {
                           </p>
                         </div>
                         <div className="flex flex-wrap gap-2">
-                          <button onClick={() => startEdit(record)} className="inline-flex items-center gap-1 rounded-full border border-sky-200/80 px-3 py-1.5 text-xs font-black text-sky-800 transition hover:border-sky-400 dark:border-white/10 dark:text-cyan-100" type="button">
+                          <button onClick={() => startEdit(record)} className="inline-flex items-center gap-1 rounded-full border border-emerald-200/80 px-3 py-1.5 text-xs font-black text-emerald-800 transition hover:border-emerald-400 dark:border-white/10 dark:text-emerald-100" type="button">
                             <Pencil size={13} /> Edit
                           </button>
                           {["projects", "blog-posts"].includes(activeKey) ? (
@@ -553,7 +554,8 @@ export default function AdminDashboard() {
                           ) : null}
                           {activeKey === "contact-messages" ? (
                             <>
-                              <button onClick={() => markMessage(record, "read")} className="rounded-full border border-sky-200/80 px-3 py-1.5 text-xs font-black text-sky-800 dark:border-white/10 dark:text-cyan-100" type="button">Read</button>
+                              <Link href="/admin/leads" className="yy-text-link">Open lead pipeline ↗</Link>
+                              <button onClick={() => markMessage(record, "read")} className="rounded-full border border-emerald-200/80 px-3 py-1.5 text-xs font-black text-emerald-800 dark:border-white/10 dark:text-emerald-100" type="button">Read</button>
                               <button onClick={() => markMessage(record, "archive")} className="rounded-full border border-amber-300/70 px-3 py-1.5 text-xs font-black text-amber-700 dark:border-amber-300/25 dark:text-amber-200" type="button">Archive</button>
                             </>
                           ) : null}
@@ -566,19 +568,19 @@ export default function AdminDashboard() {
                   ))}
                 </div>
               ) : (
-                <div className="rounded-2xl border border-dashed border-sky-200/80 p-8 text-center text-sm text-slate-500 dark:border-white/10 dark:text-slate-400">
+                <div className="rounded-2xl border border-dashed border-emerald-200/80 p-8 text-center text-sm text-slate-500 dark:border-white/10 dark:text-slate-400">
                   No records yet. Create one or seed the backend.
                 </div>
               )}
             </section>
 
-            <section className="rounded-[2rem] border border-sky-200/70 bg-white/88 p-5 shadow-xl shadow-sky-100/70 backdrop-blur-2xl dark:border-cyan-400/15 dark:bg-slate-950/64 dark:shadow-none">
+            <section className="rounded-[2rem] border border-emerald-200/70 bg-white/88 p-5 shadow-xl shadow-emerald-100/70 backdrop-blur-2xl dark:border-emerald-400/15 dark:bg-slate-950/64 dark:shadow-none">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <h3 className="font-black">{selected ? `Edit ${titleFor(selected)}` : "JSON editor"}</h3>
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Edit content safely as structured JSON. Extra fields are ignored by Laravel validation.</p>
                 </div>
-                <button onClick={saveRecord} disabled={!editor || saving || readOnlyResources.includes(activeKey)} className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 to-cyan-400 px-4 py-2 text-sm font-black text-white shadow-lg shadow-cyan-500/20 transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50" type="button">
+                <button onClick={saveRecord} disabled={!editor || saving || readOnlyResources.includes(activeKey)} className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-400 px-4 py-2 text-sm font-black text-white shadow-lg shadow-emerald-500/20 transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50" type="button">
                   {saving ? <Loader2 className="animate-spin" size={16} /> : <Save size={16} />} Save
                 </button>
               </div>
@@ -587,7 +589,7 @@ export default function AdminDashboard() {
                 onChange={(event) => setEditor(event.target.value)}
                 placeholder="Select a record or click New."
                 spellCheck={false}
-                className="mt-5 min-h-[520px] w-full rounded-2xl border border-sky-200/80 bg-slate-950 px-4 py-4 font-mono text-xs leading-6 text-cyan-50 outline-none transition focus:border-cyan-300/70 focus:ring-4 focus:ring-cyan-300/10 dark:border-white/10 dark:bg-black/35"
+                className="mt-5 min-h-[520px] w-full rounded-2xl border border-emerald-200/80 bg-slate-950 px-4 py-4 font-mono text-xs leading-6 text-emerald-50 outline-none transition focus:border-emerald-300/70 focus:ring-4 focus:ring-emerald-300/10 dark:border-white/10 dark:bg-black/35"
               />
             </section>
           </div>

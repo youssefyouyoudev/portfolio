@@ -1,0 +1,19 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { Navbar, Brand } from "@/components/layout/Navbar";
+import { copy, Locale, localePath } from "@/lib/consultancy";
+import { profile } from "@/lib/data";
+import { LocaleDocument } from "./Preferences";
+import { getCommercialCopy } from "@/lib/commercial-copy";
+export function Footer({ locale = "en" }: { locale?: Locale }) {
+  const t = copy[locale];
+  return <footer className="yy-footer"><div className="yy-container"><div className="yy-footer-top"><Link href={localePath(locale)}><Brand/></Link><p>{t.footer}</p><a href={`mailto:${profile.email}`}>{profile.email}<ArrowUpRight size={15}/></a></div><div className="yy-footer-bottom"><span>© {new Date().getFullYear()} YoussefYouyou. {t.rights}</span><nav aria-label={t.privacy}><Link href={localePath(locale, "/privacy-policy")}>{t.privacy}</Link><Link href={localePath(locale, "/terms-and-conditions")}>{t.terms}</Link><Link href={localePath(locale, "/cookies")}>{t.cookies}</Link><Link href="/cv">CV</Link></nav></div></div></footer>;
+}
+export async function Frame({ children, locale = "en" }: { children: React.ReactNode; locale?: Locale }) {
+  const content=await getCommercialCopy(locale);
+  return <div className="yy-site" lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}><LocaleDocument locale={locale}/><Navbar locale={locale} content={content}/><main id="main-content">{children}</main><Footer locale={locale}/></div>;
+}
+export function ProjectCTA({ locale = "en" }: { locale?: Locale }) {
+  const t = copy[locale];
+  return <section className="yy-container"><div className="yy-final"><div><p className="yy-eyebrow">{t.strap}</p><h2>{t.finalTitle}<br/><em>{t.finalAccent}</em></h2><p>{t.finalText}</p></div><Link href={localePath(locale, "/start-project")} className="yy-button">{t.estimate}<ArrowUpRight size={18}/></Link></div></section>;
+}

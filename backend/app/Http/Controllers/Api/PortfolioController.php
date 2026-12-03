@@ -8,6 +8,7 @@ use App\Http\Requests\CvDownloadRequest;
 use App\Http\Resources\BlogPostResource;
 use App\Http\Resources\PortfolioResource;
 use App\Http\Resources\ProjectResource;
+use App\Jobs\SendInquiryNotification;
 use App\Models\AboutSection;
 use App\Models\BlogPost;
 use App\Models\Certification;
@@ -26,6 +27,8 @@ use App\Models\Skill;
 use App\Models\Stat;
 use App\Models\Testimonial;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class PortfolioController extends Controller
 {
@@ -146,10 +149,22 @@ class PortfolioController extends Controller
 
     public function contact(ContactRequest $request): JsonResponse
     {
-        ContactMessage::query()->create($request->safe()->merge([
-            'ip_address' => $request->ip(),
-            'user_agent' => substr((string) $request->userAgent(), 0, 1000),
-        ])->all());
+        $data = $request->safe()->except(['privacy_acknowledged', 'website']);
+        $data['privacy_acknowledged_at'] = $request->boolean('privacy_acknowledged') ? now() : null;
+        // No fingerprinting or redundant IP/user-agent storage for new inquiries.
+        $lead = DB::transaction(function () use ($data) {
+            $lead = ContactMessage::query()->create($data);
+            $lead->activities()->create(['type' => 'created', 'details' => ['status' => 'new']]);
+
+            return $lead;
+        });
+        if (config('consultancy.notify')) {
+            try {
+                SendInquiryNotification::dispatch($lead->id);
+            } catch (\Throwable $exception) {
+                Log::warning('Inquiry notification dispatch failed', ['lead_id' => $lead->id]);
+            }
+        }
 
         return response()->json(['message' => 'Message received. I will reply as soon as possible.'], 201);
     }

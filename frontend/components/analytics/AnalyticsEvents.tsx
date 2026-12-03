@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { analyticsEvents, trackEvent } from "@/lib/analytics";
 
 function eventForLink(link: HTMLAnchorElement) {
@@ -17,6 +18,18 @@ function eventForLink(link: HTMLAnchorElement) {
 }
 
 export function AnalyticsEvents() {
+  const pathname = usePathname();
+  useEffect(() => {
+    const view = () => {
+      const path = pathname.replace(/^\/(fr|ar)(?=\/|$)/, "");
+      if (path === "/pricing") trackEvent("pricing_view");
+      else if (path.startsWith("/services/")) trackEvent("service_view", { service: path.split("/")[2] });
+      else if (path.startsWith("/projects/")) trackEvent("case_study_view", { project: path.split("/")[2] });
+    };
+    view();
+    window.addEventListener("yy-consent", view);
+    return () => window.removeEventListener("yy-consent", view);
+  }, [pathname]);
   useEffect(() => {
     const handleClick = (event: MouseEvent) => {
       const target = event.target;
@@ -28,8 +41,8 @@ export function AnalyticsEvents() {
       if (!eventName) return;
 
       trackEvent(eventName, {
-        link_url: link.href,
-        link_text: (link.textContent ?? "").trim().slice(0, 100),
+        // Never transmit mailto addresses, query strings or free-form text.
+        destination: link.protocol === "mailto:" ? "email" : new URL(link.href).pathname,
       });
     };
 

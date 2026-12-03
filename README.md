@@ -8,14 +8,7 @@ Production-minded full-stack portfolio for `youssefyouyou.com`.
 
 The public site has no promoted admin links. Admin access is available at `/admin` and authenticates against the Laravel `/api/admin/login` endpoint.
 
-Seeded first admin:
-
-```text
-Email: contact@youssefyouyou.com
-Password: ChangeThisStrongPassword!2026
-```
-
-Change that password immediately after deployment.
+For a new local setup, set `ADMIN_INITIAL_PASSWORD` securely before seeding. Existing admin passwords are preserved. Never use a published shared password. Do not seed production content during a release.
 
 Run backend:
 
@@ -41,7 +34,6 @@ Production backend:
 cd backend
 composer install --optimize-autoloader --no-dev
 php artisan migrate --force
-php artisan db:seed --force
 php artisan storage:link
 php artisan config:cache
 php artisan route:cache
@@ -58,3 +50,5 @@ npm run start
 ```
 
 Main docs: `DEPLOYMENT.md`.
+
+Consultancy rebrand: `docs/rebrand/`. Review `09-PRODUCTION-DEPLOYMENT.md` before releasing this branch. Browser checks: run the frontend production server on port 3100, then `npx playwright test`. Backend checks: `php artisan test` (in-memory SQLite, array mailer).

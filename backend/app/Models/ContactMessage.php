@@ -13,10 +13,18 @@ class ContactMessage extends Model
         'name', 'email', 'company', 'country_city', 'business_goal', 'current_problem',
         'project_type', 'budget_range', 'timeline', 'preferred_contact_method',
         'contact_as', 'engagement_type', 'message', 'ip_address', 'user_agent', 'read_at', 'archived_at',
+        'inquiry_kind', 'preferred_language', 'phone', 'website_url', 'current_tools',
+        'privacy_acknowledged_at', 'attribution', 'estimate_summary', 'status', 'private_notes',
+        'follow_up_at', 'estimated_value', 'currency', 'lost_reason',
     ];
 
     protected function casts(): array
     {
-        return ['read_at' => 'datetime', 'archived_at' => 'datetime'];
+        return ['read_at' => 'datetime', 'archived_at' => 'datetime', 'privacy_acknowledged_at' => 'datetime', 'follow_up_at' => 'datetime', 'attribution' => 'array', 'estimated_value' => 'decimal:2'];
+    }
+
+    public function activities()
+    {
+        return $this->hasMany(LeadActivity::class);
     }
 }

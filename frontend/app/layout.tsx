@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import { Geist, Geist_Mono, Manrope, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { ConsentAnalytics } from "@/components/analytics/ConsentAnalytics";
 import { AnalyticsEvents } from "@/components/analytics/AnalyticsEvents";
-import { ChatWidget } from "@/components/chatbot/ChatWidget";
+import { LazyChat } from "@/components/chatbot/LazyChat";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { profile } from "@/lib/data";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
+import "./consultancy.css";
 
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
-const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-const plausibleDomain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
+const heading = Manrope({ variable: "--font-heading", subsets: ["latin"], display: "swap" });
+const arabic = IBM_Plex_Sans_Arabic({ variable: "--font-arabic", subsets: ["arabic"], weight: ["400", "500", "600", "700"], display: "swap" });
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,13 +27,13 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Full-Stack Developer in Morocco | Laravel, React & Next.js",
+    default: "YoussefYouyou | Independent Software & AI Consultancy",
     // Individual routes provide already-branded absolute titles where needed.
     template: "%s",
   },
   description:
     "Youssef Youyou builds Laravel, React and Next.js business systems: APIs, dashboards, SaaS foundations and workflow automation for Morocco and remote clients.",
-  applicationName: "Youssef Youyou Portfolio",
+  applicationName: "YoussefYouyou Software Consultancy",
   authors: [{ name: "Youssef Youyou", url: siteUrl }],
   creator: "Youssef Youyou",
   publisher: "Youssef Youyou",
@@ -106,11 +106,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${heading.variable} ${arabic.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        {plausibleDomain ? <Script defer data-domain={plausibleDomain} src="https://plausible.io/js/script.js" strategy="afterInteractive" /> : null}
         <JsonLd data={[
           {
             "@context": "https://schema.org",
@@ -147,10 +146,10 @@ export default function RootLayout({
         ]} />
         <ThemeProvider>
           {children}
-          <ChatWidget />
+          <LazyChat />
         </ThemeProvider>
         <AnalyticsEvents />
-        {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
+        <ConsentAnalytics />
       </body>
     </html>
   );

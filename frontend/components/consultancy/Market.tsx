@@ -1,0 +1,11 @@
+"use client";
+import { useSyncExternalStore } from "react";
+import { Currency } from "@/lib/price-books";
+import { Locale } from "@/lib/consultancy";
+const subscribe=(cb:()=>void)=>{window.addEventListener("yy-market",cb);window.addEventListener("storage",cb);return()=>{window.removeEventListener("yy-market",cb);window.removeEventListener("storage",cb);};};
+const snapshot=():Currency=>{const value=localStorage.getItem("yy-market");return value==="USD"||value==="EUR"?value:"MAD";};
+export function useMarket():[Currency,(value:Currency)=>void]{
+ const currency=useSyncExternalStore(subscribe,snapshot,()=>"MAD" as Currency);
+ return [currency,value=>{localStorage.setItem("yy-market",value);window.dispatchEvent(new Event("yy-market"));}];
+}
+export function MarketPicker({locale}:{locale:Locale}){const[currency,setCurrency]=useMarket();return <select aria-label={locale==="fr"?"Marché et devise":locale==="ar"?"السوق والعملة":"Market and currency"} value={currency} onChange={e=>setCurrency(e.target.value as Currency)}>{["MAD","USD","EUR"].map(c=><option key={c}>{c}</option>)}</select>;}

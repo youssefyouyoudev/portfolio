@@ -40,7 +40,7 @@ function FloatingBadge({ label, className, delay }: { label: string; className: 
       animate={reduceMotion ? { opacity: 1 } : { y: [0, -16, 0], rotate: [-1, 2, -1], opacity: 1 }}
       transition={reduceMotion ? { duration: 0.2 } : { duration: 5.8, repeat: Infinity, ease: "easeInOut", delay }}
     >
-      <div className="rounded-3xl border border-white/70 bg-white/76 px-4 py-2 text-sm font-black text-slate-900 shadow-[0_18px_45px_rgba(108,99,255,.16),inset_0_1px_0_rgba(255,255,255,.75)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.08] dark:text-white">
+      <div className="rounded-3xl border border-white/70 bg-white/76 px-4 py-2 text-sm font-black text-slate-900 shadow-[0_18px_45px_rgba(2,75,51,.16),inset_0_1px_0_rgba(255,255,255,.75)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.08] dark:text-white">
         {label}
       </div>
     </motion.div>
@@ -71,23 +71,23 @@ export function Hero() {
         mouseX.set(0);
         mouseY.set(0);
       }}
-      className="relative isolate min-h-[calc(100vh-72px)] overflow-hidden bg-[#FAFAFC] dark:bg-[#0F172A]"
+      className="relative isolate min-h-[calc(100vh-72px)] overflow-hidden bg-[#FCFAF8] dark:bg-[#00100D]"
     >
       <motion.div
         aria-hidden="true"
-        className="absolute -left-28 top-20 -z-10 h-80 w-80 rounded-full bg-[#6C63FF]/22 blur-3xl"
+        className="absolute -left-28 top-20 -z-10 h-80 w-80 rounded-full bg-[#024B33]/22 blur-3xl"
         animate={reduceMotion ? undefined : { x: [0, 28, 0], y: [0, -18, 0], scale: [1, 1.08, 1] }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
         aria-hidden="true"
-        className="absolute -right-24 top-24 -z-10 h-96 w-96 rounded-full bg-[#F43F8E]/18 blur-3xl"
+        className="absolute -right-24 top-24 -z-10 h-96 w-96 rounded-full bg-[#C69540]/18 blur-3xl"
         animate={reduceMotion ? undefined : { x: [0, -26, 0], y: [0, 22, 0], scale: [1, 1.1, 1] }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
       />
       <motion.div
         aria-hidden="true"
-        className="absolute bottom-0 left-1/3 -z-10 h-72 w-72 rounded-full bg-[#8B5CF6]/16 blur-3xl"
+        className="absolute bottom-0 left-1/3 -z-10 h-72 w-72 rounded-full bg-[#109D6E]/16 blur-3xl"
         animate={reduceMotion ? undefined : { x: [0, 22, 0], y: [0, -18, 0] }}
         transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
       />
@@ -97,13 +97,13 @@ export function Hero() {
           <motion.div
             variants={fadeUp}
             transition={{ duration: 0.55 }}
-            className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/70 bg-white/76 px-4 py-2 text-sm font-bold text-[#6C63FF] shadow-[0_16px_45px_rgba(108,99,255,.12)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.08] dark:text-violet-100"
+            className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/70 bg-white/76 px-4 py-2 text-sm font-bold text-[#024B33] shadow-[0_16px_45px_rgba(2,75,51,.12)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.08] dark:text-emerald-100"
           >
             <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_18px_rgba(16,185,129,.8)]" />
             <span className="truncate sm:whitespace-normal">{profile.availability}</span>
           </motion.div>
 
-          <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="mt-8 text-sm font-black uppercase tracking-[0.24em] text-[#8B5CF6] dark:text-violet-200">
+          <motion.p variants={fadeUp} transition={{ duration: 0.6 }} className="mt-8 text-sm font-black uppercase tracking-[0.24em] text-[#109D6E] dark:text-emerald-200">
             {profile.name}
           </motion.p>
 
@@ -147,7 +147,7 @@ export function Hero() {
           <motion.div variants={fadeUp} transition={{ duration: 0.6 }} className="mt-5 flex flex-wrap gap-2 text-sm text-slate-600 dark:text-slate-400">
             {trustItems.map((item) => (
               <span key={item} className="inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-white/70 px-3 py-1.5 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.06]">
-                <CheckCircle2 size={14} className="text-[#6C63FF] dark:text-violet-200" />
+                <CheckCircle2 size={14} className="text-[#024B33] dark:text-emerald-200" />
                 {item}
               </span>
             ))}
@@ -155,7 +155,7 @@ export function Hero() {
 
           <motion.div variants={fadeUp} transition={{ duration: 0.6 }} className="mt-7 flex max-w-full flex-wrap gap-4 text-sm text-slate-600 dark:text-slate-400">
             <span className="inline-flex items-center gap-2">
-              <MapPin size={16} className="text-[#F43F8E]" />
+              <MapPin size={16} className="text-[#C69540]" />
               {profile.location}
             </span>
           </motion.div>
@@ -170,14 +170,14 @@ export function Hero() {
         </motion.div>
 
         <motion.div style={reduceMotion ? undefined : { rotateX: cardRotateX, rotateY: cardRotateY }} className="relative z-10 mx-auto w-full max-w-[720px] [transform-style:preserve-3d]">
-          <div className="absolute inset-8 rounded-[3rem] bg-gradient-to-br from-[#6C63FF]/24 via-[#8B5CF6]/18 to-[#F43F8E]/24 blur-3xl" />
+          <div className="absolute inset-8 rounded-[3rem] bg-gradient-to-br from-[#024B33]/24 via-[#109D6E]/18 to-[#C69540]/24 blur-3xl" />
           <motion.div
             style={reduceMotion ? undefined : { x: imageX, y: imageY }}
             animate={reduceMotion ? undefined : { y: [0, -10, 0] }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className="relative overflow-hidden rounded-[2.5rem] border border-white/70 bg-white/55 p-3 shadow-[0_30px_100px_rgba(108,99,255,.22),inset_0_1px_0_rgba(255,255,255,.8)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.06]"
+            className="relative overflow-hidden rounded-[2.5rem] border border-white/70 bg-white/55 p-3 shadow-[0_30px_100px_rgba(2,75,51,.22),inset_0_1px_0_rgba(255,255,255,.8)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.06]"
           >
-            <div className="relative aspect-[1.12/1] overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#6C63FF] via-[#5361ee] to-[#8B5CF6]">
+            <div className="relative aspect-[1.12/1] overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#024B33] via-[#5361ee] to-[#109D6E]">
               <Image
                 src="/images/hero-character.png"
                 alt="3D clay developer illustration working on a laptop"
@@ -195,16 +195,16 @@ export function Hero() {
           ))}
 
           <motion.div
-            className="absolute -bottom-6 left-1/2 hidden w-[84%] -translate-x-1/2 rounded-[2rem] border border-white/70 bg-white/80 p-4 shadow-[0_24px_70px_rgba(17,24,39,.14)] backdrop-blur-2xl dark:border-white/10 dark:bg-[#0F172A]/78 sm:block"
+            className="absolute -bottom-6 left-1/2 hidden w-[84%] -translate-x-1/2 rounded-[2rem] border border-white/70 bg-white/80 p-4 shadow-[0_24px_70px_rgba(17,24,39,.14)] backdrop-blur-2xl dark:border-white/10 dark:bg-[#00100D]/78 sm:block"
             animate={reduceMotion ? undefined : { y: [0, -8, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.35 }}
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-[#8B5CF6] dark:text-violet-200">Now building</p>
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-[#109D6E] dark:text-emerald-200">Now building</p>
                 <p className="mt-1 text-sm font-bold text-slate-800 dark:text-white">Laravel APIs, Next.js interfaces, dashboards, and automation systems.</p>
               </div>
-              <div className="rounded-full bg-gradient-to-r from-[#6C63FF] to-[#F43F8E] px-4 py-2 text-xs font-black text-white shadow-lg shadow-pink-500/20">
+              <div className="rounded-full bg-gradient-to-r from-[#024B33] to-[#C69540] px-4 py-2 text-xs font-black text-white shadow-lg shadow-emerald-500/20">
                 Production-ready
               </div>
             </div>

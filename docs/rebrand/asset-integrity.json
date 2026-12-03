@@ -1,0 +1,17 @@
+[
+  {
+    "file": "public/brand/yy-ribbon-light.png",
+    "identical": true,
+    "sha256": "f2dc7fc2291c017226848367e893eec0e0256ef8452d4e431d004988777d1897"
+  },
+  {
+    "file": "public/brand/yy-ribbon-dark.png",
+    "identical": true,
+    "sha256": "1204db2aac632886bbdebdad827e11709883cbf03e5f626412171cca0cf8bcd0"
+  },
+  {
+    "file": "public/brand/founder-original.png",
+    "identical": true,
+    "sha256": "7940931e1e863776ba33cbaa2fb835b51012714575c1e2c1964225567fdf384b"
+  }
+]

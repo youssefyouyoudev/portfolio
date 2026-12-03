@@ -108,7 +108,7 @@ const enhancements: Record<string, Partial<PortfolioProject>> = {
     specificLine: "A Laravel REST API and React/Vite ERP dashboard organized around company-scoped HR, inventory, finance and collaboration workflows.",
     demoLabel: "Private",
     codeLabel: "Private repo",
-    liveUrl: "https://erplus.youssefyouyou.com/",
+    liveUrl: "https://erplus.ma/",
     nextImprovements: ["Continue release-gate verification", "Expand audit visibility where needed", "Refine reporting and notification rules", "Document operational rollout boundaries"],
   },
   "digital-archiving-system": {

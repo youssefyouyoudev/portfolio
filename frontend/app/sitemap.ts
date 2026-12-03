@@ -4,6 +4,7 @@ import { authorityPageSlugs } from "@/lib/authority-content";
 import { locationPageSlugs } from "@/lib/location-content";
 import { servicePageSlugs } from "@/lib/service-content";
 import { siteUrl } from "@/lib/site";
+import { commercialServices, localePath } from "@/lib/consultancy";
 
 const contentLastModified = new Date("2026-07-09T00:00:00.000Z");
 
@@ -36,6 +37,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticPages,
+    ...["solutions","start-project","free-website-audit","for-agencies","morocco","international","how-we-work","faq","project-estimate"].map(path=>({url:`${siteUrl}/${path}`,lastModified:new Date("2026-12-03"),priority:0.7})),
+    ...commercialServices.map(s=>({url:`${siteUrl}/services/${s.slug}`,lastModified:new Date("2026-12-03"),priority:0.8})),
+    ...(["fr","ar"] as const).flatMap(locale=>["","services","solutions","projects","pricing","about","blog","contact","start-project","free-website-audit","for-agencies","morocco","international","how-we-work","faq","project-estimate",...commercialServices.map(s=>`services/${s.slug}`),...['erplus','youssef-control','rifitv'].map(s=>`projects/${s}`)].map(path=>({url:`${siteUrl}${localePath(locale,path?`/${path}`:"")}`,lastModified:new Date("2026-12-03"),priority:path?0.7:0.9}))),
     ...authorityPageSlugs
       .filter((slug) => !["hire-laravel-react-developer"].includes(slug))
       .map((slug) => ({

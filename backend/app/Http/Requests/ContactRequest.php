@@ -16,7 +16,7 @@ class ContactRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:120'],
-            'email' => ['required', 'email:rfc,dns', 'max:160'],
+            'email' => ['required', 'email:rfc', 'max:160'],
             'company' => ['nullable', 'string', 'max:160'],
             'country_city' => ['nullable', 'string', 'max:160'],
             'business_goal' => ['nullable', 'string', 'max:220'],
@@ -29,6 +29,33 @@ class ContactRequest extends FormRequest
             'engagement_type' => ['nullable', Rule::in(['Freelance project', 'Remote job', 'Part-time contract', 'Consultation', 'Maintenance/fix', 'Long-term collaboration'])],
             'message' => ['required', 'string', 'min:20', 'max:3000'],
             'website' => ['nullable', 'prohibited'],
+            // Legacy contact clients remain valid. New commercial inquiries require acknowledgement.
+            'inquiry_kind' => ['sometimes', Rule::in(['project', 'audit', 'automation', 'agency'])],
+            'privacy_acknowledged' => $this->has('inquiry_kind') ? ['required', 'accepted'] : ['sometimes', 'accepted'],
+            'preferred_language' => ['sometimes', Rule::in(['en', 'fr', 'ar'])],
+            'phone' => ['nullable', 'string', 'max:40'],
+            'website_url' => ['nullable', 'required_if:inquiry_kind,audit', 'url:http,https', 'max:500'],
+            'current_tools' => ['nullable', 'string', 'max:160'],
+            'estimate_summary' => ['nullable', 'string', 'max:3000'],
+            'attribution' => ['nullable', 'array:landing_page,referrer,utm_source,utm_medium,utm_campaign,utm_content,utm_term'],
+            'attribution.landing_page' => ['nullable', 'string', 'max:500', 'starts_with:/'],
+            'attribution.referrer' => ['nullable', 'url:http,https', 'max:500'],
+            'attribution.utm_source' => ['nullable', 'string', 'max:160'],
+            'attribution.utm_medium' => ['nullable', 'string', 'max:160'],
+            'attribution.utm_campaign' => ['nullable', 'string', 'max:160'],
+            'attribution.utm_content' => ['nullable', 'string', 'max:160'],
+            'attribution.utm_term' => ['nullable', 'string', 'max:160'],
         ];
+    }
+
+    public function messages(): array
+    {
+        $language = $this->input('preferred_language', $this->header('Accept-Language', 'en'));
+
+        return match ($language) {
+            'fr' => ['required' => 'Ce champ est obligatoire.', 'email' => 'Saisissez une adresse e-mail valide.', 'min' => 'Le texte est trop court.', 'max' => 'La valeur est trop longue.', 'accepted' => 'Veuillez accepter la notice de confidentialité.', 'in' => 'Choisissez une option valide.', 'url' => 'Saisissez une URL HTTP ou HTTPS valide.'],
+            'ar' => ['required' => 'هذا الحقل مطلوب.', 'email' => 'أدخل بريدًا إلكترونيًا صحيحًا.', 'min' => 'النص قصير جدًا.', 'max' => 'القيمة طويلة جدًا.', 'accepted' => 'يرجى الموافقة على إشعار الخصوصية.', 'in' => 'اختر قيمة صحيحة.', 'url' => 'أدخل رابط HTTP أو HTTPS صحيحًا.'],
+            default => [],
+        };
     }
 }

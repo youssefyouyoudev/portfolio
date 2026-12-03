@@ -1,170 +1,47 @@
 "use client";
-
-import { useEffect, useRef, useState } from "react";
-import { GitBranch, Mail, Network, Send } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
-import { ClayIcon } from "@/components/ui/ClayIcon";
+import { useRef, useState } from "react";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, Send } from "lucide-react";
+import { Locale, localePath } from "@/lib/consultancy";
 import { trackEvent } from "@/lib/analytics";
-import { profile } from "@/lib/data";
-
-const projectTypes = ["Landing Page — 1,000 DH", "Local Business Presence — 2,500 DH+", "Business Website — 4,500 DH+", "Dashboard / Internal Tool — 5,000 DH+", "SaaS MVP — 15,000 DH+", "SEO/GEO — 1,500 DH/month+", "Existing Project Fix", "Other"];
-const budgets = ["Up to 2,500 DH", "2,500–5,000 DH", "5,000–15,000 DH", "15,000 DH+", "Not sure yet"];
-const timelines = ["As soon as possible", "This month", "1-3 months", "Flexible / planning phase"];
-const contactMethods = ["Email", "WhatsApp on request", "Google Meet", "Phone call if needed"];
-const contactAsOptions = ["Business owner", "Agency", "Recruiter", "Startup founder", "Developer/team", "Other"];
-const engagementTypes = ["Freelance project", "Remote job", "Part-time contract", "Consultation", "Maintenance/fix", "Long-term collaboration"];
-const draftKey = "youssef-contact-form-draft";
-
-type ContactControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-
-function FieldLabel({ children, required = false }: { children: React.ReactNode; required?: boolean }) {
-  return (
-    <span>
-      {children} <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">{required ? "(required)" : "(optional)"}</span>
-    </span>
-  );
-}
-
-export function ContactForm() {
-  const formRef = useRef<HTMLFormElement>(null);
-  const reduceMotion = useReducedMotion();
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [messageLength, setMessageLength] = useState(0);
-
-  useEffect(() => {
-    const form = formRef.current;
-    if (!form) return;
-
+const formCopy = {
+  en: { steps:["Your project", "Scope & timing", "Contact details"], service:"What do you need?", description:"What would you like to build or improve?", budget:"Estimated budget", timeline:"Desired timeline", country:"Country or market", url:"Existing website (optional)", name:"Full name", email:"Email address", company:"Company (optional)", phone:"Phone (optional)", method:"Preferred contact method", language:"Preferred language", privacy:"I have read the privacy notice and agree to be contacted about this inquiry.", next:"Continue", back:"Back", send:"Send inquiry", sending:"Sending…", success:"Thank you. Your inquiry has been saved. I’ll review it and respond personally.", error:"Your inquiry could not be sent. Please check the highlighted fields and try again, or email contact@youssefyouyou.com.", required:"Required fields are marked *.", optional:"Not sure yet", timelines:["Not sure yet", "As soon as practical", "Within 1–3 months", "Flexible"], methods:["Email", "Video call", "Phone"], validation:"Please check the information in this step.", review:"A preliminary website review covers usability, messaging, basic SEO and contact experience. It is not a security audit or comprehensive SEO analysis." },
+  fr: { steps:["Votre projet", "Périmètre & délai", "Vos coordonnées"], service:"Quel est votre besoin ?", description:"Que souhaitez-vous créer ou améliorer ?", budget:"Budget estimé", timeline:"Délai souhaité", country:"Pays ou marché", url:"Site existant (facultatif)", name:"Nom complet", email:"Adresse e-mail", company:"Entreprise (facultatif)", phone:"Téléphone (facultatif)", method:"Contact préféré", language:"Langue préférée", privacy:"J’ai lu la notice de confidentialité et j’accepte d’être contacté au sujet de cette demande.", next:"Continuer", back:"Retour", send:"Envoyer ma demande", sending:"Envoi…", success:"Merci. Votre demande a été enregistrée. Je l’étudierai et vous répondrai personnellement.", error:"La demande n’a pas pu être envoyée. Vérifiez les champs et réessayez, ou écrivez à contact@youssefyouyou.com.", required:"Les champs obligatoires sont marqués *.", optional:"Je ne sais pas encore", timelines:["Je ne sais pas encore", "Dès que possible", "Sous 1 à 3 mois", "Flexible"], methods:["E-mail", "Visioconférence", "Téléphone"], validation:"Veuillez vérifier les informations de cette étape.", review:"La revue préliminaire couvre l’ergonomie, le message, les bases SEO et le contact. Ce n’est ni un audit de sécurité ni une analyse SEO complète." },
+  ar: { steps:["مشروعك", "النطاق والموعد", "معلومات التواصل"], service:"ما الذي تحتاجه؟", description:"ما الذي تريد بناءه أو تحسينه؟", budget:"الميزانية التقديرية", timeline:"الموعد المطلوب", country:"البلد أو السوق", url:"الموقع الحالي (اختياري)", name:"الاسم الكامل", email:"البريد الإلكتروني", company:"الشركة (اختياري)", phone:"الهاتف (اختياري)", method:"طريقة التواصل المفضلة", language:"اللغة المفضلة", privacy:"قرأت إشعار الخصوصية وأوافق على التواصل معي بشأن هذا الاستفسار.", next:"متابعة", back:"رجوع", send:"إرسال الاستفسار", sending:"جارٍ الإرسال…", success:"شكرًا. تم حفظ استفسارك. سأراجعه وأرد عليك شخصيًا.", error:"تعذر إرسال الاستفسار. راجع الحقول وحاول مجددًا أو راسل contact@youssefyouyou.com.", required:"الحقول المطلوبة تحمل علامة *.", optional:"لست متأكدًا بعد", timelines:["لست متأكدًا بعد", "في أقرب وقت عملي", "خلال شهر إلى ثلاثة", "مرن"], methods:["البريد الإلكتروني", "مكالمة فيديو", "الهاتف"], validation:"يرجى مراجعة معلومات هذه الخطوة.", review:"تشمل المراجعة الأولية سهولة الاستخدام والرسالة وأساسيات البحث والتواصل. ليست تدقيقًا أمنيًا أو تحليلًا شاملًا لمحركات البحث." },
+};
+const types = ["B2B website", "E-commerce", "Internal tool", "Automation", "SaaS", "API integration", "Other"];
+const labels = { en:["Business website", "E-commerce", "Custom software / internal tool", "AI / business automation", "SaaS / product", "API integration / modernization", "Agency support / other"], fr:["Site professionnel", "E-commerce", "Logiciel métier / outil interne", "IA / automatisation", "SaaS / produit", "API / modernisation", "Support agence / autre"], ar:["موقع أعمال", "تجارة إلكترونية", "برمجيات مخصصة / أداة داخلية", "ذكاء اصطناعي / أتمتة", "SaaS / منتج", "API / تحديث", "دعم وكالة / غير ذلك"] };
+export function ContactForm({ locale = "en", kind = "project", service = "", estimate = "" }: { locale?: Locale; kind?: "project" | "audit" | "automation" | "agency"; service?: string; estimate?: string }) {
+  const t = formCopy[locale], formRef = useRef<HTMLFormElement>(null), heading = useRef<HTMLHeadingElement>(null);
+  const started = useRef(false);
+  const [step,setStep] = useState(0), [status,setStatus] = useState("idle"), [error,setError] = useState(""), [fieldErrors,setFieldErrors] = useState<Record<string,string[]>>({});
+  const [values,setValues] = useState<Record<string,FormDataEntryValue>>({ project_type:service || (kind === "automation" ? "Automation" : "Other"), budget_range:"Not sure yet", preferred_language:locale });
+  function save() { const next={...values,...(formRef.current?Object.fromEntries(new FormData(formRef.current).entries()):{})}; setValues(next); return next; }
+  function move(next:number) { save(); setStep(next); setError(""); requestAnimationFrame(() => heading.current?.focus()); }
+  async function submit(event:React.FormEvent<HTMLFormElement>) {
+    event.preventDefault(); const submission=save();
+    if(step<2) { if(!started.current){trackEvent("inquiry_started", { kind });started.current=true;} move(step+1); return; }
+    setStatus("loading"); setError(""); setFieldErrors({});
+    const params = new URLSearchParams(window.location.search);
+    const attribution:Record<string,string> = { landing_page: window.location.pathname, referrer: document.referrer ? new URL(document.referrer).origin : "" };
+    for (const key of ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"]) attribution[key] = (params.get(key) ?? "").slice(0,160);
     try {
-      const saved = localStorage.getItem(draftKey);
-      if (!saved) return;
-      const draft = JSON.parse(saved) as Record<string, string>;
-      Array.from(form.elements).forEach((element) => {
-        const control = element as ContactControl;
-        if (!control.name || control.name === "website" || !(control.name in draft)) return;
-        control.value = draft[control.name] ?? "";
-      });
-      queueMicrotask(() => setMessageLength(String(draft.message ?? "").length));
-    } catch {
-      localStorage.removeItem(draftKey);
-    }
-  }, []);
-
-  function saveDraft() {
-    const form = formRef.current;
-    if (!form) return;
-    const body = Object.fromEntries(new FormData(form).entries()) as Record<string, FormDataEntryValue>;
-    delete body.website;
-    const message = String(body.message ?? "");
-    setMessageLength(message.length);
-    localStorage.setItem(draftKey, JSON.stringify(body));
-  }
-
-  async function submit(formData: FormData) {
-    setStatus("loading");
-    try {
-      const body = Object.fromEntries(formData.entries());
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "https://api.youssefyouyou.com"}/api/contact`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(body),
-      });
-
-      if (response.ok) {
-        setStatus("success");
-        localStorage.removeItem(draftKey);
-        formRef.current?.reset();
-        setMessageLength(0);
-        trackEvent("contact_form_submit", { project_type: String(body.project_type ?? "unknown") });
-      } else {
-        setStatus("error");
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "https://api.youssefyouyou.com"}/api/contact`, { method:"POST", headers:{"Content-Type":"application/json",Accept:"application/json","Accept-Language":locale}, body:JSON.stringify({...submission,inquiry_kind:kind,privacy_acknowledged:true,attribution,estimate_summary:estimate || null}) });
+      if(!response.ok) {
+        const data = await response.json().catch(()=>({}));
+        if(data.errors) { setFieldErrors(data.errors); const names=Object.keys(data.errors); const first=names.some(x=>["project_type","message","website_url"].includes(x))?0:names.some(x=>["budget_range","timeline","country_city"].includes(x))?1:2; setStep(first); }
+        throw new Error("submission_failed");
       }
-    } catch {
-      setStatus("error");
-    }
+      setStatus("success"); trackEvent(kind === "audit" ? "audit_requested" : kind === "agency" ? "agency_inquiry_submitted" : "inquiry_submitted", { kind, service:String(submission.project_type) });
+    } catch { setStatus("error"); setError(t.error); }
   }
-
-  return (
-    <motion.form
-      ref={formRef}
-      action={submit}
-      onChange={saveDraft}
-      whileHover={reduceMotion ? undefined : { y: -4 }}
-      className="relative grid gap-5 overflow-hidden rounded-[2.25rem] border border-white/70 bg-white/82 p-5 shadow-[0_28px_90px_rgba(108,99,255,.16),inset_0_1px_0_rgba(255,255,255,.86)] backdrop-blur-2xl dark:border-white/10 dark:bg-white/[0.07] dark:shadow-[0_24px_80px_rgba(2,8,23,.38)] md:p-7"
-    >
-      <div className="pointer-events-none absolute -right-20 -top-20 h-52 w-52 rounded-full bg-[#F43F8E]/18 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 left-8 h-56 w-56 rounded-full bg-[#6C63FF]/14 blur-3xl" />
-      <div className="relative rounded-3xl border border-white/70 bg-gradient-to-br from-violet-50/92 to-pink-50/88 p-4 dark:border-white/10 dark:from-violet-300/[0.1] dark:to-pink-300/[0.07]">
-        <ClayIcon icon={Mail} tone="accent" className="mb-4" />
-        <h3 className="font-bold text-slate-950 dark:text-cyan-100">Request a practical project estimate</h3>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Tell me the business problem, not only the technology. I reply with realistic scope, no spam and a project-focused next step.</p>
-      </div>
-
-      <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-
-      <fieldset className="relative grid gap-4 rounded-3xl border border-white/70 bg-white/42 p-4 dark:border-white/10 dark:bg-white/[0.03]">
-        <legend className="px-2 text-xs font-black uppercase tracking-[0.24em] text-[#8B5CF6] dark:text-violet-200">1. Contact info</legend>
-        <div className="grid gap-4 md:grid-cols-2">
-          <label className="grid gap-2 text-sm font-medium text-slate-700 dark:text-slate-200"><FieldLabel required>Name</FieldLabel><input required name="name" placeholder="Your name" className="field min-h-11" /></label>
-          <label className="grid gap-2 text-sm font-medium text-slate-700 dark:text-slate-200"><FieldLabel required>Email</FieldLabel><input required type="email" name="email" placeholder="you@company.com" className="field min-h-11" /></label>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2">
-          <label className="grid gap-2 text-sm font-medium text-slate-700 dark:text-slate-200"><FieldLabel>Company or project name</FieldLabel><input name="company" placeholder="Useful for B2B projects" className="field min-h-11" /></label>
-          <label className="grid gap-2 text-sm font-medium text-slate-700 dark:text-slate-200"><FieldLabel>Country / city</FieldLabel><input name="country_city" placeholder="Example: Nador, Morocco" className="field min-h-11" /></label>
-        </div>
-      </fieldset>
-
-      <fieldset className="relative grid gap-4 rounded-3xl border border-white/70 bg-white/42 p-4 dark:border-white/10 dark:bg-white/[0.03]">
-        <legend className="px-2 text-xs font-black uppercase tracking-[0.24em] text-[#8B5CF6] dark:text-violet-200">2. Project need</legend>
-        <label className="grid gap-2 text-sm font-medium text-slate-700 dark:text-slate-200"><FieldLabel required>Business goal</FieldLabel><input required name="business_goal" placeholder="Example: replace manual tracking with a dashboard" className="field min-h-11" /></label>
-        <label className="grid gap-2 text-sm font-medium text-slate-700 dark:text-slate-200"><FieldLabel>Current problem</FieldLabel><input name="current_problem" placeholder="Example: reports are manual, documents are hard to find, users need roles" className="field min-h-11" /></label>
-        <div className="grid gap-4 md:grid-cols-2">
-          <label className="grid gap-2 text-sm font-medium text-slate-700 dark:text-slate-200"><FieldLabel required>Project type</FieldLabel><select required name="project_type" className="field min-h-11">{projectTypes.map((item) => <option key={item}>{item}</option>)}</select></label>
-          <label className="grid gap-2 text-sm font-medium text-slate-700 dark:text-slate-200"><FieldLabel required>Budget range</FieldLabel><select required name="budget_range" className="field min-h-11">{budgets.map((item) => <option key={item}>{item}</option>)}</select></label>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2">
-          <label className="grid gap-2 text-sm font-medium text-slate-700 dark:text-slate-200"><FieldLabel>I am contacting you as</FieldLabel><select name="contact_as" className="field min-h-11">{contactAsOptions.map((item) => <option key={item}>{item}</option>)}</select></label>
-          <label className="grid gap-2 text-sm font-medium text-slate-700 dark:text-slate-200"><FieldLabel>Engagement type</FieldLabel><select name="engagement_type" className="field min-h-11">{engagementTypes.map((item) => <option key={item}>{item}</option>)}</select></label>
-        </div>
-      </fieldset>
-
-      <fieldset className="relative grid gap-4 rounded-3xl border border-white/70 bg-white/42 p-4 dark:border-white/10 dark:bg-white/[0.03]">
-        <legend className="px-2 text-xs font-black uppercase tracking-[0.24em] text-[#8B5CF6] dark:text-violet-200">3. Scope and timeline</legend>
-        <div className="grid gap-4 md:grid-cols-2">
-          <label className="grid gap-2 text-sm font-medium text-slate-700 dark:text-slate-200"><FieldLabel>Timeline</FieldLabel><select name="timeline" className="field min-h-11">{timelines.map((item) => <option key={item}>{item}</option>)}</select></label>
-          <label className="grid gap-2 text-sm font-medium text-slate-700 dark:text-slate-200"><FieldLabel>Preferred contact method</FieldLabel><select name="preferred_contact_method" className="field min-h-11">{contactMethods.map((item) => <option key={item}>{item}</option>)}</select></label>
-        </div>
-        <label className="grid gap-2 text-sm font-medium text-slate-700 dark:text-slate-200">
-          <FieldLabel required>Project context</FieldLabel>
-          <textarea required minLength={20} name="message" placeholder="What should the project improve? What exists today? Which users, dashboards, APIs, workflows or deployment needs matter most?" className="field min-h-40" />
-          <span className="text-right text-xs text-slate-500 dark:text-slate-400">{messageLength}/1200 characters</span>
-        </label>
-      </fieldset>
-
-      <button disabled={status === "loading"} className="relative inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#6C63FF] via-[#8B5CF6] to-[#F43F8E] px-5 py-3.5 font-black text-white shadow-lg shadow-violet-500/20 outline-none transition hover:-translate-y-0.5 hover:shadow-pink-400/30 focus-visible:ring-2 focus-visible:ring-[#6C63FF] focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:cursor-not-allowed disabled:opacity-60 dark:focus-visible:ring-[#F43F8E] dark:focus-visible:ring-offset-slate-950">
-        <span className="absolute inset-x-0 top-0 h-px bg-white/70" />
-        <Send size={18} /> {status === "loading" ? "Sending..." : "Send message"}
-      </button>
-
-      <p className="text-xs text-slate-500 dark:text-slate-500">Protected by Laravel validation and rate limiting. No spam, realistic scope, remote/freelance available. Drafts are saved locally in this browser until submission.</p>
-      {status === "success" && <p className="rounded-xl border border-emerald-300/50 bg-emerald-50 p-3 text-sm font-medium text-emerald-800 dark:border-emerald-300/30 dark:bg-emerald-300/10 dark:text-emerald-100">Message sent. I&apos;ll review your business goal and reply with a realistic next step.</p>}
-      {status === "error" && <p className="rounded-xl border border-rose-300/50 bg-rose-50 p-3 text-sm font-medium text-rose-800 dark:border-rose-300/30 dark:bg-rose-300/10 dark:text-rose-100">Something went wrong. Please try again or contact me by email.</p>}
-
-      <div className="grid gap-3 border-t border-white/70 pt-4 text-sm dark:border-white/10 sm:grid-cols-2">
-        {[
-          [Mail, "Email", `mailto:${profile.email}`],
-          [Send, "WhatsApp on request", `mailto:${profile.email}?subject=WhatsApp%20contact%20request`],
-          [Network, "LinkedIn", profile.linkedin],
-          [GitBranch, "GitHub", profile.github],
-        ].map(([Icon, label, href]) => {
-          const FallbackIcon = Icon as typeof Mail;
-          return (
-            <a key={String(label)} href={String(href)} className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-white/70 bg-white/75 px-4 font-bold text-slate-700 transition hover:border-[#8B5CF6]/45 hover:text-[#6C63FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6C63FF] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-[#F43F8E]/35 dark:hover:text-pink-100">
-              <FallbackIcon size={16} className="text-[#6C63FF] dark:text-violet-200" /> {String(label)}
-            </a>
-          );
-        })}
-      </div>
-    </motion.form>
-  );
+  const field = (name:string,label:string,type="text",required=false,maxLength=160) => <label>{label}{required?" *":""}<input className="yy-field" name={name} type={type} required={required} maxLength={maxLength} defaultValue={String(values[name]??"")} autoComplete={name === "name" ? "name" : name === "email" ? "email" : name === "phone" ? "tel" : undefined} aria-invalid={!!fieldErrors[name]} />{fieldErrors[name] && <small role="alert">{locale === "en" ? fieldErrors[name][0] : t.validation}</small>}</label>;
+  if(status === "success") return <div className="yy-success" role="status"><h2>{t.success}</h2></div>;
+  return <form ref={formRef} className="yy-form yy-panel" onSubmit={submit}><p><small>{t.required}</small></p><ol className="yy-form-progress">{t.steps.map((s,i)=><li key={s} aria-current={step===i?"step":undefined}>{i+1}. {s}</li>)}</ol><h2 ref={heading} tabIndex={-1} style={{fontSize:24,margin:0}}>{t.steps[step]}</h2>{kind === "audit" && <p>{t.review}</p>}{error && <p className="yy-error" role="alert">{error}</p>}
+    <div className="yy-honeypot" aria-hidden="true"><label>Leave empty<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
+    {step===0 && <fieldset key="project" className="yy-stack"><label>{t.service} *<select className="yy-field" name="project_type" defaultValue={String(values.project_type)} required>{types.map((type,i)=><option key={type} value={type}>{labels[locale][i]}</option>)}</select></label><label>{t.description} *<textarea className="yy-field" name="message" required minLength={20} maxLength={3000} rows={5} defaultValue={String(values.message??"")} aria-invalid={!!fieldErrors.message}/><small>{locale === "fr" ? "20 à 3 000 caractères" : locale === "ar" ? "من 20 إلى 3000 حرف" : "20–3,000 characters"}</small></label>{field("website_url",t.url,"url",kind === "audit",500)}</fieldset>}
+    {step===1 && <fieldset key="scope" className="yy-stack"><label>{t.budget} *<select name="budget_range" className="yy-field" defaultValue={String(values.budget_range)}>{["Not sure yet","Small project","Medium project","Large project"].map((b,i)=><option key={b} value={b}>{i===0?t.optional:locale === "ar" ? ["","مشروع صغير","مشروع متوسط","مشروع كبير"][i] : locale === "fr" ? ["","Petit projet","Projet intermédiaire","Projet important"][i] : b}</option>)}</select></label><label>{t.timeline}<select name="timeline" className="yy-field" defaultValue={String(values.timeline??"Not sure yet")}>{["Not sure yet","As soon as practical","Within 1–3 months","Flexible"].map((v,i)=><option key={v} value={v}>{t.timelines[i]}</option>)}</select></label>{field("country_city",t.country)}{kind === "automation" && <>{field("current_tools",locale === "ar" ? "الأدوات الحالية" : locale === "fr" ? "Outils actuels" : "Current tools")}{field("business_goal",locale === "ar" ? "النتيجة المطلوبة" : locale === "fr" ? "Résultat souhaité" : "Desired outcome")}</>}</fieldset>}
+    {step===2 && <fieldset key="contact" className="yy-stack">{field("name",t.name,"text",true,120)}{field("email",t.email,"email",true)}<div className="yy-two-columns">{field("company",t.company)}{field("phone",t.phone,"tel",false,40)}</div><label>{t.method}<select name="preferred_contact_method" className="yy-field" defaultValue={String(values.preferred_contact_method??"Email")}>{["Email","Google Meet","Phone call if needed"].map((v,i)=><option value={v} key={v}>{t.methods[i]}</option>)}</select></label><label>{t.language}<select className="yy-field" name="preferred_language" defaultValue={String(values.preferred_language)}><option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option></select></label><label className="yy-consent"><input type="checkbox" required name="privacy_acknowledged" defaultChecked={values.privacy_acknowledged === "on"}/><span>{t.privacy} <Link className="yy-text-link" href={localePath(locale,"/privacy-policy")}>{locale === "ar" ? "الخصوصية" : locale === "fr" ? "Confidentialité" : "Privacy notice"}</Link></span></label></fieldset>}
+    <div className="yy-form-buttons">{step>0?<button className="yy-button yy-button-secondary" type="button" disabled={status==="loading"} onClick={()=>move(step-1)}><ArrowLeft size={16}/>{t.back}</button>:<span/>}<button className="yy-button" type="submit" disabled={status==="loading"}>{status==="loading"?t.sending:step===2?t.send:t.next}{step===2?<Send size={16}/>:<ArrowRight size={16}/>}</button></div>
+  </form>;
 }

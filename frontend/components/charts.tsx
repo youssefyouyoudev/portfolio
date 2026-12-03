@@ -34,12 +34,12 @@ export function SkillChart() {
   const axisColor = isDark ? "#bae6fd" : "#334155";
   const mutedAxisColor = isDark ? "#94a3b8" : "#64748b";
   const gridColor = isDark ? "rgba(255,255,255,.08)" : "rgba(2,132,199,.14)";
-  const tooltipBackground = isDark ? "#020617" : "#ffffff";
+  const tooltipBackground = isDark ? "#00100D" : "#ffffff";
   const tooltipText = isDark ? "#f8fafc" : "#0f172a";
   const ready = size.width > 24 && size.height > 24;
 
   return (
-    <div ref={containerRef} className="h-80 min-h-80 min-w-0 rounded-2xl border border-sky-200/75 bg-white/80 p-4 dark:border-white/10 dark:bg-white/[0.04]">
+    <div ref={containerRef} className="h-80 min-h-80 min-w-0 rounded-2xl border border-emerald-200/75 bg-white/80 p-4 dark:border-white/10 dark:bg-white/[0.04]">
       {ready ? (
         <BarChart data={skillDistribution} width={size.width} height={size.height}>
           <CartesianGrid stroke={gridColor} vertical={false} />
@@ -59,7 +59,7 @@ export function SkillChart() {
           <Bar dataKey="value" fill="#22d3ee" radius={[10, 10, 0, 0]} />
         </BarChart>
       ) : (
-        <div className="h-full rounded-xl bg-gradient-to-br from-sky-100 to-white dark:from-white/[0.06] dark:to-transparent" />
+        <div className="h-full rounded-xl bg-gradient-to-br from-emerald-100 to-white dark:from-white/[0.06] dark:to-transparent" />
       )}
     </div>
   );

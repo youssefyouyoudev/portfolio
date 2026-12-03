@@ -42,8 +42,8 @@ export function MagneticButton({ href, children, variant = "primary" }: { href: 
       }}
       className={
         variant === "primary"
-          ? "inline-flex items-center justify-center rounded-full bg-cyan-300 px-5 py-3 text-sm font-bold text-slate-950 shadow-[0_0_40px_rgba(34,211,238,.28)] transition hover:bg-white"
-          : "inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-white transition hover:border-cyan-300/70 hover:bg-cyan-300/10"
+          ? "inline-flex items-center justify-center rounded-full bg-emerald-300 px-5 py-3 text-sm font-bold text-slate-950 shadow-[0_0_40px_rgba(34,211,238,.28)] transition hover:bg-white"
+          : "inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-white transition hover:border-emerald-300/70 hover:bg-emerald-300/10"
       }
     >
       {children}

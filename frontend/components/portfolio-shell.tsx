@@ -113,7 +113,7 @@ function SectionTitle({
 }) {
   return (
     <Reveal className={`mb-12 max-w-4xl ${align === "center" ? "mx-auto text-center" : ""}`}>
-      <p className="text-xs font-black uppercase tracking-[0.32em] text-[#8B5CF6] dark:text-violet-200">{eyebrow}</p>
+      <p className="text-xs font-black uppercase tracking-[0.32em] text-[#109D6E] dark:text-emerald-200">{eyebrow}</p>
       <h2 className="mt-4 text-balance text-3xl font-black tracking-tight text-slate-950 dark:text-slate-50 md:text-5xl">
         <span className="premium-gradient-text">{title}</span>
       </h2>
@@ -125,10 +125,10 @@ function SectionTitle({
 function PremiumCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <div
-      className={`group relative overflow-hidden rounded-3xl border border-white/70 bg-white/78 shadow-[0_22px_70px_rgba(108,99,255,.12),inset_0_1px_0_rgba(255,255,255,.82)] backdrop-blur-2xl transition duration-300 hover:-translate-y-1.5 hover:rotate-[.35deg] hover:border-[#8B5CF6]/45 hover:bg-white hover:shadow-[0_28px_90px_rgba(244,63,142,.13)] dark:border-white/10 dark:bg-white/[0.065] dark:shadow-slate-950/25 dark:hover:border-[#F43F8E]/35 dark:hover:bg-white/[0.09] ${className}`}
+      className={`group relative overflow-hidden rounded-3xl border border-white/70 bg-white/78 shadow-[0_22px_70px_rgba(2,75,51,.12),inset_0_1px_0_rgba(255,255,255,.82)] backdrop-blur-2xl transition duration-300 hover:-translate-y-1.5 hover:rotate-[.35deg] hover:border-[#109D6E]/45 hover:bg-white hover:shadow-[0_28px_90px_rgba(198,149,64,.13)] dark:border-white/10 dark:bg-white/[0.065] dark:shadow-slate-950/25 dark:hover:border-[#C69540]/35 dark:hover:bg-white/[0.09] ${className}`}
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F43F8E]/55 to-transparent opacity-70" />
-      <div className="pointer-events-none absolute -right-16 -top-16 h-32 w-32 rounded-full bg-[#F43F8E]/16 blur-3xl opacity-0 transition group-hover:opacity-100" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#C69540]/55 to-transparent opacity-70" />
+      <div className="pointer-events-none absolute -right-16 -top-16 h-32 w-32 rounded-full bg-[#C69540]/16 blur-3xl opacity-0 transition group-hover:opacity-100" />
       {children}
     </div>
   );
@@ -158,8 +158,8 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
   );
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#FAFAFC] text-[#111827] dark:bg-[#0F172A] dark:text-slate-100">
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_18%_8%,rgba(108,99,255,.13),transparent_30%),radial-gradient(circle_at_82%_0%,rgba(244,63,142,.11),transparent_34%),linear-gradient(180deg,#FAFAFC,#f7f3ff_42%,#FAFAFC)] dark:bg-[radial-gradient(circle_at_18%_8%,rgba(108,99,255,.18),transparent_30%),radial-gradient(circle_at_82%_0%,rgba(244,63,142,.14),transparent_34%),linear-gradient(180deg,#0F172A,#111827_42%,#0F172A)]" />
+    <main className="min-h-screen overflow-hidden bg-[#FCFAF8] text-[#111827] dark:bg-[#00100D] dark:text-slate-100">
+      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_18%_8%,rgba(2,75,51,.13),transparent_30%),radial-gradient(circle_at_82%_0%,rgba(198,149,64,.11),transparent_34%),linear-gradient(180deg,#FCFAF8,#f7f3ff_42%,#FCFAF8)] dark:bg-[radial-gradient(circle_at_18%_8%,rgba(2,75,51,.18),transparent_30%),radial-gradient(circle_at_82%_0%,rgba(198,149,64,.14),transparent_34%),linear-gradient(180deg,#00100D,#111827_42%,#00100D)]" />
       <Navbar />
       <Hero />
       <SectionNavigator />
@@ -188,7 +188,7 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
                   <Link
                     href={String(href)}
                     onClick={() => trackEvent("service_page_cta_click", { source: String(title) })}
-                    className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/70 bg-white/75 px-4 text-sm font-black text-[#6C63FF] transition hover:border-[#8B5CF6]/45 hover:bg-violet-50 dark:border-white/10 dark:bg-white/[0.04] dark:text-violet-100 dark:hover:border-pink-300/35"
+                    className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/70 bg-white/75 px-4 text-sm font-black text-[#024B33] transition hover:border-[#109D6E]/45 hover:bg-emerald-50 dark:border-white/10 dark:bg-white/[0.04] dark:text-emerald-100 dark:hover:border-emerald-300/35"
                   >
                     {String(cta)} <ArrowRight size={15} />
                   </Link>
@@ -238,11 +238,11 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
           {stats.map((stat, index) => (
             <Reveal key={stat.label}>
               <PremiumCard className="h-full p-6">
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-[#8B5CF6] dark:text-violet-200">{stat.tone}</p>
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-[#109D6E] dark:text-emerald-200">{stat.tone}</p>
                 <div className="mt-5 flex items-end gap-3">
                   <span className="text-5xl font-black tracking-tight text-slate-950 dark:text-white">{stat.value}</span>
-                  <span className="mb-2 h-1.5 flex-1 rounded-full bg-violet-100 dark:bg-slate-800">
-                    <span className="block h-1.5 rounded-full bg-gradient-to-r from-[#6C63FF] to-[#F43F8E]" style={{ width: `${76 + index * 6}%` }} />
+                  <span className="mb-2 h-1.5 flex-1 rounded-full bg-emerald-100 dark:bg-slate-800">
+                    <span className="block h-1.5 rounded-full bg-gradient-to-r from-[#024B33] to-[#C69540]" style={{ width: `${76 + index * 6}%` }} />
                   </span>
                 </div>
                 <h3 className="mt-5 text-lg font-bold text-slate-950 dark:text-slate-50">{stat.label}</h3>
@@ -259,7 +259,7 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
                   <h3 className="text-xl font-bold text-slate-950 dark:text-white">Skill focus distribution</h3>
                   <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Practical strengths based on CV/project experience.</p>
                 </div>
-                <Sparkles className="hidden text-[#F43F8E] sm:block" />
+                <Sparkles className="hidden text-[#C69540] sm:block" />
               </div>
               <SkillChart />
             </PremiumCard>
@@ -268,7 +268,7 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
             <PremiumCard className="p-6">
               <h3 className="text-xl font-bold text-slate-950 dark:text-white">Built, shipped & operated</h3>
               <div className="mt-6 grid gap-3 text-sm leading-6 text-slate-700 dark:text-slate-300">
-                {["ERPlus — Laravel and React ERP architecture", "Youssef Control — constrained operations and security workflows", "RiFiTV — live Laravel media platform and deployment work", "Portfolio Platform — Next.js, Laravel API and content administration"].map((item) => <div key={item} className="rounded-2xl border border-violet-200/60 bg-violet-50/70 p-4 dark:border-white/10 dark:bg-white/[.04]">{item}</div>)}
+                {["ERPlus — Laravel and React ERP architecture", "Youssef Control — constrained operations and security workflows", "RiFiTV — live Laravel media platform and deployment work", "Portfolio Platform — Next.js, Laravel API and content administration"].map((item) => <div key={item} className="rounded-2xl border border-emerald-200/60 bg-emerald-50/70 p-4 dark:border-white/10 dark:bg-white/[.04]">{item}</div>)}
               </div>
             </PremiumCard>
           </Reveal>
@@ -315,11 +315,11 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
                 <PremiumCard className="flex h-full flex-col p-6">
                   <div className="flex items-start justify-between gap-4">
                     <ClayIcon icon={Icon} tone={index % 3 === 0 ? "primary" : index % 3 === 1 ? "accent" : "violet"} />
-                    <span className="rounded-full border border-violet-200/60 bg-violet-50 px-3 py-1 text-xs font-bold text-[#6C63FF] dark:border-white/10 dark:bg-white/[0.05] dark:text-violet-100">{service.tag}</span>
+                    <span className="rounded-full border border-emerald-200/60 bg-emerald-50 px-3 py-1 text-xs font-bold text-[#024B33] dark:border-white/10 dark:bg-white/[0.05] dark:text-emerald-100">{service.tag}</span>
                   </div>
                   <h3 className="mt-6 text-xl font-black text-slate-950 dark:text-white">{service.title}</h3>
                   <p className="mt-3 flex-1 text-sm leading-7 text-slate-600 dark:text-slate-300">{service.description}</p>
-                  <Link href={servicePageByTitle[service.title] ?? "/contact"} onClick={() => trackEvent("service_page_cta_click", { service: service.title })} className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#6C63FF] transition group-hover:translate-x-1 dark:text-violet-200">
+                  <Link href={servicePageByTitle[service.title] ?? "/contact"} onClick={() => trackEvent("service_page_cta_click", { service: service.title })} className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#024B33] transition group-hover:translate-x-1 dark:text-emerald-200">
                     View service <ArrowRight size={16} />
                   </Link>
                 </PremiumCard>
@@ -352,11 +352,11 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
               <PremiumCard className="flex h-full flex-col p-5">
                 <h3 className="text-lg font-black text-slate-950 dark:text-white">{title}</h3>
                 <div className="mt-4 grid flex-1 gap-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                  <p><span className="font-black text-slate-900 dark:text-violet-100">Best for:</span> {bestFor}</p>
-                  <p><span className="font-black text-slate-900 dark:text-violet-100">Output:</span> {output}</p>
+                  <p><span className="font-black text-slate-900 dark:text-emerald-100">Best for:</span> {bestFor}</p>
+                  <p><span className="font-black text-slate-900 dark:text-emerald-100">Output:</span> {output}</p>
                 </div>
-                <span className="mt-4 rounded-full border border-violet-200/60 bg-violet-50 px-3 py-1 text-xs font-bold text-[#6C63FF] dark:border-pink-300/15 dark:bg-[#F43F8E]/10 dark:text-violet-100">Stack: {stack}</span>
-                <Link href={href} className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#6C63FF] dark:text-violet-200">
+                <span className="mt-4 rounded-full border border-emerald-200/60 bg-emerald-50 px-3 py-1 text-xs font-bold text-[#024B33] dark:border-emerald-300/15 dark:bg-[#C69540]/10 dark:text-emerald-100">Stack: {stack}</span>
+                <Link href={href} className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#024B33] dark:text-emerald-200">
                   {cta} <ArrowRight size={15} />
                 </Link>
               </PremiumCard>
@@ -369,13 +369,13 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
         <Reveal>
           <PremiumCard className="grid h-full place-items-center p-5 md:p-8">
             <div className="relative aspect-square w-full max-w-[520px]">
-              <div className="absolute inset-8 rounded-full bg-gradient-to-br from-[#6C63FF]/25 to-[#F43F8E]/22 blur-3xl" />
+              <div className="absolute inset-8 rounded-full bg-gradient-to-br from-[#024B33]/25 to-[#C69540]/22 blur-3xl" />
               <Image
                 src="/images/hex-badges.png"
                 alt="3D clay badges representing growth, launch and contact"
                 fill
                 sizes="(min-width: 1024px) 42vw, 92vw"
-                className="relative object-contain drop-shadow-[0_30px_45px_rgba(108,99,255,.22)]"
+                className="relative object-contain drop-shadow-[0_30px_45px_rgba(2,75,51,.22)]"
               />
             </div>
           </PremiumCard>
@@ -383,7 +383,7 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
         <div className="grid gap-5">
           <Reveal>
             <PremiumCard className="p-7 md:p-8">
-              <p className="text-xs font-black uppercase tracking-[0.3em] text-[#8B5CF6] dark:text-violet-200">About</p>
+              <p className="text-xs font-black uppercase tracking-[0.3em] text-[#109D6E] dark:text-emerald-200">About</p>
               <h2 className="mt-4 text-3xl font-black tracking-tight text-slate-950 dark:text-white md:text-5xl">Practical developer with business-process context</h2>
               <p className="mt-6 leading-8 text-slate-700 dark:text-slate-300">
                 I am Youssef Youyou, a Senior Full-Stack Web Developer from Nador, Morocco. I focus on Laravel, React/Next.js, Vue.js, REST APIs, MySQL, dashboards, SaaS platforms, e-commerce systems and process digitalization.
@@ -416,7 +416,7 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
         <Reveal>
           <PremiumCard className="grid gap-8 p-7 md:p-8 lg:grid-cols-[1fr_.9fr] lg:items-center">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.3em] text-[#8B5CF6] dark:text-violet-200">Human Trust</p>
+              <p className="text-xs font-black uppercase tracking-[0.3em] text-[#109D6E] dark:text-emerald-200">Human Trust</p>
               <h2 className="mt-4 text-3xl font-black tracking-tight text-slate-950 dark:text-white md:text-5xl">Based in Nador, building for Morocco and remote clients</h2>
               <p className="mt-6 leading-8 text-slate-700 dark:text-slate-300">
                 I am Youssef Youyou, a full-stack developer from Nador, Morocco. My work combines Laravel/React development, administrative digitalization experience, automation thinking and production deployment practice. I focus on practical systems that solve real workflow problems, not only beautiful interfaces.
@@ -430,8 +430,8 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
                 "Experience with administrative workflows and digitalization",
                 "Focused on clean delivery and realistic scope",
               ].map((item) => (
-                <div key={item} className="flex gap-3 rounded-2xl border border-violet-200/60 bg-violet-50/85 p-4 text-sm font-semibold text-slate-700 dark:border-white/10 dark:bg-[#F43F8E]/[0.055] dark:text-slate-200">
-                  <BadgeCheck className="mt-0.5 shrink-0 text-[#6C63FF] dark:text-violet-200" size={16} />
+                <div key={item} className="flex gap-3 rounded-2xl border border-emerald-200/60 bg-emerald-50/85 p-4 text-sm font-semibold text-slate-700 dark:border-white/10 dark:bg-[#C69540]/[0.055] dark:text-slate-200">
+                  <BadgeCheck className="mt-0.5 shrink-0 text-[#024B33] dark:text-emerald-200" size={16} />
                   {item}
                 </div>
               ))}
@@ -450,10 +450,10 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
           {Object.entries(skills).map(([category, items]) => (
             <Reveal key={category}>
               <PremiumCard className="h-full p-6">
-                <h3 className="font-black text-[#6C63FF] dark:text-violet-100">{category}</h3>
+                <h3 className="font-black text-[#024B33] dark:text-emerald-100">{category}</h3>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {items.map((skill) => (
-                    <span key={skill} className="rounded-full border border-violet-200/60 bg-violet-50 px-3 py-1.5 text-sm font-medium text-slate-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200">
+                    <span key={skill} className="rounded-full border border-emerald-200/60 bg-emerald-50 px-3 py-1.5 text-sm font-medium text-slate-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200">
                       {skill}
                     </span>
                   ))}
@@ -483,9 +483,9 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
                 return (
                   <div key={String(title)} className="relative">
                     {index < 3 && (
-                      <span className="absolute -right-4 top-1/2 z-10 hidden h-px w-8 bg-gradient-to-r from-[#6C63FF] to-[#F43F8E] lg:block" />
+                      <span className="absolute -right-4 top-1/2 z-10 hidden h-px w-8 bg-gradient-to-r from-[#024B33] to-[#C69540] lg:block" />
                     )}
-                    <div className="h-full rounded-2xl border border-violet-200/60 bg-violet-50/80 p-5 shadow-lg shadow-violet-100/70 dark:border-white/10 dark:bg-slate-950/50 dark:shadow-none">
+                    <div className="h-full rounded-2xl border border-emerald-200/60 bg-emerald-50/80 p-5 shadow-lg shadow-emerald-100/70 dark:border-white/10 dark:bg-slate-950/50 dark:shadow-none">
                       <ClayIcon icon={CardIcon} size="sm" tone={index % 2 === 0 ? "primary" : "mint"} />
                       <h3 className="mt-5 text-lg font-black text-slate-950 dark:text-white">{String(title)}</h3>
                       <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">{String(text)}</p>
@@ -505,7 +505,7 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
                   key={title}
                   className="rounded-2xl border border-white/70 bg-white/75 p-4 dark:border-white/10 dark:bg-white/[0.04]"
                 >
-                  <p className="text-sm font-black text-[#6C63FF] dark:text-violet-100">{title}</p>
+                  <p className="text-sm font-black text-[#024B33] dark:text-emerald-100">{title}</p>
                   <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-400">{text}</p>
                 </div>
               ))}
@@ -524,9 +524,9 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
             ["Dashboard", "5 000 DH+", "Replace manual work with a structured internal tool."],
             ["SaaS MVP", "15 000 DH+", "A focused product version built around one real workflow."],
             ["SEO & GEO", "1 500 DH/mois+", "Technical and content improvements without ranking guarantees."],
-          ].map(([name, price, summary]) => <Reveal key={name}><PremiumCard className="flex h-full flex-col p-5"><p className="text-sm font-black text-slate-950 dark:text-white">{name}</p><p className="mt-3 text-2xl font-black text-[#6C63FF] dark:text-violet-200">À partir de {price}</p><p className="mt-3 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{summary}</p></PremiumCard></Reveal>)}
+          ].map(([name, price, summary]) => <Reveal key={name}><PremiumCard className="flex h-full flex-col p-5"><p className="text-sm font-black text-slate-950 dark:text-white">{name}</p><p className="mt-3 text-2xl font-black text-[#024B33] dark:text-emerald-200">À partir de {price}</p><p className="mt-3 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{summary}</p></PremiumCard></Reveal>)}
         </div>
-        <div className="mt-7 text-center"><Link href="/pricing" className="inline-flex rounded-full bg-[#6C63FF] px-6 py-3 text-sm font-black text-white shadow-lg shadow-violet-500/20">Voir les tarifs et le périmètre</Link></div>
+        <div className="mt-7 text-center"><Link href="/pricing" className="inline-flex rounded-full bg-[#024B33] px-6 py-3 text-sm font-black text-white shadow-lg shadow-emerald-500/20">Voir les tarifs et le périmètre</Link></div>
       </section>
 
       <section id="projects" className="relative mx-auto max-w-7xl px-4 py-16 md:py-24">
@@ -552,7 +552,7 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
                 <PremiumCard className="h-full p-6 md:p-7">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <ClayIcon icon={Icon} tone="violet" />
-                    <span className="rounded-full border border-white/70 bg-white/80 px-3 py-1 text-xs font-black uppercase tracking-[0.16em] text-[#6C63FF] dark:border-white/10 dark:bg-white/[0.05] dark:text-violet-100">
+                    <span className="rounded-full border border-white/70 bg-white/80 px-3 py-1 text-xs font-black uppercase tracking-[0.16em] text-[#024B33] dark:border-white/10 dark:bg-white/[0.05] dark:text-emerald-100">
                       Deliverables
                     </span>
                   </div>
@@ -562,7 +562,7 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
                     {capability.items.map((item) => (
                       <span
                         key={item}
-                        className="rounded-full border border-violet-200/60 bg-violet-50 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200"
+                        className="rounded-full border border-emerald-200/60 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200"
                       >
                         {item}
                       </span>
@@ -587,13 +587,13 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
               <PremiumCard className="h-full p-5">
                 <div className="flex items-center justify-between gap-3">
                 <ClayIcon icon={BookOpenText} size="sm" tone="amber" />
-                  <span className="rounded-full border border-violet-200/60 bg-violet-50 px-3 py-1 text-[11px] font-black uppercase tracking-[0.14em] text-[#6C63FF] dark:border-white/10 dark:bg-white/[0.05] dark:text-violet-100">
+                  <span className="rounded-full border border-emerald-200/60 bg-emerald-50 px-3 py-1 text-[11px] font-black uppercase tracking-[0.14em] text-[#024B33] dark:border-white/10 dark:bg-white/[0.05] dark:text-emerald-100">
                     {post.category}
                   </span>
                 </div>
                 <h3 className="mt-4 font-black text-slate-950 dark:text-white">{post.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">{post.excerpt}</p>
-                <Link className="mt-5 inline-flex text-sm font-bold text-[#6C63FF] dark:text-violet-200" href={`/blog/${post.slug}`}>
+                <Link className="mt-5 inline-flex text-sm font-bold text-[#024B33] dark:text-emerald-200" href={`/blog/${post.slug}`}>
                   Read article
                 </Link>
               </PremiumCard>
@@ -604,7 +604,7 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
 
       <section id="contact" className="relative mx-auto grid max-w-7xl gap-8 px-4 py-16 md:py-24 lg:grid-cols-[.9fr_1.1fr]">
         <Reveal>
-          <p className="text-xs font-black uppercase tracking-[0.3em] text-[#8B5CF6] dark:text-violet-200">Contact</p>
+          <p className="text-xs font-black uppercase tracking-[0.3em] text-[#109D6E] dark:text-emerald-200">Contact</p>
           <h2 className="mt-4 text-4xl font-black tracking-tight text-slate-950 dark:text-white md:text-5xl">Need a Laravel, React or Next.js developer for your business platform?</h2>
           <p className="mt-6 text-lg leading-8 text-slate-700 dark:text-slate-300">
             Send me your business goal, current problem and ideal timeline. I will help turn it into a realistic technical scope.
@@ -616,7 +616,7 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
               "Realistic scope, clean implementation and production-minded delivery.",
             ].map((item) => (
               <PremiumCard key={item} className="flex gap-3 p-4 text-sm leading-6 text-slate-700 dark:text-slate-300">
-                <BadgeCheck className="mt-0.5 shrink-0 text-[#6C63FF] dark:text-violet-200" size={16} />
+                <BadgeCheck className="mt-0.5 shrink-0 text-[#024B33] dark:text-emerald-200" size={16} />
                 <span>{item}</span>
               </PremiumCard>
             ))}
@@ -633,10 +633,10 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
                 <a
                   key={String(label)}
                   onClick={() => String(label) === "GitHub" || String(label) === "LinkedIn" ? trackEvent("external_profile_click", { profile: String(label) }) : undefined}
-                  className="inline-flex items-center gap-3 rounded-2xl border border-white/70 bg-white/75 p-4 font-semibold shadow-lg shadow-violet-100/60 transition hover:border-[#8B5CF6]/45 hover:text-[#6C63FF] dark:border-white/10 dark:bg-white/[0.04] dark:shadow-none dark:hover:border-pink-300/30 dark:hover:text-violet-100"
+                  className="inline-flex items-center gap-3 rounded-2xl border border-white/70 bg-white/75 p-4 font-semibold shadow-lg shadow-emerald-100/60 transition hover:border-[#109D6E]/45 hover:text-[#024B33] dark:border-white/10 dark:bg-white/[0.04] dark:shadow-none dark:hover:border-emerald-300/30 dark:hover:text-emerald-100"
                   href={String(href)}
                 >
-                  <ContactIcon className="text-[#6C63FF] dark:text-violet-200" /> {String(label)}
+                  <ContactIcon className="text-[#024B33] dark:text-emerald-200" /> {String(label)}
                 </a>
               );
             })}
@@ -647,51 +647,51 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
         </Reveal>
       </section>
 
-      <footer className="relative border-t border-white/70 bg-gradient-to-b from-white to-violet-50 px-4 py-12 dark:border-white/10 dark:from-[#020617] dark:to-[#061826]">
+      <footer className="relative border-t border-white/70 bg-gradient-to-b from-white to-emerald-50 px-4 py-12 dark:border-white/10 dark:from-[#00100D] dark:to-[#061826]">
         <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-[1.2fr_.8fr_.8fr_.8fr]">
           <div>
-            <h2 className="text-2xl font-black text-slate-950 dark:text-white">Youssef <span className="text-[#6C63FF] dark:text-violet-200">Youyou</span></h2>
+            <h2 className="text-2xl font-black text-slate-950 dark:text-white">Youssef <span className="text-[#024B33] dark:text-emerald-200">Youyou</span></h2>
             <p className="mt-3 max-w-sm text-sm leading-7 text-slate-600 dark:text-slate-400">
               Senior Full-Stack Web Developer building Laravel, React/Next.js, APIs, dashboards and production-ready web platforms.
             </p>
-            <a href={`mailto:${profile.email}`} className="mt-4 inline-flex text-sm font-bold text-[#6C63FF] dark:text-violet-200">{profile.email}</a>
+            <a href={`mailto:${profile.email}`} className="mt-4 inline-flex text-sm font-bold text-[#024B33] dark:text-emerald-200">{profile.email}</a>
           </div>
           <div>
             <h3 className="font-bold text-slate-950 dark:text-white">Quick links</h3>
             <div className="mt-4 grid gap-3 text-sm text-slate-600 dark:text-slate-400">
-              <Link href="/#services" className="hover:text-[#6C63FF] dark:hover:text-pink-200">Services</Link>
-              <Link href="/projects" className="hover:text-[#6C63FF] dark:hover:text-pink-200">Projects</Link>
-              <Link href="/pricing" className="hover:text-[#6C63FF] dark:hover:text-pink-200">Services & Pricing</Link>
-              <Link href="/blog" className="hover:text-[#6C63FF] dark:hover:text-pink-200">Blog/Technical Notes</Link>
-              <a href="/contact" className="hover:text-[#6C63FF] dark:hover:text-pink-200">Contact</a>
-              <a href="/work-with-me" className="hover:text-[#6C63FF] dark:hover:text-pink-200">Work With Me</a>
-              <a href="/hire-laravel-react-developer" className="hover:text-[#6C63FF] dark:hover:text-pink-200">Hire Me</a>
-              <a href="/cv" className="hover:text-[#6C63FF] dark:hover:text-pink-200">CV</a>
-              <a href="/nador-full-stack-developer" className="hover:text-[#6C63FF] dark:hover:text-pink-200">Full-Stack Developer in Nador</a>
-              <a href="/morocco-full-stack-developer" className="hover:text-[#6C63FF] dark:hover:text-pink-200">Full-Stack Developer Morocco</a>
-              <a href={profile.github} className="hover:text-[#6C63FF] dark:hover:text-pink-200">GitHub</a>
-              <a href={profile.linkedin} className="hover:text-[#6C63FF] dark:hover:text-pink-200">LinkedIn</a>
+              <Link href="/#services" className="hover:text-[#024B33] dark:hover:text-emerald-200">Services</Link>
+              <Link href="/projects" className="hover:text-[#024B33] dark:hover:text-emerald-200">Projects</Link>
+              <Link href="/pricing" className="hover:text-[#024B33] dark:hover:text-emerald-200">Services & Pricing</Link>
+              <Link href="/blog" className="hover:text-[#024B33] dark:hover:text-emerald-200">Blog/Technical Notes</Link>
+              <a href="/contact" className="hover:text-[#024B33] dark:hover:text-emerald-200">Contact</a>
+              <a href="/work-with-me" className="hover:text-[#024B33] dark:hover:text-emerald-200">Work With Me</a>
+              <a href="/hire-laravel-react-developer" className="hover:text-[#024B33] dark:hover:text-emerald-200">Hire Me</a>
+              <a href="/cv" className="hover:text-[#024B33] dark:hover:text-emerald-200">CV</a>
+              <a href="/nador-full-stack-developer" className="hover:text-[#024B33] dark:hover:text-emerald-200">Full-Stack Developer in Nador</a>
+              <a href="/morocco-full-stack-developer" className="hover:text-[#024B33] dark:hover:text-emerald-200">Full-Stack Developer Morocco</a>
+              <a href={profile.github} className="hover:text-[#024B33] dark:hover:text-emerald-200">GitHub</a>
+              <a href={profile.linkedin} className="hover:text-[#024B33] dark:hover:text-emerald-200">LinkedIn</a>
             </div>
           </div>
           <div>
             <h3 className="font-bold text-slate-950 dark:text-white">Services</h3>
             <div className="mt-4 grid gap-3 text-sm text-slate-600 dark:text-slate-400">
-              <Link href="/services/laravel-developer-morocco" className="hover:text-[#6C63FF] dark:hover:text-pink-200">Laravel APIs</Link>
-              <Link href="/services/react-nextjs-developer-morocco" className="hover:text-[#6C63FF] dark:hover:text-pink-200">React/Next.js</Link>
-              <Link href="/services/admin-dashboard-development" className="hover:text-[#6C63FF] dark:hover:text-pink-200">Dashboards</Link>
-              <Link href="/services/saas-development-morocco" className="hover:text-[#6C63FF] dark:hover:text-pink-200">SaaS Platforms</Link>
-              <Link href="/services/web-developer-nador" className="hover:text-[#6C63FF] dark:hover:text-pink-200">Web Developer in Nador</Link>
-              <Link href="/services/laravel-developer-nador" className="hover:text-[#6C63FF] dark:hover:text-pink-200">Laravel Developer Nador</Link>
-              <Link href="/services/business-automation-morocco" className="hover:text-[#6C63FF] dark:hover:text-pink-200">Business Automation Morocco</Link>
+              <Link href="/services/laravel-developer-morocco" className="hover:text-[#024B33] dark:hover:text-emerald-200">Laravel APIs</Link>
+              <Link href="/services/react-nextjs-developer-morocco" className="hover:text-[#024B33] dark:hover:text-emerald-200">React/Next.js</Link>
+              <Link href="/services/admin-dashboard-development" className="hover:text-[#024B33] dark:hover:text-emerald-200">Dashboards</Link>
+              <Link href="/services/saas-development-morocco" className="hover:text-[#024B33] dark:hover:text-emerald-200">SaaS Platforms</Link>
+              <Link href="/services/web-developer-nador" className="hover:text-[#024B33] dark:hover:text-emerald-200">Web Developer in Nador</Link>
+              <Link href="/services/laravel-developer-nador" className="hover:text-[#024B33] dark:hover:text-emerald-200">Laravel Developer Nador</Link>
+              <Link href="/services/business-automation-morocco" className="hover:text-[#024B33] dark:hover:text-emerald-200">Business Automation Morocco</Link>
             </div>
           </div>
           <div>
             <h3 className="font-bold text-slate-950 dark:text-white">Actions</h3>
             <div className="mt-4 grid gap-3 text-sm text-slate-600 dark:text-slate-400">
-              <a href="/cv-download" className="inline-flex items-center gap-2 hover:text-[#6C63FF] dark:hover:text-pink-200"><Download size={15} /> Download CV</a>
-              <a href="/hire-laravel-react-developer" className="inline-flex items-center gap-2 hover:text-[#6C63FF] dark:hover:text-pink-200"><BadgeCheck size={15} /> Hire Me</a>
-              <a href="#contact" className="inline-flex items-center gap-2 hover:text-[#6C63FF] dark:hover:text-pink-200"><Send size={15} /> Contact</a>
-              <a href="#" className="hover:text-[#6C63FF] dark:hover:text-pink-200">Back to top</a>
+              <a href="/cv-download" className="inline-flex items-center gap-2 hover:text-[#024B33] dark:hover:text-emerald-200"><Download size={15} /> Download CV</a>
+              <a href="/hire-laravel-react-developer" className="inline-flex items-center gap-2 hover:text-[#024B33] dark:hover:text-emerald-200"><BadgeCheck size={15} /> Hire Me</a>
+              <a href="#contact" className="inline-flex items-center gap-2 hover:text-[#024B33] dark:hover:text-emerald-200"><Send size={15} /> Contact</a>
+              <a href="#" className="hover:text-[#024B33] dark:hover:text-emerald-200">Back to top</a>
             </div>
           </div>
         </div>

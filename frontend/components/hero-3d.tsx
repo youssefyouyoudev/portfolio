@@ -26,10 +26,10 @@ export default function Hero3D() {
         <pointLight position={[3, 4, 5]} intensity={2.5} color="#67e8f9" />
         <CodeCube />
       </Canvas>
-      <div className="pointer-events-none absolute left-5 top-5 w-56 rounded-xl border border-cyan-300/25 bg-slate-950/78 p-3 font-mono text-[10px] text-cyan-100 shadow-2xl backdrop-blur">
-        <div className="text-cyan-300">GET /api/projects</div>
+      <div className="pointer-events-none absolute left-5 top-5 w-56 rounded-xl border border-emerald-300/25 bg-slate-950/78 p-3 font-mono text-[10px] text-emerald-100 shadow-2xl backdrop-blur">
+        <div className="text-emerald-300">GET /api/projects</div>
         <div className="mt-1 text-white/70">Laravel Resource - Next UI</div>
-        <div className="mt-2 h-1.5 rounded bg-cyan-300/70" />
+        <div className="mt-2 h-1.5 rounded bg-emerald-300/70" />
         <div className="mt-1 h-1.5 w-3/4 rounded bg-blue-400/60" />
       </div>
     </div>

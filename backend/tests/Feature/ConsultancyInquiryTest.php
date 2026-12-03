@@ -1,0 +1,75 @@
+<?php
+
+use App\Jobs\SendInquiryNotification;
+use App\Models\ContactMessage;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Queue;
+use Laravel\Sanctum\Sanctum;
+
+uses(RefreshDatabase::class);
+function inquiryPayload(): array
+{
+    return ['name' => 'Test Owner', 'email' => 'owner@example.com', 'project_type' => 'B2B website', 'budget_range' => 'Not sure yet', 'message' => 'We need a reliable business website and inquiry flow.', 'inquiry_kind' => 'project', 'preferred_language' => 'fr', 'privacy_acknowledged' => true];
+}
+it('stores a commercial inquiry and history without fingerprint data', function () {
+    $this->postJson('/api/contact', inquiryPayload() + ['attribution' => ['landing_page' => '/fr/start-project', 'utm_source' => 'newsletter']])->assertCreated();
+    $lead = ContactMessage::firstOrFail();
+    expect($lead->preferred_language)->toBe('fr')->and($lead->status)->toBe('new')->and($lead->privacy_acknowledged_at)->not->toBeNull()->and($lead->ip_address)->toBeNull()->and($lead->activities()->count())->toBe(1);
+});
+it('requires privacy acknowledgement and rejects honeypot submissions', function () {
+    $this->postJson('/api/contact', array_replace(inquiryPayload(), ['privacy_acknowledged' => false, 'website' => 'spam']))->assertUnprocessable()->assertJsonValidationErrors(['privacy_acknowledged', 'website']);
+    $this->assertDatabaseCount('contact_messages', 0);
+});
+it('validates audit URLs without requesting them', function () {
+    $this->postJson('/api/contact', array_replace(inquiryPayload(), ['inquiry_kind' => 'audit', 'website_url' => 'file:///etc/passwd']))->assertUnprocessable()->assertJsonValidationErrors('website_url');
+});
+it('rejects forged pipeline fields and attribution keys from public callers', function () {
+    $this->postJson('/api/contact', inquiryPayload() + ['status' => 'won', 'private_notes' => 'forged', 'attribution' => ['secret' => 'no']])->assertUnprocessable();
+    $this->postJson('/api/contact', inquiryPayload() + ['status' => 'won', 'private_notes' => 'forged'])->assertCreated();
+    expect(ContactMessage::first()->status)->toBe('new')->and(ContactMessage::first()->private_notes)->toBeNull();
+});
+it('preserves the legacy contact contract', function () {
+    $data = inquiryPayload();
+    unset($data['inquiry_kind'],$data['privacy_acknowledged']);
+    $this->postJson('/api/contact', $data)->assertCreated();
+});
+it('keeps a saved inquiry when notification dispatch fails', function () {
+    config(['consultancy.notify' => true]);
+    Queue::shouldReceive('connection')->andThrow(new RuntimeException('queue unavailable'));
+    $this->postJson('/api/contact', inquiryPayload())->assertCreated();
+    $this->assertDatabaseCount('contact_messages', 1);
+});
+it('requires authentication and admin authorization for leads', function () {
+    $this->getJson('/api/admin/leads')->assertUnauthorized();
+    Sanctum::actingAs(User::factory()->create(['is_admin' => false]));
+    $this->getJson('/api/admin/leads')->assertForbidden();
+});
+it('updates the pipeline with history and separates currency totals', function () {
+    Sanctum::actingAs(User::factory()->create(['is_admin' => true]));
+    $a = ContactMessage::create(array_diff_key(inquiryPayload(), ['privacy_acknowledged' => true]));
+    $b = ContactMessage::create(array_diff_key(inquiryPayload(), ['privacy_acknowledged' => true]));
+    $this->patchJson('/api/admin/leads/'.$a->id, ['status' => 'qualified', 'estimated_value' => 5000, 'currency' => 'MAD', 'activity' => 'Discovery follow-up'])->assertOk()->assertJsonPath('status', 'qualified');
+    $this->patchJson('/api/admin/leads/'.$b->id, ['status' => 'proposal_sent', 'estimated_value' => 1000, 'currency' => 'USD'])->assertOk();
+    expect($a->activities()->count())->toBe(1);
+    $this->getJson('/api/admin/leads/report')->assertOk()->assertJsonCount(2, 'pipeline_by_currency');
+    $this->getJson('/api/admin/leads?status=qualified')->assertOk()->assertJsonCount(1, 'data');
+});
+it('requires currency when setting a lead value', function () {
+    Sanctum::actingAs(User::factory()->create(['is_admin' => true]));
+    $lead = ContactMessage::create(array_diff_key(inquiryPayload(), ['privacy_acknowledged' => true]));
+    $this->patchJson('/api/admin/leads/'.$lead->id, ['estimated_value' => 200])->assertUnprocessable();
+});
+it('exports only to an authenticated admin and neutralizes spreadsheet formulas', function () {
+    $this->getJson('/api/admin/leads/export')->assertUnauthorized();
+    Sanctum::actingAs(User::factory()->create(['is_admin' => true]));
+    $lead = ContactMessage::create(array_replace(array_diff_key(inquiryPayload(), ['privacy_acknowledged' => true]), ['name' => '=1+1']));
+    $response = $this->get('/api/admin/leads/export')->assertOk();
+    expect($response->streamedContent())->toContain("'=1+1");
+});
+it('queues only after durable storage when notifications are enabled', function () {
+    Queue::fake();
+    config(['consultancy.notify' => true]);
+    $this->postJson('/api/contact', inquiryPayload())->assertCreated();
+    Queue::assertPushed(SendInquiryNotification::class, fn ($job) => ContactMessage::whereKey($job->leadId)->exists());
+});

@@ -43,12 +43,12 @@ function quickPrompt(action: string) {
   }[action] ?? action;
 }
 
-export function ChatWidget() {
+export function ChatWidget({initialOpen=false}:{initialOpen?:boolean}={}) {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const listRef = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(true);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(initialOpen);
   const [input, setInput] = useState("");
   const [sessionId, setSessionId] = useState(() => (typeof window !== "undefined" ? localStorage.getItem(sessionIdKey) ?? "" : ""));
   const [messages, setMessages] = useState<ChatMessage[]>(() => {
@@ -199,17 +199,17 @@ export function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 18, scale: 0.98 }}
             transition={transition}
-            className="mb-4 flex h-[min(680px,calc(100vh-8rem))] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[2rem] border border-sky-200/75 bg-white/94 shadow-[0_26px_100px_rgba(14,165,233,.24)] backdrop-blur-2xl dark:border-cyan-300/20 dark:bg-slate-950/94 dark:shadow-[0_26px_100px_rgba(2,8,23,.72)] sm:w-[430px]"
+            className="mb-4 flex h-[min(680px,calc(100vh-8rem))] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[2rem] border border-emerald-200/75 bg-white/94 shadow-[0_26px_100px_rgba(14,165,233,.24)] backdrop-blur-2xl dark:border-emerald-300/20 dark:bg-slate-950/94 dark:shadow-[0_26px_100px_rgba(2,8,23,.72)] sm:w-[430px]"
           >
-            <header className="relative overflow-hidden border-b border-sky-200/70 bg-gradient-to-br from-sky-50 via-white to-cyan-50 p-4 dark:border-cyan-300/15 dark:from-cyan-300/12 dark:via-slate-900 dark:to-slate-950">
-              <div className="absolute right-4 top-4 h-20 w-20 rounded-full bg-cyan-300/20 blur-3xl" />
+            <header className="relative overflow-hidden border-b border-emerald-200/70 bg-gradient-to-br from-emerald-50 via-white to-emerald-50 p-4 dark:border-emerald-300/15 dark:from-emerald-300/12 dark:via-slate-900 dark:to-slate-950">
+              <div className="absolute right-4 top-4 h-20 w-20 rounded-full bg-emerald-300/20 blur-3xl" />
               <div className="relative flex items-start justify-between gap-4">
                 <div className="flex gap-3">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-sky-500 to-cyan-300 text-white shadow-lg shadow-cyan-500/25">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-300 text-white shadow-lg shadow-emerald-500/25">
                     <Bot size={23} aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="text-xs font-black uppercase tracking-[0.2em] text-sky-700 dark:text-cyan-300">AI assistant</p>
+                    <p className="text-xs font-black uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-300">AI assistant</p>
                     <h2 className="mt-1 text-lg font-black text-slate-950 dark:text-white">Ask about Youssef</h2>
                     <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-300">Services, projects, pricing direction and contact options.</p>
                   </div>
@@ -218,7 +218,7 @@ export function ChatWidget() {
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close chatbot"
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-sky-200/80 bg-white/80 text-slate-700 transition hover:border-sky-400/50 hover:text-sky-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200"
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-emerald-200/80 bg-white/80 text-slate-700 transition hover:border-emerald-400/50 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200"
                 >
                   <ChevronDown size={18} />
                 </button>
@@ -231,8 +231,8 @@ export function ChatWidget() {
                   <div
                     className={`max-w-[85%] rounded-3xl px-4 py-3 text-sm leading-6 ${
                       message.role === "user"
-                        ? "bg-gradient-to-r from-sky-500 to-cyan-300 font-semibold text-white shadow-lg shadow-cyan-500/20"
-                        : "border border-sky-200/70 bg-sky-50 text-slate-700 dark:border-white/10 dark:bg-white/[0.055] dark:text-slate-200"
+                        ? "bg-gradient-to-r from-emerald-500 to-emerald-300 font-semibold text-white shadow-lg shadow-emerald-500/20"
+                        : "border border-emerald-200/70 bg-emerald-50 text-slate-700 dark:border-white/10 dark:bg-white/[0.055] dark:text-slate-200"
                     }`}
                   >
                     {message.content}
@@ -242,8 +242,8 @@ export function ChatWidget() {
 
               {loading ? (
                 <div className="flex justify-start">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-sky-200/70 bg-sky-50 px-4 py-2 text-sm font-semibold text-slate-600 dark:border-white/10 dark:bg-white/[0.055] dark:text-slate-300">
-                    <Loader2 size={15} className="animate-spin text-sky-600 dark:text-cyan-300" /> Thinking...
+                  <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200/70 bg-emerald-50 px-4 py-2 text-sm font-semibold text-slate-600 dark:border-white/10 dark:bg-white/[0.055] dark:text-slate-300">
+                    <Loader2 size={15} className="animate-spin text-emerald-600 dark:text-emerald-300" /> Thinking...
                   </div>
                 </div>
               ) : null}
@@ -251,13 +251,13 @@ export function ChatWidget() {
               {error ? <p className="rounded-2xl border border-rose-300/45 bg-rose-50 p-3 text-xs font-semibold text-rose-800 dark:border-rose-300/25 dark:bg-rose-400/10 dark:text-rose-100">{error}</p> : null}
 
               {leadOpen ? (
-                <form onSubmit={submitLead} className="grid gap-3 rounded-3xl border border-cyan-300/25 bg-cyan-50/70 p-4 dark:bg-cyan-300/[0.07]">
+                <form onSubmit={submitLead} className="grid gap-3 rounded-3xl border border-emerald-300/25 bg-emerald-50/70 p-4 dark:bg-emerald-300/[0.07]">
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <p className="text-sm font-black text-slate-950 dark:text-white">Request a quote</p>
                       <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">This saves a lead in MySQL for Youssef to review.</p>
                     </div>
-                    <button type="button" onClick={() => setLeadOpen(false)} aria-label="Close quote form" className="text-slate-500 hover:text-sky-700 dark:hover:text-cyan-100">
+                    <button type="button" onClick={() => setLeadOpen(false)} aria-label="Close quote form" className="text-slate-500 hover:text-emerald-700 dark:hover:text-emerald-100">
                       <X size={16} />
                     </button>
                   </div>
@@ -270,7 +270,7 @@ export function ChatWidget() {
                   </div>
                   <input name="deadline" placeholder="Deadline" className="field min-h-11 text-sm" />
                   <textarea name="notes" placeholder="Short business goal or current problem" className="field min-h-24 text-sm" />
-                  <button disabled={leadStatus === "loading"} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-cyan-300 px-4 text-sm font-black text-white shadow-lg shadow-cyan-500/20 disabled:opacity-60">
+                  <button disabled={leadStatus === "loading"} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-300 px-4 text-sm font-black text-white shadow-lg shadow-emerald-500/20 disabled:opacity-60">
                     {leadStatus === "loading" ? <Loader2 size={15} className="animate-spin" /> : <BriefcaseBusiness size={15} />} Send request
                   </button>
                   {leadStatus === "error" ? <p className="text-xs font-semibold text-rose-700 dark:text-rose-200">Could not save the lead. Please try again or use /contact.</p> : null}
@@ -279,14 +279,14 @@ export function ChatWidget() {
               ) : null}
             </div>
 
-            <div className="border-t border-sky-200/70 p-4 dark:border-white/10">
+            <div className="border-t border-emerald-200/70 p-4 dark:border-white/10">
               <div className="mb-3 flex gap-2 overflow-x-auto pb-1">
                 {quickActions.map((action) => (
                   <button
                     key={action}
                     type="button"
                     onClick={() => handleQuickAction(action)}
-                    className="shrink-0 rounded-full border border-sky-200/80 bg-white px-3 py-2 text-xs font-black text-sky-700 transition hover:border-sky-400/50 hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 dark:border-white/10 dark:bg-white/[0.05] dark:text-cyan-100 dark:hover:border-cyan-300/35"
+                    className="shrink-0 rounded-full border border-emerald-200/80 bg-white px-3 py-2 text-xs font-black text-emerald-700 transition hover:border-emerald-400/50 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 dark:border-white/10 dark:bg-white/[0.05] dark:text-emerald-100 dark:hover:border-emerald-300/35"
                   >
                     {action}
                   </button>
@@ -299,13 +299,13 @@ export function ChatWidget() {
                   value={input}
                   onChange={(event) => setInput(event.target.value)}
                   placeholder="Ask about services, pricing or projects..."
-                  className="min-h-11 flex-1 rounded-full border border-sky-200/80 bg-white px-4 text-sm font-semibold text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-4 focus:ring-sky-300/15 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-100 dark:focus:border-cyan-300/45"
+                  className="min-h-11 flex-1 rounded-full border border-emerald-200/80 bg-white px-4 text-sm font-semibold text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-300/15 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-100 dark:focus:border-emerald-300/45"
                 />
                 <button
                   type="submit"
                   disabled={!canSend}
                   aria-label="Send chatbot message"
-                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-r from-sky-500 to-cyan-300 text-white shadow-lg shadow-cyan-500/20 transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 disabled:cursor-not-allowed disabled:opacity-55"
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-r from-emerald-500 to-emerald-300 text-white shadow-lg shadow-emerald-500/20 transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-not-allowed disabled:opacity-55"
                 >
                   <Send size={17} />
                 </button>
@@ -319,14 +319,14 @@ export function ChatWidget() {
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-label="Open Youssef AI assistant chatbot"
-        className="group relative grid h-16 w-16 place-items-center rounded-full border border-cyan-300/30 bg-slate-950 text-cyan-100 shadow-[0_20px_70px_rgba(34,211,238,.28)] transition hover:-translate-y-1 hover:border-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+        className="group relative grid h-16 w-16 place-items-center rounded-full border border-emerald-300/30 bg-slate-950 text-emerald-100 shadow-[0_20px_70px_rgba(34,211,238,.28)] transition hover:-translate-y-1 hover:border-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
       >
-        <span className="absolute inset-0 rounded-full bg-cyan-300/18 opacity-0 blur-xl transition group-hover:opacity-100" />
+        <span className="absolute inset-0 rounded-full bg-emerald-300/18 opacity-0 blur-xl transition group-hover:opacity-100" />
         {open ? <X className="relative" size={24} /> : <MessageCircle className="relative" size={25} />}
-        <span className="absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-full bg-gradient-to-r from-sky-500 to-cyan-300 text-white shadow-lg shadow-cyan-500/30">
+        <span className="absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-full bg-gradient-to-r from-emerald-500 to-emerald-300 text-white shadow-lg shadow-emerald-500/30">
           <Sparkles size={13} />
         </span>
-        <span className="absolute -left-32 top-1/2 hidden -translate-y-1/2 rounded-full border border-cyan-300/20 bg-slate-950/90 px-3 py-2 text-xs font-black text-cyan-50 opacity-0 shadow-xl backdrop-blur-xl transition group-hover:opacity-100 md:block">
+        <span className="absolute -left-32 top-1/2 hidden -translate-y-1/2 rounded-full border border-emerald-300/20 bg-slate-950/90 px-3 py-2 text-xs font-black text-emerald-50 opacity-0 shadow-xl backdrop-blur-xl transition group-hover:opacity-100 md:block">
           Ask Youssef&apos;s AI
         </span>
       </button>

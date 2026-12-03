@@ -27,7 +27,7 @@ export function CvDownloadButton() {
   }
 
   return (
-    <button onClick={download} disabled={loading} className="mt-6 inline-flex rounded-full bg-cyan-300 px-5 py-3 font-bold text-slate-950 transition hover:bg-white disabled:opacity-60">
+    <button onClick={download} disabled={loading} className="mt-6 inline-flex rounded-full bg-emerald-300 px-5 py-3 font-bold text-slate-950 transition hover:bg-white disabled:opacity-60">
       {loading ? "Tracking download..." : "Download PDF"}
     </button>
   );

@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Models\BlogPost;
 use App\Models\AboutSection;
 use App\Models\BlogCategory;
+use App\Models\BlogPost;
 use App\Models\BlogTag;
 use App\Models\Certification;
 use App\Models\ChatbotKnowledge;
@@ -35,11 +35,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::query()->updateOrCreate([
+        User::query()->firstOrCreate([
             'email' => 'contact@youssefyouyou.com',
         ], [
             'name' => 'Youssef Youyou',
-            'password' => Hash::make('ChangeThisStrongPassword!2026'),
+            // Existing credentials must never be reset by a content seed.
+            // A new account requires an owner-supplied secret; random fallback is intentionally unknowable.
+            'password' => Hash::make(env('ADMIN_INITIAL_PASSWORD') ?: bin2hex(random_bytes(32))),
             'is_admin' => true,
         ]);
 

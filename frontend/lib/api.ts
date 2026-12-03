@@ -20,7 +20,7 @@ type FallbackBlogPost = (typeof fallbackBlogPosts)[number];
 
 const projectImageBySlug: Record<string, string> = {
   rifitv: "/images/projects/rifitv-showcase.png",
-  erplus: "/images/projects/erplus-showcase.png",
+  erplus: "/images/projects/erplus-public-website.png",
   "digital-archiving-system": "/images/projects/digital-archiving-showcase.png",
   "social-media-management-saas": "/images/projects/social-media-saas-showcase.png",
   "ecommerce-client-portal": "/images/projects/ecommerce-client-portal-showcase.png",
@@ -54,6 +54,7 @@ function canonicalBlogSlug(slug: string) {
 async function fetchJson<T>(path: string, init?: NextFetchInit): Promise<T | null> {
   try {
     const response = await fetch(`${apiBase}${path}`, {
+      signal: AbortSignal.timeout(5000),
       ...init,
       next: { revalidate: 300, ...(init?.next ?? {}) },
       headers: { Accept: "application/json", ...(init?.headers ?? {}) },

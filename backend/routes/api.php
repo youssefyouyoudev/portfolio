@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\Admin\AuthController;
 use App\Http\Controllers\Api\Admin\CmsController;
+use App\Http\Controllers\Api\Admin\LeadController;
 use App\Http\Controllers\Api\ChatbotController;
 use App\Http\Controllers\Api\PortfolioController;
 use Illuminate\Support\Facades\Route;
@@ -47,6 +48,11 @@ Route::prefix('admin')->group(function (): void {
         Route::get('/me', [AuthController::class, 'me']);
         Route::post('/logout', [AuthController::class, 'logout']);
         Route::get('/dashboard', [CmsController::class, 'dashboard']);
+        Route::get('/leads/report', [LeadController::class, 'report']);
+        Route::get('/leads/export', [LeadController::class, 'export']);
+        Route::get('/leads', [LeadController::class, 'index']);
+        Route::get('/leads/{lead}', [LeadController::class, 'show'])->whereNumber('lead');
+        Route::patch('/leads/{lead}', [LeadController::class, 'update'])->whereNumber('lead');
         Route::post('/media/upload', [CmsController::class, 'upload']);
         Route::post('/projects/{project}/images', [CmsController::class, 'attachProjectImage']);
         Route::patch('/contact-messages/{message}/mark', [CmsController::class, 'markMessage']);

@@ -111,7 +111,7 @@ export const projects = [
     subtitle: "Business Management Platform - Laravel - React - MySQL",
     shortDescription: "A multi-module Laravel and React business platform for structured company workflows across HR, inventory, finance and collaboration.",
     caseStudyUrl: "/projects/erplus",
-    image: "/images/projects/erplus-showcase.png",
+    image: "/images/projects/erplus-public-website.png",
     imageAlt: "ERPlus HR and inventory management dashboard",
     seoTitle: "ERPlus Case Study — Laravel & React ERP Platform | Youssef Youyou",
     seoDescription: "ERPlus is a Laravel and React multi-module business platform for company-scoped HR, inventory, finance and collaboration workflows.",
