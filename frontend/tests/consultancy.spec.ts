@@ -42,7 +42,7 @@ test("mobile navigation opens, closes with Escape and restores focus",async({pag
 test("French and Arabic homepages and contact flows are localized",async({page})=>{
   for(const [locale,heading,dir]of [["fr","Des logiciels","ltr"],["ar","برمجيات","rtl"]]){
     await page.goto(`/${locale}`);await expect(page.locator("h1")).toContainText(heading);await expect(page.locator("html")).toHaveAttribute("lang",locale);await expect(page.locator(".yy-site")).toHaveAttribute("dir",dir);await page.screenshot({path:`${shots}/${locale}-homepage.png`,fullPage:true});
-    await page.goto(`/${locale}/start-project`);await expect(page.locator("form")).toBeVisible();await expect(page.locator('textarea[name="message"]')).toBeVisible();
+    await page.goto(`/${locale}/start-project`);const form=page.locator("form:visible");await expect(form).toHaveCount(1);await expect(form.locator('textarea[name="message"]')).toBeVisible();
   }
 });
 test("inquiry validates, preserves steps and submits the compatible API contract",async({page})=>{
@@ -66,6 +66,12 @@ test("metadata, alternates, sitemap and private indexing",async({page,request})=
  await page.goto("/fr");await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href",/\/fr\/?$/);await expect(page.locator('link[hreflang="ar"]')).toHaveAttribute("href",/\/ar\/?$/);
  await page.goto("/admin/leads");await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content",/noindex/);
  const sitemap=await request.get("/sitemap.xml");expect(sitemap.ok()).toBeTruthy();expect(await sitemap.text()).toContain("/projects/erplus");
+});
+test("HTTP requests redirect to HTTPS and preserve the requested path",async({request})=>{
+ const base=new URL(process.env.PLAYWRIGHT_BASE_URL??"http://127.0.0.1:3100");
+ const url=new URL('/pricing?release_check=https',base);url.protocol="http:";
+ const response=await request.get(url.toString(),{maxRedirects:0,headers:base.hostname==="127.0.0.1"?{"X-Forwarded-Proto":"http"}:{}});
+ expect(response.status()).toBe(308);const location=new URL(response.headers().location);expect(location.protocol).toBe("https:");expect(location.hostname).toBe("www.youssefyouyou.com");expect(location.pathname).toBe("/pricing");expect(location.searchParams.get("release_check")).toBe("https");
 });
 test("market choice persists between pricing and the scope planner",async({page})=>{
  await page.goto("/pricing");await page.getByRole("combobox",{name:"Market and currency"}).selectOption("USD");await expect(page.locator('.yy-market select')).toHaveValue("USD");await page.goto("/project-estimate");expect(await page.evaluate(()=>localStorage.getItem("yy-market"))).toBe("USD");await expect(page.getByRole("combobox",{name:"Price book",exact:true})).toHaveValue("USD");
