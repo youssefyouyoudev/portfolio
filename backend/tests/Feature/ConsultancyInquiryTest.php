@@ -3,11 +3,18 @@
 use App\Jobs\SendInquiryNotification;
 use App\Models\ContactMessage;
 use App\Models\User;
+use Filament\Panel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Sanctum\Sanctum;
 
 uses(RefreshDatabase::class);
+
+it('restricts the preserved Filament panel to administrators in production', function () {
+    $panel = Panel::make()->id('admin');
+    expect(User::factory()->make(['is_admin' => true])->canAccessPanel($panel))->toBeTrue();
+    expect(User::factory()->make(['is_admin' => false])->canAccessPanel($panel))->toBeFalse();
+});
 function inquiryPayload(): array
 {
     return ['name' => 'Test Owner', 'email' => 'owner@example.com', 'project_type' => 'B2B website', 'budget_range' => 'Not sure yet', 'message' => 'We need a reliable business website and inquiry flow.', 'inquiry_kind' => 'project', 'preferred_language' => 'fr', 'privacy_acknowledged' => true];
