@@ -9,9 +9,9 @@ test.beforeEach(async({page})=>{
   await page.route("**/api/chatbot/**",route=>route.fulfill({status:200,contentType:"application/json",body:'{"enabled":false}'}));
 });
 test("approved hero, main CTAs and honest proof",async({page})=>{
-  await page.goto("/");await expect(page.locator("h1")).toContainText("Software that moves");
-  await expect(page.locator(".yy-hero-photo img")).toHaveAttribute("src",/founder.webp/);
-  await expect.poll(()=>page.locator(".yy-hero-photo img").evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await page.goto("/");await expect(page.getByRole("heading",{level:1})).toContainText("Software that moves");
+  await expect(page.locator(".yy-hero-photo:visible img")).toHaveAttribute("src",/founder.webp/);
+  await expect.poll(()=>page.locator(".yy-hero-photo:visible img").evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await expect(page.getByRole("link",{name:"Discuss your project"}).first()).toHaveAttribute("href","/start-project");
   await expect(page.locator("main")).not.toContainText(/30\+|10\+ happy|100% satisfaction|Hire Me/);
   expect(await page.locator(".yy-work-card").count()).toBeGreaterThanOrEqual(3);
@@ -19,9 +19,9 @@ test("approved hero, main CTAs and honest proof",async({page})=>{
 test("responsive layouts preserve the hero without horizontal overflow",async({page})=>{
   for(const width of [320,375,390,430,768,1024,1280,1440,1920]){
     await page.setViewportSize({width,height:1000});await page.goto("/");
-    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.getByRole("heading",{level:1})).toBeVisible();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${width}px horizontal overflow`).toBeTruthy();
-    const hero=await page.locator(".yy-hero-photo").boundingBox();expect(hero?.height).toBeGreaterThan(200);
+    const hero=await page.locator(".yy-hero-photo:visible").boundingBox();expect(hero?.height).toBeGreaterThan(200);
   }
 });
 test("desktop and mobile theme screenshots and persistence",async({page})=>{
@@ -41,7 +41,7 @@ test("mobile navigation opens, closes with Escape and restores focus",async({pag
 });
 test("French and Arabic homepages and contact flows are localized",async({page})=>{
   for(const [locale,heading,dir]of [["fr","Des logiciels","ltr"],["ar","برمجيات","rtl"]]){
-    await page.goto(`/${locale}`);await expect(page.locator("h1")).toContainText(heading);await expect(page.locator("html")).toHaveAttribute("lang",locale);await expect(page.locator(".yy-site")).toHaveAttribute("dir",dir);await page.screenshot({path:`${shots}/${locale}-homepage.png`,fullPage:true});
+    await page.goto(`/${locale}`);await expect(page.getByRole("heading",{level:1})).toContainText(heading);await expect(page.locator("html")).toHaveAttribute("lang",locale);await expect(page.locator(".yy-site:visible")).toHaveAttribute("dir",dir);await page.screenshot({path:`${shots}/${locale}-homepage.png`,fullPage:true});
     await page.goto(`/${locale}/start-project`);const form=page.locator("form:visible");await expect(form).toHaveCount(1);await expect(form.locator('textarea[name="message"]')).toBeVisible();
   }
 });
@@ -59,7 +59,7 @@ test("inquiry failure retains information and shows an accessible error",async({
  await page.route("**/api/contact",r=>r.fulfill({status:503,contentType:"application/json",body:'{}'}));await page.goto("/contact");await page.locator('[name="message"]').fill("We need a clear and reliable business website.");await page.getByRole("button",{name:"Continue",exact:true}).click();await page.getByRole("button",{name:"Continue",exact:true}).click();await page.locator('[name="name"]').fill("QA Owner");await page.locator('[name="email"]').fill("owner@example.com");await page.locator('[name="privacy_acknowledged"]').check();await page.getByRole("button",{name:"Send inquiry"}).click();await expect(page.locator("form [role=alert]")).toBeVisible();await expect(page.locator('[name="email"]')).toHaveValue("owner@example.com");
 });
 test("commercial routes and original URLs remain available",async({page})=>{
- for(const path of ["/services","/services/business-website-development","/services/laravel-developer-morocco","/projects/erplus","/pricing","/about","/contact","/free-website-audit","/for-agencies","/cv","/fr/developpeur-web-nador","/ar/web-developer-nador"]){const res=await page.goto(path);expect(res?.status(),path).toBe(200);await expect(page.locator("h1")).toBeVisible();}
+ for(const path of ["/services","/services/business-website-development","/services/laravel-developer-morocco","/projects/erplus","/pricing","/about","/contact","/free-website-audit","/for-agencies","/cv","/fr/developpeur-web-nador","/ar/web-developer-nador"]){const res=await page.goto(path);expect(res?.status(),path).toBe(200);await expect(page.getByRole("heading",{level:1})).toBeVisible();}
  for(const [name,path]of [["service","/services/custom-software-development"],["case-study","/projects/erplus"],["pricing","/pricing"],["admin-lead-pipeline","/admin/leads"]]){await page.goto(path);await page.screenshot({path:`${shots}/${name}.png`,fullPage:true});}
 });
 test("metadata, alternates, sitemap and private indexing",async({page,request})=>{

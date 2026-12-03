@@ -33,4 +33,6 @@ Documented project fallbacks supplement API collections on commercial pages. Whe
 Dependencies were updated within the existing framework majors to address audits: Next.js 16.5.0 and Laravel 12.75.0. Composer platform is pinned to PHP 8.2.0 for dependency resolution, preserving the repository's minimum PHP compatibility rather than selecting PHP-8.4-only Symfony components on the development host.
 
 ## Release constraints
-No production DB migration, seed, account login, external email or traffic change was performed. Legal data, pricing changes, retention periods and real project screenshot permissions need owner verification. See test results and final report for measured limits.
+After the initial local implementation, the owner authorized production deployment. The additive migration was validated on a restored MySQL database and then applied live, with original record counts preserved. A separately approved admin credential rotation was verified through actual authenticated API access. No seeding, DNS change or external email was performed. Legal data, proposed pricing changes and retention policies still require owner verification. See the production release report for the latest operational evidence.
+
+Production discovery found an existing Filament 3 panel absent from the original Git checkout. Its provider, compatible dependencies and generated-asset publication hook were preserved in the repository. `User::canAccessPanel()` now requires `is_admin`, so the panel remains correctly authorized when Laravel runs in production mode.

@@ -23,5 +23,21 @@ An intermediate run performed while the browser suite was consuming CPU scored 7
 ## Implementation details
 Approved originals remain intact; responsive Next.js images use optimized WebP derivatives. Fonts are served through Next.js font output. Content is server-rendered with revalidation where appropriate. Large historic animation/chart components are not imported by the new homepage. The existing assistant is deferred until requested. Layout boxes reserve image space. Reduced-motion preferences are supported.
 
+## Public production measurement
+
+The deployed HTTPS site was subsequently measured using the same Lighthouse mobile simulation. The final hardened-release audit is in `lighthouse-production-release.report.html` and `.json`, recorded at `2026-12-03T22:48:51.318Z`.
+
+| Check | Public production run |
+|---|---:|
+| Performance | 96 |
+| Accessibility | 100 |
+| Best practices | 100 |
+| SEO | 100 |
+| LCP | 2.6 seconds |
+| CLS | 0 |
+| TBT | 120 ms |
+
+An earlier production run (`lighthouse-production.*`) also scored 96/100/100/100. Production meets the category-score targets; the measured 2.6-second LCP is slightly above the brief's 2.5-second target, so that target is not claimed as achieved in production. No run warnings were reported. These are lab samples, not field percentiles or an INP measurement.
+
 ## Limits and next measurement
-No production mobile network, cache/CDN behavior, real-device INP, Search Console field data or authenticated admin performance has been measured. Repeat staging checks with actual API/media configuration, then use real visitor data to prioritize improvements. Lighthouse accessibility and SEO scores do not replace manual audits, legal review, content verification or real search outcomes.
+Public production delivery has now been measured, but real-device INP, Search Console field data and authenticated admin performance have not. Use real visitor data to prioritize subsequent improvements. Lighthouse accessibility and SEO scores do not replace manual audits, legal review, content verification or real search outcomes.

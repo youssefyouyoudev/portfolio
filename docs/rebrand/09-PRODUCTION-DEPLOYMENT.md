@@ -1,7 +1,7 @@
 # Release and rollback procedure
 
 ## Current boundary
-Prepared locally on `codex/yy-2027-consultancy`. No production traffic, DNS, credentials, migrations, seeders or external mail were changed. This document is a procedure for a verified operator; repository paths, ports and process names must be checked on the actual Ubuntu host before executing commands.
+Originally prepared on `codex/yy-2027-consultancy`. The owner subsequently authorized the production release and separately approved the admin credential rotation. Deployment evidence is recorded in `11-PRODUCTION-RELEASE.md`. The procedure below remains the reference for future releases; verify paths, processes and environment on the actual host before executing commands.
 
 ## Before approval
 1. Review diff and owner decisions: legal identity/notice, retention, contact channels, international pricing, real project screenshot permissions, full editorial translations and notification configuration.
