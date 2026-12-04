@@ -4,6 +4,8 @@ Baseline: `6d50d5223fb4f68f6327fb63c32f8c23f5ff2481`, clean main, 4 December 202
 
 Baseline checks: 17 backend tests / 56 assertions passed; frontend lint passed; production build passed (158 routes). Approved YY-Hero-Original.png is byte-identical to the preserved founder-original.png (SHA-256 `7940931e1e863776ba33cbaa2fb835b51012714575c1e2c1964225567fdf384b`). Source hero and logos remain unchanged.
 
+The table below is the initial audit snapshot; final dispositions at the end supersede its pending checkpoint cells.
+
 | ID | Fresh evidence / reproduction | Status and root cause | Implementation / acceptance | Approval dependency | Commit |
 |---|---|---|---|---|---|
 | A01 | Phase 2 library is commercial but its five cards are a separate frontend array | Improve: duplicated source bypasses CMS | Use existing project records and localized case-study fields; verify hide/edit behavior | No approval for reversible code | Pending |
@@ -46,3 +48,20 @@ Separately authorized Invoix containment is live: public credential URL returns 
 The owner explicitly instructed: “continue until u finish and production ready and deploy.” This authorizes the Phase 3 main push and production rollout; no repeated release approval is required. Final browser verification passed 25 tests; backend verification passed 25 tests / 109 assertions. The final Ubuntu preview passed nine browser routes with no JavaScript errors, catalog version 3/seven cases, and three specific service-interest writes to its isolated MySQL database.
 
 Fresh production API inspection found legacy RiFiTV still featured. The initial commercial import now applies the reviewed featured/order selection once when migrating a legacy record, preserving its publication state and other owner content. Subsequent imports preserve commercial owner edits and selection. A regression test verifies that distinction. The intended default home selection is ERPlus, AyaKantana and Control, rather than promoting an empty media schedule because of an old legacy flag.
+
+## Final dispositions — deployed application source 1db660d
+
+| ID | Disposition / root cause and fix | Acceptance evidence | Approval / remaining dependency |
+|---|---|---|---|
+| A01 | Resolved: replaced separate recruiter-era catalog array with existing CMS commercial records and honest classifications | Seven cases, filters, owner hide/edit/delete regression tests, live library 200 | Authorized |
+| A02 | Resolved/preserved: Phase 2 real ERP walkthrough retained and migrated into three-language CMS content; public product link verified | Seven dated actual application views, erplus.ma 200, 21 localized case routes | No adoption/result claim |
+| A03 | Resolved: Control now has authenticated isolated captures; RiFiTV uses actual empty public schedule instead of schematic | Reviewed derivatives and real source/runtime provenance | Real infrastructure operations/broadcast rights not claimed |
+| A04 | Already single-step at baseline; preserved and hardened with replay protection and exact CTA | Browser lost-response retry; one real production QA lead/activity across two requests; admin read 200 | No external mail sent |
+| A05 | Resolved: eleven scoped offers, independent currency books, service/market preselection, editable approved Settings overrides | Six MAD values preserved; three new service interests stored; browser selectors passed | New numeric prices need separate approval |
+| A06 | Improved: eight scopes, specific discovery/FAQ content, real evidence links and regional journeys | Build, 57 local route checks, 36 live browser routes | Native-mobile delivery proof withheld until source available |
+| A07 | Reported live inconsistency not reproduced in fresh checks; deployed one verified release and compared origin/CDN/API | Matching title/H1 and 200 on six pairs, API version 3/seven cases, correct build/SHA and hashes | Search-engine cached index freshness not established |
+| A08 | Resolved for selected/core scope: EN/FR/AR copy, taxonomy, status, image text, metadata, RTL and currency handling | 216 layout combinations; selected canonicals/titles/sitemap verified | Legacy articles are not relabeled as translated |
+| A09 | Core production readiness verified; dependency/build/auth/storage/admin/accessibility/performance evidence recorded | 25 backend tests/109 assertions, 25 browser tests, live QA and 18 public Lighthouse runs; backup restore rehearsal | Real SMTP receipt, field INP and native AT/zoom remain N/V |
+| A10 | Improved: authorized Aya delivered-client proof and 22 authentic reviewed assets; no fabricated endorsements | Live asset/source hashes, explicit permissions, realistic classifications and sales drafts | Invoix provider rotation and unavailable Transportation source remain explicit |
+
+Production traffic switch was expressly authorized and completed. The temporary deployment permission error was corrected before the frontend switch; it is documented in the release evidence. No unknown outcome is converted into a success claim.

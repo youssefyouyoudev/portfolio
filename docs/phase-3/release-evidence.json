@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-04",
+  "baselineSha": "6d50d5223fb4f68f6327fb63c32f8c23f5ff2481",
+  "deployedCodeSha": "1db660d4696d5f487c0e2c3d278b3ee7bf6727c1",
+  "activeBuildId": "0SuTied9SEViN_8FnVs6O",
+  "authorization": "Owner explicitly instructed continuation through production readiness and deployment in this Phase 3 task.",
+  "mainPushed": true,
+  "backendMigration": "Additive nullable replay hashes and market; dry run inspected and MySQL application passed",
+  "catalogVersion": 3,
+  "selectedCases": 7,
+  "featuredCases": ["erplus", "ayakantana", "youssef-control"],
+  "frontendBuild": "Passed on Ubuntu against the real public production API; runtime fixture mode unset",
+  "switch": "Built separately; retained immutable old static chunks; swapped only the portfolio build and reloaded only youssef-frontend",
+  "pm2Status": "online",
+  "productionWorkingTree": "clean after moving the retained previous build outside the checkout",
+  "backupPointer": "/home/youssef/.portfolio-phase3-backup",
+  "previousBuildPointer": "/home/youssef/.portfolio-phase3-previous-next",
+  "backupIntegrity": ["Git bundle verified", "database gzip valid", "build/storage tar valid", "disposable build restore matches build ID and route manifest"],
+  "originCdnChecks": {
+    "paths": ["/", "/fr", "/ar", "/projects/erplus", "/pricing", "/free-website-audit"],
+    "allOriginAndCdn200": true,
+    "sameTitlesAndHeadings": true,
+    "cloudflareStatus": "DYNAMIC"
+  },
+  "productionInquiryCheck": {
+    "first": 201,
+    "identicalKeyReplay": 201,
+    "savedLeadCount": 1,
+    "createdActivityCount": 1,
+    "locale": "ar",
+    "market": "EUR",
+    "authenticatedAdminRead": 200,
+    "fixtureArchivedThenSoftDeleted": true,
+    "testTokenRevoked": true,
+    "notificationsEnabled": false,
+    "mailer": "log",
+    "externalMailAttempted": false
+  },
+  "deploymentIncident": "Backup shell umask initially produced unreadable changed PHP code and temporary API 500s. Restricted backup handling was separated from deployment permissions; changed public code permissions were corrected, production API recovered to 200, the failed frontend build was discarded, and a fresh production-API build passed before the frontend switch. No database restore or unrelated service restart was performed.",
+  "outstanding": [
+    "Real SMTP delivery and inbox receipt remain unverified; notifications stay disabled and admin monitoring is required",
+    "Invoix provider key revocation/rotation and access-history review remain owner actions despite completed URL/web-root containment",
+    "Student Transportation delivered source remains unavailable",
+    "TeleNador public DNS remains unavailable; published case is explicitly a local prototype",
+    "Native browser zoom and field INP are not independently verified"
+  ]
+}

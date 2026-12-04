@@ -18,3 +18,16 @@ The first visible library image is now eager/high priority with sizes matching i
 The browser suite covers 320/390/768/1024/1440/1920 px, EN/FR/AR, light/dark, gallery selection, native-dialog Escape/focus return, mobile-menu focus, validation and inquiry errors. The 768 px pricing overflow was fixed and the full matrix rerun. Axe WCAG A/AA checks pass on tested home themes, inquiry, case library, flagship/Arabic cases, pricing, mobile service and review routes. Reduced-motion preference and a 640 px effective layout viewport corresponding to 200% reflow at 1280 px are tested. Native browser chrome zoom and assistive-technology user testing are not claimed as independently verified. An initial CSS `zoom` experiment was replaced with the correct effective-layout test; it does not reproduce native browser media-query behavior.
 
 Automated scores are supplemental evidence, not WCAG certification. Actual screen-reader journeys, field INP, international mobile networks and post-switch CDN performance remain explicit follow-up checks.
+
+## Post-deployment public measurements
+
+Eighteen sequential live HTTPS Lighthouse runs completed (three per route, same default mobile settings). All six medians meet performance ≥90, accessibility/best practices/SEO ≥95, LCP ≤2.5 seconds and CLS ≤0.1. Full individual runs, including 3.1-second LCP outliers and a performance-89 homepage run, remain in `production-performance-results.json`; medians are not a promise that every request meets the target. No field INP or multi-region field coverage is claimed. The measurement origin is the owner PC against actual Cloudflare production, not the local preview.
+
+| Route | Performance | A11y / best practices / SEO | LCP | CLS | TBT |
+|---|---:|---|---:|---:|---:|
+| `/` | 96 | 100 / 100 / 100 | 2.39 s | 0 | 97 ms |
+| `/projects` | 96 | 100 / 100 / 100 | 2.04 s | 0 | 207 ms |
+| `/projects/erplus` | 93 | 100 / 100 / 100 | 2.39 s | 0 | 152 ms |
+| `/services/business-website-development` | 99 | 100 / 100 / 100 | 1.03 s | 0 | 125 ms |
+| `/pricing` | 96 | 100 / 100 / 100 | 1.16 s | 0 | 172 ms |
+| `/free-website-audit` | 98 | 100 / 100 / 100 | 0.98 s | 0 | 160 ms |
