@@ -75,12 +75,14 @@ it('does not offer notification retry when only a log mailer is configured', fun
 });
 it('records transport acceptance and skips accepted recipients on a sequential retry', function () {
     config(['consultancy.notify' => true, 'consultancy.notification_email' => 'owner@example.test', 'mail.default' => 'smtp']);
-    Mail::shouldReceive('raw')->twice()->andReturnNull();
+    Mail::fake();
     $lead = ContactMessage::create(inquiryPayload());
     (new SendInquiryNotification($lead->id))->handle();
     (new SendInquiryNotification($lead->id))->handle();
     expect($lead->activities()->where('type', 'notification_owner_accepted')->count())->toBe(1)
         ->and($lead->activities()->where('type', 'notification_requester_accepted')->count())->toBe(1);
+    Mail::assertSent(\App\Mail\InquiryReceived::class, 1);
+    Mail::assertSent(\App\Mail\InquiryConfirmation::class, 1);
 });
 it('accepts a minimal website review and preserves optional objectives', function () {
     $minimal = ['inquiry_kind' => 'audit', 'email' => 'review@example.com', 'website_url' => 'https://example.com', 'privacy_acknowledged' => true];

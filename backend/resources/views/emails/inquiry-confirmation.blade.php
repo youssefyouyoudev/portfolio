@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="{{ $language }}" dir="{{ $language === 'ar' ? 'rtl' : 'ltr' }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ $copy['title'] }}</title></head>
+<body style="margin:0;padding:0;background:#FCFAF8;color:#163D30;font-family:Arial,Tahoma,sans-serif;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#FCFAF8;"><tr><td align="center" style="padding:32px 12px;">
+<table role="presentation" width="600" cellspacing="0" cellpadding="0" style="width:100%;max-width:600px;background:#ffffff;border:1px solid #E6E6DF;border-radius:16px;">
+<tr><td style="padding:28px 28px 20px;border-bottom:3px solid #C69540;"><img src="{{ $message->embed($logoPath) }}" width="80" height="40" alt="YoussefYouyou" style="display:block;border:0;"><p style="margin:12px 0 0;font-size:19px;font-weight:bold;color:#024B33;">YoussefYouyou</p><p style="margin:5px 0 0;font-size:12px;letter-spacing:1px;">SOFTWARE CONSULTANCY</p></td></tr>
+<tr><td style="padding:28px;"><p style="margin:0 0 20px;line-height:1.7;">{{ $copy['greeting'] }}{{ $lead->name && $lead->name !== 'Website review requester' ? ' '.$lead->name : '' }},</p><h1 style="margin:0 0 20px;font-size:26px;line-height:1.4;color:#024B33;">{{ $copy['title'] }}</h1><p style="line-height:1.8;">{{ $copy['body'] }}</p><p style="line-height:1.8;">{{ $copy['next'] }}</p><p style="padding:14px;background:#FCFAF8;border-inline-start:3px solid #C69540;">{{ $copy['reference'] }}: <strong dir="ltr">{{ $reference }}</strong></p><p style="line-height:1.8;">{{ $copy['reply'] }}</p><p style="margin:24px 0 0;">Youssef<br><a href="mailto:{{ $contact }}" style="color:#024B33;">{{ $contact }}</a></p><p style="margin:24px 0 0;"><a href="{{ $site.$localePrefix }}" style="display:inline-block;padding:13px 20px;background:#024B33;color:#ffffff;text-decoration:none;border-radius:24px;">{{ $copy['website'] }}</a></p></td></tr>
+<tr><td style="padding:20px 28px;background:#FCFAF8;font-size:12px;line-height:1.8;color:#526359;"><p style="margin:0 0 10px;">{{ $copy['privacy'] }}</p><a href="{{ $site.$localePrefix }}/privacy-policy" style="color:#024B33;">{{ $copy['privacyLink'] }}</a> · <a href="{{ $site }}" style="color:#024B33;">youssefyouyou.com</a></td></tr>
+</table></td></tr></table>
+</body></html>
