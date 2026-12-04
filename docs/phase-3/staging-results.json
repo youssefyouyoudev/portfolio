@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-04",
+  "sourceSha": "a5e603546a1e8e33a53dae97241f31a099dc020d",
+  "environment": "Ubuntu loopback preview over SSH forwarding; separate restricted MySQL schema, fictional leads, notifications disabled and array mail sink",
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "heading": "Software that moves your business forward.",
+      "overflow": false
+    },
+    {
+      "path": "/projects",
+      "status": 200,
+      "heading": "Our Work",
+      "overflow": false
+    },
+    {
+      "path": "/fr/projects/ayakantana",
+      "status": 200,
+      "heading": "Une identité professionnelle portée par des preuves claires.",
+      "overflow": false
+    },
+    {
+      "path": "/ar/projects/erplus",
+      "status": 200,
+      "heading": "مساحة واحدة تربط عمليات الشركة.",
+      "overflow": false
+    },
+    {
+      "path": "/pricing?market=USD",
+      "status": 200,
+      "heading": "Pricing",
+      "overflow": false
+    },
+    {
+      "path": "/services/mobile-app-development",
+      "status": 200,
+      "heading": "Mobile App Development",
+      "overflow": false
+    },
+    {
+      "path": "/morocco",
+      "status": 200,
+      "heading": "Practical digital solutions for Moroccan businesses",
+      "overflow": false
+    },
+    {
+      "path": "/international",
+      "status": 200,
+      "heading": "A direct software partner, wherever you work",
+      "overflow": false
+    },
+    {
+      "path": "/free-website-audit",
+      "status": 200,
+      "heading": "Free preliminary website review",
+      "overflow": false
+    }
+  ],
+  "catalogVersion": 3,
+  "cases": 7,
+  "serviceTests": [
+    {
+      "service": "Mobile app",
+      "status": 201
+    },
+    {
+      "service": "Maintenance & support",
+      "status": 201
+    },
+    {
+      "service": "Agency partnership",
+      "status": 201
+    }
+  ],
+  "javascriptErrors": []
+}

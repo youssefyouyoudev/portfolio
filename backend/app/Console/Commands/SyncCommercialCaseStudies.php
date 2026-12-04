@@ -54,6 +54,11 @@ class SyncCommercialCaseStudies extends Command
                     ]);
                 }
                 $case = $project->case_study ?? [];
+                if ($existing && ! isset($case['commercial'])) {
+                    // Apply the reviewed selection once when migrating legacy cards.
+                    // Later imports preserve owner-managed commercial selection and visibility.
+                    $project->fill(['is_featured' => $item['featured'], 'show_on_homepage' => $item['featured'], 'sort_order' => $item['order']]);
+                }
                 $case['commercial'] = $item;
                 $project->case_study = $case;
                 $project->save();

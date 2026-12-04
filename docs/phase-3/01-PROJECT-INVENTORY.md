@@ -23,3 +23,5 @@ The active portfolio is the `portfolio` monorepo, Next.js frontend plus Laravel 
 | Student Transportation | User authorized sanitized publication but confirmed delivered source is unavailable for now; starter folders are not delivery evidence | Blocked, no fabricated gallery or delivery claim |
 
 Source commit identifiers for the seven selected cases are in `project-inventory.json`. Read-only public visits covered erplus.ma, ayakantana.com, rifimedia.com, rifitv.com, invoix.ma and youssefyouyou.com (200); telenador.ma failed DNS. No public purchase, client-account access, stream redistribution or production form submission was performed.
+
+Fresh historical-source check: `myportfolio/package.json` on its default main branch declares a Laravel/Vite/Alpine build (blob db7d974cb15f1ff9b0ef9c7e830ca0368a477342); `BACKEND/composer.json` declares PHP ^8.2, Laravel ^12.0 and Sanctum ^4.3 (blob 56ce1e2e575757ed421ba8ed48008daff9053bb9). Neither is substituted for the inspected active production monorepo. No changes were made to those historical repositories.

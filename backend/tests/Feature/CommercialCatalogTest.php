@@ -13,6 +13,15 @@ function reviewedProject(): array
     return json_decode(file_get_contents(base_path('../frontend/content/case-studies.json')), true)['projects'][0];
 }
 
+it('applies the reviewed featured selection once while preserving legacy publication and content', function () {
+    $legacy = Project::create(['title' => 'RiFiTV', 'slug' => 'rifitv', 'category' => 'media', 'summary' => 'Owner legacy summary', 'business_value' => 'Value', 'stack' => [], 'features' => [], 'problems_solved' => [], 'is_published' => false, 'is_featured' => true, 'sort_order' => 0]);
+    $this->artisan('portfolio:sync-case-studies', ['--apply' => true])->assertSuccessful();
+    expect($legacy->fresh()->is_featured)->toBeFalse()->and($legacy->fresh()->is_published)->toBeFalse()->and($legacy->fresh()->summary)->toBe('Owner legacy summary');
+    $legacy->refresh()->update(['is_featured' => true, 'sort_order' => 42]);
+    $this->artisan('portfolio:sync-case-studies', ['--apply' => true])->assertSuccessful();
+    expect($legacy->fresh()->is_featured)->toBeTrue()->and($legacy->fresh()->sort_order)->toBe(42);
+});
+
 it('previews imports without writes and preserves owner edits and deleted projects', function () {
     $this->artisan('portfolio:sync-case-studies')->assertSuccessful();
     $this->assertDatabaseCount('projects', 0);

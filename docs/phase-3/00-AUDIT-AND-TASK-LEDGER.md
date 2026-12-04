@@ -40,3 +40,9 @@ Validation checkpoint: 23 backend tests / 96 assertions passed; 22 browser tests
 Eleven pricing offers include the unchanged six approved MAD amounts and five additional quote-only scopes. USD/EUR remain independently quoted. Eight services include distinct mobile and maintenance offers. Offer links carry service and market. Notification retries are serialized per lead; SMTP crash/acceptance reconciliation remains a transport limitation, and real delivery is not claimed.
 
 Separately authorized Invoix containment is live: public credential URL returns 404, secret moved outside web root, configuration mapping preserved. Provider-side revocation/rotation is still outstanding and must not be described as complete remediation. Its targeted source change is committed in its own repository, not included in the portfolio code.
+
+## Production authorization and final source check
+
+The owner explicitly instructed: “continue until u finish and production ready and deploy.” This authorizes the Phase 3 main push and production rollout; no repeated release approval is required. Final browser verification passed 25 tests; backend verification passed 25 tests / 109 assertions. The final Ubuntu preview passed nine browser routes with no JavaScript errors, catalog version 3/seven cases, and three specific service-interest writes to its isolated MySQL database.
+
+Fresh production API inspection found legacy RiFiTV still featured. The initial commercial import now applies the reviewed featured/order selection once when migrating a legacy record, preserving its publication state and other owner content. Subsequent imports preserve commercial owner edits and selection. A regression test verifies that distinction. The intended default home selection is ERPlus, AyaKantana and Control, rather than promoting an empty media schedule because of an old legacy flag.
