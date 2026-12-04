@@ -12,3 +12,9 @@ Raw evidence: `lighthouse-home-mobile.json` and `lighthouse-home-mobile-idle.jso
 The idle homepage meets the requested 90+ performance, 95+ accessibility and 2.5-second LCP targets in this local test. Field INP and real-user Core Web Vitals are not measured. New galleries load optimized local WebP images and preserve dimensions; original PNGs stay in documentation rather than in the main page payload. No third-party video autoplay or new animation library was introduced.
 
 Production must be measured again after an approved traffic switch. The prior Phase 1 public result is historical evidence, not a Phase 2 production score. Local loopback latency does not establish CDN or international network performance.
+
+## Public production measurement after deployment
+
+Fresh mobile Lighthouse against https://www.youssefyouyou.com on 4 December 2026: performance **92**, accessibility **100**, best practices **100**, SEO **100**; LCP **2.91s**, CLS **0**, TBT **146ms**. Raw evidence: `production/lighthouse-home-mobile.json`.
+
+The public lab run meets the score targets, but its LCP is above the 2.5-second target. The faster local LCP is not substituted for this production result. This remains a measured performance improvement opportunity; field INP and real-user metrics are still unmeasured.

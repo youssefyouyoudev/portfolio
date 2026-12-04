@@ -1,6 +1,6 @@
 # Phase 2 release review
 
-Prepared from clean deployed baseline `1695f31` on `codex/phase-2-commercial-excellence`. Production traffic has not been switched. This report describes the candidate, not a completed Phase 2 production deployment.
+Prepared from clean deployed baseline `1695f31` on `codex/phase-2-commercial-excellence`. The user subsequently explicitly authorized pushing main and deploying production. The tested runtime was deployed successfully on 4 December 2026; the production verification update below supersedes the pre-switch status recorded in the original review.
 
 ## Delivered improvements
 
@@ -53,3 +53,11 @@ Server read-only inspection confirmed the baseline source is clean at `1695f31`,
 Candidate preparation and any staging results are recorded in `11-DEPLOYMENT-PLAN.md` and release evidence. Final production traffic switching requires the approval specified in the Phase 2 request. New numeric prices remain unapproved proposals. Confidential client media would still need specific permission if supplied later.
 
 The exact runtime candidate `a20a56c` has now built successfully on the existing server and passed 12 loopback staging checks plus PHP 8.3 syntax checks for changed backend files. The temporary preview was stopped; matching built artifacts remain staged. Draft PR #2 is pushed for review. Production is still unchanged. A subsequent documentation-only commit records this evidence without changing the tested runtime.
+
+## Production deployment — completed 4 December 2026
+
+After explicit user authorization, main was fast-forwarded and pushed to `5b9bfb53cdb35c0effdcd0bd079dd975b7e81ce4`. A fresh restricted source/environment/storage/database/build backup was created and the SQL gzip verified before switching. The already tested build was installed, Laravel caches refreshed and only the portfolio PM2 frontend restarted. No database migration/reset, price change or credential change was performed.
+
+Public HTTPS checks confirm updated page content, localized case studies, the single-step review and maintenance page. Both sampled product images match the committed SHA-256 bytes. HTTP redirects preserve the requested path/query. Protected lead endpoints return 401 anonymously. A real admin authentication/read check verified the new notification-availability field; its temporary token was revoked and no inquiry or email was created.
+
+Eighteen actual production browser checks across EN/FR/AR and mobile/desktop passed with no horizontal overflow, zero page errors and zero automated WCAG violations in the sampled case study. Actual gallery images loaded and the enlargement dialog worked. Evidence and 18 production screenshots are in `production/`. Earlier statements about waiting for approval describe the pre-deployment review only.

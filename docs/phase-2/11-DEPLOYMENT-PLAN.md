@@ -1,6 +1,6 @@
 # Reviewable production release plan
 
-Production traffic has not been switched for Phase 2. The request requires final approval before that switch. Review branch, diff, tests and actual screenshots first.
+The user explicitly approved the production switch after reviewing the candidate. Deployment completed on 4 December 2026. The procedure below records the planned safeguards; the completed result is in FINAL-REPORT.md and production/.
 
 1. Commit the verified candidate and record its SHA; compare to baseline `1695f31`. Push the review branch without force.
 2. On the existing server, inspect repository/runtime state read-only, confirm the current PM2 process/cwd and API PHP version. Preserve current `.env`, APP_KEY, admin credentials and DB.

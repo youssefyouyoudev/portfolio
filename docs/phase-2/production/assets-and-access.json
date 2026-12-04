@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-12-04T11:56:54.066Z",
+  "checks": [
+    {
+      "path": "/images/projects/erplus/dashboard-light.webp",
+      "status": 200,
+      "hashMatches": true
+    },
+    {
+      "path": "/images/projects/telenador/home.webp",
+      "status": 200,
+      "hashMatches": true
+    },
+    {
+      "path": "/api/admin/leads",
+      "status": 401
+    },
+    {
+      "path": "/api/admin/leads/1",
+      "status": 401
+    },
+    {
+      "path": "public HTTP",
+      "status": 308,
+      "location": "https://www.youssefyouyou.com/pricing?release_check=phase2"
+    }
+  ]
+}

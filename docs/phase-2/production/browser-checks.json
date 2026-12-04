@@ -1,0 +1,135 @@
+{
+  "checkedAt": "2026-12-04T11:57:54.611Z",
+  "checks": [
+    {
+      "locale": "en",
+      "width": 390,
+      "path": "projects/erplus",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "path": "projects/telenador",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "locale": "en",
+      "width": 390,
+      "path": "free-website-audit",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "locale": "en",
+      "width": 1440,
+      "path": "projects/erplus",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "locale": "en",
+      "width": 1440,
+      "path": "projects/telenador",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "locale": "en",
+      "width": 1440,
+      "path": "free-website-audit",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "locale": "fr",
+      "width": 390,
+      "path": "projects/erplus",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "locale": "fr",
+      "width": 390,
+      "path": "projects/telenador",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "locale": "fr",
+      "width": 390,
+      "path": "free-website-audit",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "locale": "fr",
+      "width": 1440,
+      "path": "projects/erplus",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "locale": "fr",
+      "width": 1440,
+      "path": "projects/telenador",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "locale": "fr",
+      "width": 1440,
+      "path": "free-website-audit",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "locale": "ar",
+      "width": 390,
+      "path": "projects/erplus",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "locale": "ar",
+      "width": 390,
+      "path": "projects/telenador",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "locale": "ar",
+      "width": 390,
+      "path": "free-website-audit",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "locale": "ar",
+      "width": 1440,
+      "path": "projects/erplus",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "locale": "ar",
+      "width": 1440,
+      "path": "projects/telenador",
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "locale": "ar",
+      "width": 1440,
+      "path": "free-website-audit",
+      "status": 200,
+      "overflow": false
+    }
+  ],
+  "consoleErrors": [],
+  "axeViolations": [],
+  "dialogPassed": true,
+  "submissions": "No real production inquiry submitted"
+}

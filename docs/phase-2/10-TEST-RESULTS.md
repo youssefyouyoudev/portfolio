@@ -20,3 +20,7 @@ Coverage includes 320–1920px homepage widths; both themes; EN/FR/AR; inquiry v
 ## Limits
 
 Browser contact and admin writes use explicit intercepted fixtures. They prove interface behavior, not production delivery. Backend feature tests independently prove persistence. TeleNador public demo routes were actually run and captured, but editorial publishing/import/MFA were not exercised end to end. No independent penetration test, field INP measurement or real SMTP inbox-delivery test is claimed.
+
+## Production after the approved switch
+
+Seven public content checks, two image hash comparisons, two anonymous protected-API checks and a public HTTP redirect check passed. Actual admin login and lead-read verification passed with a temporary token that was revoked. Eighteen production browser page checks passed across three locales and two widths, with zero page errors and zero sampled axe violations. No real inquiry or external email was submitted. Raw records and screenshots are under `production/`.

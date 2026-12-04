@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-12-04T11:56:23.043Z",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "expectedText": true
+    },
+    {
+      "path": "/projects/erplus",
+      "status": 200,
+      "expectedText": true
+    },
+    {
+      "path": "/projects/telenador",
+      "status": 200,
+      "expectedText": true
+    },
+    {
+      "path": "/free-website-audit",
+      "status": 200,
+      "expectedText": true
+    },
+    {
+      "path": "/services/maintenance-support",
+      "status": 200,
+      "expectedText": true
+    },
+    {
+      "path": "/ar/projects/erplus",
+      "status": 200,
+      "expectedText": true
+    },
+    {
+      "path": "/fr/projects/telenador",
+      "status": 200,
+      "expectedText": true
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "runtimeCommit": "a20a56ca09f84f47d249ced214aae4cb0bbab5ea",
   "review": "https://github.com/youssefyouyoudev/portfolio/pull/2",
   "productionBaseline": "1695f316a7e07cf9aaeb96e2721c004431ae0974",
-  "switchApproved": false,
+  "switchApproved": true,
   "backend": {
     "passed": 17,
     "assertions": 56
@@ -31,5 +31,31 @@
     "previewStopped": true,
     "productionSourceUnchanged": true,
     "productionPm2RestartCountUnchanged": true
+  },
+  "deployed": true,
+  "productionCommit": "5b9bfb53cdb35c0effdcd0bd079dd975b7e81ce4",
+  "production": {
+    "backupVerified": true,
+    "originHealthPassed": true,
+    "publicContentChecks": 7,
+    "publicImageHashesVerified": 2,
+    "anonymousAdminEndpoints401": 2,
+    "authenticatedAdminReadVerified": true,
+    "verificationTokenRevoked": true,
+    "productionBrowserPages": 18,
+    "pageErrors": 0,
+    "sampledAxeViolations": 0,
+    "productionInquiriesCreated": 0,
+    "externalEmailsSent": 0,
+    "lighthouse": {
+      "performance": 92,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcpMs": 2914.629,
+      "cls": 0,
+      "tbtMs": 146
+    },
+    "lcpTargetMet": false
   }
 }
