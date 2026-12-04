@@ -1,0 +1,1549 @@
+{
+  "date": "2026-12-04",
+  "scope": "Local final production build; no external forms or mail",
+  "tested": 57,
+  "all200": true,
+  "uniqueSelectedCaseTitles": true,
+  "selectedCasesInSitemap": true,
+  "rows": [
+    {
+      "path": "/",
+      "status": 200,
+      "title": "YoussefYouyou | Independent Software &amp; AI Consultancy",
+      "description": "Reliable websites, custom software and intelligent automation. Founder-led software consultancy in Morocco, available internationally.",
+      "canonical": "https://www.youssefyouyou.com",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/services",
+      "status": 200,
+      "title": "Services | YoussefYouyou",
+      "description": "I help businesses, startups and digital agencies build reliable websites, custom software and intelligent automation — from the first conversation to long-term support.",
+      "canonical": "https://www.youssefyouyou.com/services",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/services"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/services"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/services"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/services"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/projects",
+      "status": 200,
+      "title": "Our Work | YoussefYouyou",
+      "description": "Explore seven software and website case studies with actual interfaces, clear contributions and honest evidence limits.",
+      "canonical": "https://www.youssefyouyou.com/projects",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/pricing",
+      "status": 200,
+      "title": "Pricing | YoussefYouyou",
+      "description": "Review scoped website, software, automation and support offers. Approved MAD starting prices; independent USD and EUR quotations.",
+      "canonical": "https://www.youssefyouyou.com/pricing",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/pricing"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/pricing"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/pricing"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/pricing"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "title": "Let’s talk about your business challenge. | YoussefYouyou",
+      "description": "Contact Youssef about a website, business application, integration or maintenance need. Direct collaboration from Morocco.",
+      "canonical": "https://www.youssefyouyou.com/contact",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/contact"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/contact"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/contact"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/contact"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/start-project",
+      "status": 200,
+      "title": "Let’s talk about your business challenge. | YoussefYouyou",
+      "description": "Describe your business goal, scope and timing. Send a project inquiry directly to Youssef, an independent developer in Morocco.",
+      "canonical": "https://www.youssefyouyou.com/start-project",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/start-project"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/start-project"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/start-project"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/start-project"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/free-website-audit",
+      "status": 200,
+      "title": "Free preliminary website review | YoussefYouyou",
+      "description": "Request a free preliminary website review of usability, mobile experience, basic SEO and the contact journey. One short form.",
+      "canonical": "https://www.youssefyouyou.com/free-website-audit",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/free-website-audit"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/free-website-audit"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/free-website-audit"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/free-website-audit"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/morocco",
+      "status": 200,
+      "title": "Practical digital solutions for Moroccan businesses | YoussefYouyou",
+      "description": "Websites and practical business software for Moroccan organizations, with French/Arabic communication and scoped MAD pricing.",
+      "canonical": "https://www.youssefyouyou.com/morocco",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/morocco"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/morocco"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/morocco"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/morocco"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/international",
+      "status": 200,
+      "title": "A direct software partner, wherever you work | YoussefYouyou",
+      "description": "Work remotely with a Morocco-based software developer through reviewable milestones, clear handover and independent USD/EUR quotes.",
+      "canonical": "https://www.youssefyouyou.com/international",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/international"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/international"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/international"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/international"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/for-agencies",
+      "status": 200,
+      "title": "Agency Partnerships &amp; Support | YoussefYouyou",
+      "description": "Discuss scoped Laravel and Next.js development capacity for your agency, including review, confidentiality and handover responsibilities.",
+      "canonical": "https://www.youssefyouyou.com/for-agencies",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/for-agencies"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/for-agencies"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/for-agencies"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/for-agencies"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/services/mobile-app-development",
+      "status": 200,
+      "title": "Mobile App Development | YoussefYouyou",
+      "description": "Bring a focused business workflow to the devices your team or customers use. Scoped Android/iOS workflow, API integration, device testing and release preparation.",
+      "canonical": "https://www.youssefyouyou.com/services/mobile-app-development",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/services/mobile-app-development"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/services/mobile-app-development"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/services/mobile-app-development"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/services/mobile-app-development"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/services/maintenance-support",
+      "status": 200,
+      "title": "Application Maintenance &amp; Support | YoussefYouyou",
+      "description": "Keep an existing application useful as your business evolves. Prioritized fixes, updates, backup responsibilities and a written response window.",
+      "canonical": "https://www.youssefyouyou.com/services/maintenance-support",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/services/maintenance-support"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/services/maintenance-support"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/services/maintenance-support"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/services/maintenance-support"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/projects/erplus",
+      "status": 200,
+      "title": "ERPlus — One workspace for connected business operations. | YoussefYouyou",
+      "description": "A Laravel API and React ERP connecting people, stock, financial documents and project work. The Next.js marketing site introduces the product separately at erplus.ma.",
+      "canonical": "https://www.youssefyouyou.com/projects/erplus",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects/erplus"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects/erplus"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects/erplus"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects/erplus"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/projects/ayakantana",
+      "status": 200,
+      "title": "AyaKantana — A professional identity built around clear evidence. | YoussefYouyou",
+      "description": "A bespoke French/English professional website for an audit and finance profile, with a content-managed project narrative and a consistent personal visual identity.",
+      "canonical": "https://www.youssefyouyou.com/projects/ayakantana",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects/ayakantana"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects/ayakantana"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects/ayakantana"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects/ayakantana"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/projects/youssef-control",
+      "status": 200,
+      "title": "Youssef Control — Operational visibility with controlled access. | YoussefYouyou",
+      "description": "A private operations workspace for website inventory, service visibility and administrative workflows. The public demo uses fictional records and mock metrics.",
+      "canonical": "https://www.youssefyouyou.com/projects/youssef-control",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects/youssef-control"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects/youssef-control"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects/youssef-control"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects/youssef-control"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/projects/invoix",
+      "status": 200,
+      "title": "Invoix — Keep customers, line items and documents connected. | YoussefYouyou",
+      "description": "Invoicing software with customer and item records, quotation/invoice workflows and reporting-oriented screens.",
+      "canonical": "https://www.youssefyouyou.com/projects/invoix",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects/invoix"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects/invoix"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects/invoix"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects/invoix"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/projects/rifimedia",
+      "status": 200,
+      "title": "RiFiMedia — A clearer route from service discovery to support. | YoussefYouyou",
+      "description": "A Moroccan Smart TV and media-device support website with service explanations, onboarding entry points and a distinct trust center.",
+      "canonical": "https://www.youssefyouyou.com/projects/rifimedia",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects/rifimedia"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects/rifimedia"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects/rifimedia"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects/rifimedia"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/projects/rifitv",
+      "status": 200,
+      "title": "RiFiTV — Make a media schedule useful, including when it is empty. | YoussefYouyou",
+      "description": "A responsive match and channel discovery interface with competition navigation and source-backed operational jobs.",
+      "canonical": "https://www.youssefyouyou.com/projects/rifitv",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects/rifitv"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects/rifitv"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects/rifitv"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects/rifitv"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/projects/telenador",
+      "status": 200,
+      "title": "TeleNador — A regional editorial platform designed for Arabic reading. | YoussefYouyou",
+      "description": "A regional publication needs clear Arabic typography, category and region navigation, translated article metadata and a controlled editorial workflow. Public reading and sensitive publishing actions need different access boundaries.",
+      "canonical": "https://www.youssefyouyou.com/projects/telenador",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects/telenador"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects/telenador"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects/telenador"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects/telenador"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/fr/",
+      "status": 200,
+      "title": "YoussefYouyou | Conseil indépendant en logiciels et IA",
+      "description": "J’aide les entreprises, startups et agences à créer des sites fiables, des logiciels métier et des automatisations intelligentes — du premier échange au support à long terme.",
+      "canonical": "https://www.youssefyouyou.com/fr/",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/fr/services",
+      "status": 200,
+      "title": "Services | YoussefYouyou",
+      "description": "J’aide les entreprises, startups et agences à créer des sites fiables, des logiciels métier et des automatisations intelligentes — du premier échange au support à long terme.",
+      "canonical": "https://www.youssefyouyou.com/fr/services",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/services"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/services"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/services"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/services"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/fr/projects",
+      "status": 200,
+      "title": "Réalisations | YoussefYouyou",
+      "description": "Explorez sept études de sites et logiciels : interfaces réelles, contributions précises et limites des preuves.",
+      "canonical": "https://www.youssefyouyou.com/fr/projects",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/fr/pricing",
+      "status": 200,
+      "title": "Tarifs | YoussefYouyou",
+      "description": "Consultez les offres de sites, logiciels, automatisation et support. Tarifs MAD approuvés ; devis USD et EUR indépendants.",
+      "canonical": "https://www.youssefyouyou.com/fr/pricing",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/pricing"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/pricing"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/pricing"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/pricing"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/fr/contact",
+      "status": 200,
+      "title": "Parlons de votre défi métier. | YoussefYouyou",
+      "description": "Contactez Youssef pour un site, une application métier, une intégration ou de la maintenance. Collaboration directe depuis le Maroc.",
+      "canonical": "https://www.youssefyouyou.com/fr/contact",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/contact"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/contact"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/contact"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/contact"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/fr/start-project",
+      "status": 200,
+      "title": "Parlons de votre défi métier. | YoussefYouyou",
+      "description": "Décrivez objectif, périmètre et calendrier. Adressez votre projet directement à Youssef, développeur indépendant au Maroc.",
+      "canonical": "https://www.youssefyouyou.com/fr/start-project",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/start-project"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/start-project"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/start-project"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/start-project"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/fr/free-website-audit",
+      "status": 200,
+      "title": "Revue préliminaire gratuite de votre site | YoussefYouyou",
+      "description": "Demandez une revue préliminaire gratuite : ergonomie, mobile, bases SEO et parcours de contact. Un formulaire court.",
+      "canonical": "https://www.youssefyouyou.com/fr/free-website-audit",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/free-website-audit"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/free-website-audit"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/free-website-audit"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/free-website-audit"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/fr/morocco",
+      "status": 200,
+      "title": "Des solutions numériques pour les entreprises marocaines | YoussefYouyou",
+      "description": "Sites professionnels et logiciels métier pour les entreprises marocaines, échanges FR/AR et périmètre chiffré en MAD.",
+      "canonical": "https://www.youssefyouyou.com/fr/morocco",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/morocco"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/morocco"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/morocco"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/morocco"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/fr/international",
+      "status": 200,
+      "title": "Un partenaire logiciel direct, où que vous soyez | YoussefYouyou",
+      "description": "Collaborez à distance avec un développeur au Maroc : étapes vérifiables, transfert clair et devis USD/EUR indépendants.",
+      "canonical": "https://www.youssefyouyou.com/fr/international",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/international"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/international"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/international"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/international"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/fr/for-agencies",
+      "status": 200,
+      "title": "Partenariats agences &amp; support | YoussefYouyou",
+      "description": "Discutez d’une capacité Laravel et Next.js pour votre agence : périmètre, validation, confidentialité et transfert définis.",
+      "canonical": "https://www.youssefyouyou.com/fr/for-agencies",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/for-agencies"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/for-agencies"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/for-agencies"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/for-agencies"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/fr/services/mobile-app-development",
+      "status": 200,
+      "title": "Développement d’applications mobiles | YoussefYouyou",
+      "description": "Rendre un parcours métier accessible sur les appareils de votre équipe ou de vos clients. Parcours Android/iOS défini, intégration API, tests sur appareils et préparation du lancement.",
+      "canonical": "https://www.youssefyouyou.com/fr/services/mobile-app-development",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/services/mobile-app-development"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/services/mobile-app-development"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/services/mobile-app-development"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/services/mobile-app-development"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/fr/services/maintenance-support",
+      "status": 200,
+      "title": "Maintenance &amp; support applicatif | YoussefYouyou",
+      "description": "Garder une application utile pendant l’évolution de votre activité. Correctifs prioritaires, mises à jour, responsabilités de sauvegarde et délai de réponse écrit.",
+      "canonical": "https://www.youssefyouyou.com/fr/services/maintenance-support",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/services/maintenance-support"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/services/maintenance-support"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/services/maintenance-support"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/services/maintenance-support"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/fr/projects/erplus",
+      "status": 200,
+      "title": "ERPlus — Un espace pour relier les opérations de l’entreprise. | YoussefYouyou",
+      "description": "Une API Laravel et un ERP React reliant équipe, stock, documents financiers et projets. Le site marketing Next.js présente séparément le produit sur erplus.ma.",
+      "canonical": "https://www.youssefyouyou.com/fr/projects/erplus",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects/erplus"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects/erplus"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects/erplus"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects/erplus"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/fr/projects/ayakantana",
+      "status": 200,
+      "title": "AyaKantana — Une identité professionnelle portée par des preuves claires. | YoussefYouyou",
+      "description": "Un site professionnel sur mesure en français et anglais pour un profil audit/finance, avec projets administrables et identité visuelle personnelle cohérente.",
+      "canonical": "https://www.youssefyouyou.com/fr/projects/ayakantana",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects/ayakantana"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects/ayakantana"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects/ayakantana"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects/ayakantana"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/fr/projects/youssef-control",
+      "status": 200,
+      "title": "Youssef Control — De la visibilité opérationnelle avec des accès contrôlés. | YoussefYouyou",
+      "description": "Un espace privé pour inventaire web, état des services et tâches administratives. La démonstration publique utilise des données fictives et métriques simulées.",
+      "canonical": "https://www.youssefyouyou.com/fr/projects/youssef-control",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects/youssef-control"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects/youssef-control"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects/youssef-control"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects/youssef-control"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/fr/projects/invoix",
+      "status": 200,
+      "title": "Invoix — Relier clients, lignes et documents commerciaux. | YoussefYouyou",
+      "description": "Logiciel de facturation avec clients, articles, devis/factures et écrans de suivi.",
+      "canonical": "https://www.youssefyouyou.com/fr/projects/invoix",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects/invoix"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects/invoix"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects/invoix"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects/invoix"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/fr/projects/rifimedia",
+      "status": 200,
+      "title": "RiFiMedia — Un parcours plus clair, de la découverte au support. | YoussefYouyou",
+      "description": "Site marocain d’assistance Smart TV et appareils multimédias, avec présentation des services, entrées d’inscription et centre de confiance distinct.",
+      "canonical": "https://www.youssefyouyou.com/fr/projects/rifimedia",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects/rifimedia"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects/rifimedia"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects/rifimedia"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects/rifimedia"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/fr/projects/rifitv",
+      "status": 200,
+      "title": "RiFiTV — Rendre un programme média utile, même lorsqu’il est vide. | YoussefYouyou",
+      "description": "Une interface responsive de découverte des matchs et chaînes, avec navigation par compétition et tâches opérationnelles attestées par le code.",
+      "canonical": "https://www.youssefyouyou.com/fr/projects/rifitv",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects/rifitv"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects/rifitv"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects/rifitv"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects/rifitv"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/fr/projects/telenador",
+      "status": 200,
+      "title": "TeleNador — Une plateforme éditoriale régionale pensée pour la lecture en arabe. | YoussefYouyou",
+      "description": "Une publication régionale a besoin d’une typographie arabe lisible, de catégories et régions, de métadonnées traduites et d’un processus éditorial contrôlé. Lecture publique et actions de publication sensibles exigent des accès distincts.",
+      "canonical": "https://www.youssefyouyou.com/fr/projects/telenador",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects/telenador"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects/telenador"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects/telenador"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects/telenador"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/ar/",
+      "status": 200,
+      "title": "YoussefYouyou | استشارات البرمجيات والذكاء الاصطناعي",
+      "description": "أساعد الشركات والناشئين والوكالات على بناء مواقع موثوقة وبرمجيات مخصصة وأتمتة ذكية، من أول محادثة إلى الدعم طويل الأمد.",
+      "canonical": "https://www.youssefyouyou.com/ar/",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/ar/services",
+      "status": 200,
+      "title": "الخدمات | YoussefYouyou",
+      "description": "أساعد الشركات والناشئين والوكالات على بناء مواقع موثوقة وبرمجيات مخصصة وأتمتة ذكية، من أول محادثة إلى الدعم طويل الأمد.",
+      "canonical": "https://www.youssefyouyou.com/ar/services",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/services"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/services"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/services"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/services"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/ar/projects",
+      "status": 200,
+      "title": "الأعمال | YoussefYouyou",
+      "description": "استكشف سبع دراسات لمواقع وبرمجيات بواجهات فعلية ومساهمات واضحة وحدود موثقة للأدلة.",
+      "canonical": "https://www.youssefyouyou.com/ar/projects",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/ar/pricing",
+      "status": 200,
+      "title": "الأسعار | YoussefYouyou",
+      "description": "راجع عروض المواقع والبرمجيات والأتمتة والدعم. أسعار أولية معتمدة بالدرهم وعروض مستقلة بالدولار واليورو.",
+      "canonical": "https://www.youssefyouyou.com/ar/pricing",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/pricing"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/pricing"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/pricing"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/pricing"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/ar/contact",
+      "status": 200,
+      "title": "لنتحدث عن تحديات أعمالك. | YoussefYouyou",
+      "description": "تواصل مع يوسف بشأن موقع أو تطبيق أعمال أو تكامل أو صيانة، بتعاون مباشر من المغرب.",
+      "canonical": "https://www.youssefyouyou.com/ar/contact",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/contact"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/contact"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/contact"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/contact"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/ar/start-project",
+      "status": 200,
+      "title": "لنتحدث عن تحديات أعمالك. | YoussefYouyou",
+      "description": "صف هدف أعمالك والنطاق والمدة وأرسل استفسارك مباشرة إلى يوسف، مطور مستقل في المغرب.",
+      "canonical": "https://www.youssefyouyou.com/ar/start-project",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/start-project"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/start-project"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/start-project"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/start-project"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/ar/free-website-audit",
+      "status": 200,
+      "title": "مراجعة أولية مجانية لموقعك | YoussefYouyou",
+      "description": "اطلب مراجعة أولية مجانية للاستخدام وتجربة الهاتف وأساسيات البحث ومسار التواصل عبر نموذج قصير.",
+      "canonical": "https://www.youssefyouyou.com/ar/free-website-audit",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/free-website-audit"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/free-website-audit"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/free-website-audit"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/free-website-audit"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/ar/morocco",
+      "status": 200,
+      "title": "حلول رقمية عملية للشركات المغربية | YoussefYouyou",
+      "description": "مواقع مهنية وبرمجيات أعمال للشركات المغربية، بتواصل عربي وفرنسي ونطاق وتسعير بالدرهم.",
+      "canonical": "https://www.youssefyouyou.com/ar/morocco",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/morocco"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/morocco"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/morocco"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/morocco"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/ar/international",
+      "status": 200,
+      "title": "شريك برمجي مباشر أينما كنت | YoussefYouyou",
+      "description": "تعاون عن بعد مع مطور من المغرب بمراحل قابلة للمراجعة وتسليم واضح وعروض مستقلة بالدولار واليورو.",
+      "canonical": "https://www.youssefyouyou.com/ar/international",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/international"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/international"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/international"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/international"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/ar/for-agencies",
+      "status": 200,
+      "title": "شراكات الوكالات والدعم | YoussefYouyou",
+      "description": "ناقش قدرة تطوير Laravel وNext.js لوكالتك بنطاق ومراجعة وسرية ومسؤوليات تسليم واضحة.",
+      "canonical": "https://www.youssefyouyou.com/ar/for-agencies",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/for-agencies"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/for-agencies"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/for-agencies"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/for-agencies"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/ar/services/mobile-app-development",
+      "status": 200,
+      "title": "تطوير تطبيقات الهاتف | YoussefYouyou",
+      "description": "إتاحة إجراء أعمال محدد على أجهزة فريقك أو عملائك. مسار Android وiOS محدد وتكامل API واختبارات الأجهزة وتجهيز الإصدار.",
+      "canonical": "https://www.youssefyouyou.com/ar/services/mobile-app-development",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/services/mobile-app-development"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/services/mobile-app-development"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/services/mobile-app-development"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/services/mobile-app-development"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/ar/services/maintenance-support",
+      "status": 200,
+      "title": "صيانة التطبيقات والدعم | YoussefYouyou",
+      "description": "الحفاظ على فاعلية تطبيقك مع تطور أعمالك. إصلاحات ذات أولوية وتحديثات ومسؤوليات نسخ احتياطي ومدة استجابة مكتوبة.",
+      "canonical": "https://www.youssefyouyou.com/ar/services/maintenance-support",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/services/maintenance-support"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/services/maintenance-support"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/services/maintenance-support"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/services/maintenance-support"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/ar/projects/erplus",
+      "status": 200,
+      "title": "ERPlus — مساحة واحدة تربط عمليات الشركة. | YoussefYouyou",
+      "description": "واجهة API بـ Laravel ونظام ERP بـ React يربطان الموظفين والمخزون والمستندات المالية والمشاريع. يقدم موقع تسويقي منفصل بـ Next.js المنتج على erplus.ma.",
+      "canonical": "https://www.youssefyouyou.com/ar/projects/erplus",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects/erplus"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects/erplus"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects/erplus"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects/erplus"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/ar/projects/ayakantana",
+      "status": 200,
+      "title": "AyaKantana — هوية مهنية مبنية على أدلة واضحة. | YoussefYouyou",
+      "description": "موقع مهني مخصص بالفرنسية والإنجليزية لملف في التدقيق والمالية، مع عرض مشاريع قابل للإدارة وهوية بصرية شخصية متناسقة.",
+      "canonical": "https://www.youssefyouyou.com/ar/projects/ayakantana",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects/ayakantana"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects/ayakantana"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects/ayakantana"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects/ayakantana"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/ar/projects/youssef-control",
+      "status": 200,
+      "title": "Youssef Control — رؤية تشغيلية مع وصول محكوم. | YoussefYouyou",
+      "description": "مساحة عمليات خاصة لجرد المواقع وحالة الخدمات والإجراءات الإدارية. يستخدم العرض العام بيانات خيالية ومقاييس محاكاة.",
+      "canonical": "https://www.youssefyouyou.com/ar/projects/youssef-control",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects/youssef-control"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects/youssef-control"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects/youssef-control"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects/youssef-control"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/ar/projects/invoix",
+      "status": 200,
+      "title": "Invoix — ربط العملاء والبنود والمستندات التجارية. | YoussefYouyou",
+      "description": "برنامج فواتير يتضمن العملاء والمواد وإجراءات عروض الأسعار والفواتير وشاشات المتابعة.",
+      "canonical": "https://www.youssefyouyou.com/ar/projects/invoix",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects/invoix"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects/invoix"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects/invoix"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects/invoix"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/ar/projects/rifimedia",
+      "status": 200,
+      "title": "RiFiMedia — مسار أوضح من اكتشاف الخدمة إلى الدعم. | YoussefYouyou",
+      "description": "موقع مغربي لدعم التلفاز الذكي وأجهزة الوسائط، مع شرح الخدمات ومسارات التسجيل ومركز ثقة مستقل.",
+      "canonical": "https://www.youssefyouyou.com/ar/projects/rifimedia",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects/rifimedia"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects/rifimedia"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects/rifimedia"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects/rifimedia"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/ar/projects/rifitv",
+      "status": 200,
+      "title": "RiFiTV — جعل جدول الوسائط مفيدًا حتى عندما يكون فارغًا. | YoussefYouyou",
+      "description": "واجهة متجاوبة لاكتشاف المباريات والقنوات والتنقل حسب المسابقة، مع مهام تشغيلية موثقة في المصدر.",
+      "canonical": "https://www.youssefyouyou.com/ar/projects/rifitv",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects/rifitv"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects/rifitv"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects/rifitv"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects/rifitv"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    },
+    {
+      "path": "/ar/projects/telenador",
+      "status": 200,
+      "title": "TeleNador — منصة تحرير إقليمية مصممة للقراءة بالعربية. | YoussefYouyou",
+      "description": "تحتاج الصحيفة الإقليمية إلى خط عربي واضح وتصنيفات ومناطق وبيانات مقالات مترجمة ومسار تحرير محكوم. تتطلب القراءة العامة وإجراءات النشر الحساسة حدود وصول مختلفة.",
+      "canonical": "https://www.youssefyouyou.com/ar/projects/telenador",
+      "alternates": [
+        {
+          "language": "en",
+          "url": "https://www.youssefyouyou.com/projects/telenador"
+        },
+        {
+          "language": "fr",
+          "url": "https://www.youssefyouyou.com/fr/projects/telenador"
+        },
+        {
+          "language": "ar",
+          "url": "https://www.youssefyouyou.com/ar/projects/telenador"
+        },
+        {
+          "language": "x-default",
+          "url": "https://www.youssefyouyou.com/projects/telenador"
+        }
+      ],
+      "lang": "en",
+      "dir": null
+    }
+  ]
+}

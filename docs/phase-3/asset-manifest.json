@@ -10,10 +10,12 @@
     "height": 1000,
     "bytes": 68970,
     "environment": "local_demo",
-    "capturedAt": "2026-12-04",
+    "capturedAt": "2026-11-20T21:52:03.272Z",
     "review": "Visually reviewed; approved derivative",
     "rights": "Owner-supplied project source / public interface; no third-party broadcast footage",
-    "caption": "Actual isolated ERPlus application with fictional company records, captured 4 December 2026. No customer database or business results are shown."
+    "caption": "Actual isolated ERPlus application with fictional company records, captured 20 November 2026. No customer database or business results are shown.",
+    "derivativeCreatedAt": "2026-12-04",
+    "sourceCommit": "05aed2aaf99d2d2ce8ba8ca61b01a46ddb2817ff"
   },
   {
     "project": "erplus",
@@ -26,10 +28,12 @@
     "height": 1000,
     "bytes": 51388,
     "environment": "local_demo",
-    "capturedAt": "2026-12-04",
+    "capturedAt": "2026-11-20T21:52:03.272Z",
     "review": "Visually reviewed; approved derivative",
     "rights": "Owner-supplied project source / public interface; no third-party broadcast footage",
-    "caption": "Actual isolated ERPlus application with fictional company records, captured 4 December 2026. No customer database or business results are shown."
+    "caption": "Actual isolated ERPlus application with fictional company records, captured 20 November 2026. No customer database or business results are shown.",
+    "derivativeCreatedAt": "2026-12-04",
+    "sourceCommit": "05aed2aaf99d2d2ce8ba8ca61b01a46ddb2817ff"
   },
   {
     "project": "erplus",
@@ -42,10 +46,12 @@
     "height": 1000,
     "bytes": 46676,
     "environment": "local_demo",
-    "capturedAt": "2026-12-04",
+    "capturedAt": "2026-11-20T21:52:03.272Z",
     "review": "Visually reviewed; approved derivative",
     "rights": "Owner-supplied project source / public interface; no third-party broadcast footage",
-    "caption": "Actual isolated ERPlus application with fictional company records, captured 4 December 2026. No customer database or business results are shown."
+    "caption": "Actual isolated ERPlus application with fictional company records, captured 20 November 2026. No customer database or business results are shown.",
+    "derivativeCreatedAt": "2026-12-04",
+    "sourceCommit": "05aed2aaf99d2d2ce8ba8ca61b01a46ddb2817ff"
   },
   {
     "project": "erplus",
@@ -58,10 +64,12 @@
     "height": 1000,
     "bytes": 31542,
     "environment": "local_demo",
-    "capturedAt": "2026-12-04",
+    "capturedAt": "2026-11-20T21:52:03.272Z",
     "review": "Visually reviewed; approved derivative",
     "rights": "Owner-supplied project source / public interface; no third-party broadcast footage",
-    "caption": "Actual isolated ERPlus application with fictional company records, captured 4 December 2026. No customer database or business results are shown."
+    "caption": "Actual isolated ERPlus application with fictional company records, captured 20 November 2026. No customer database or business results are shown.",
+    "derivativeCreatedAt": "2026-12-04",
+    "sourceCommit": "05aed2aaf99d2d2ce8ba8ca61b01a46ddb2817ff"
   },
   {
     "project": "erplus",
@@ -74,10 +82,12 @@
     "height": 1000,
     "bytes": 28030,
     "environment": "local_demo",
-    "capturedAt": "2026-12-04",
+    "capturedAt": "2026-11-20T21:52:03.272Z",
     "review": "Visually reviewed; approved derivative",
     "rights": "Owner-supplied project source / public interface; no third-party broadcast footage",
-    "caption": "Actual isolated ERPlus application with fictional company records, captured 4 December 2026. No customer database or business results are shown."
+    "caption": "Actual isolated ERPlus application with fictional company records, captured 20 November 2026. No customer database or business results are shown.",
+    "derivativeCreatedAt": "2026-12-04",
+    "sourceCommit": "05aed2aaf99d2d2ce8ba8ca61b01a46ddb2817ff"
   },
   {
     "project": "erplus",
@@ -90,10 +100,12 @@
     "height": 1000,
     "bytes": 68864,
     "environment": "local_demo",
-    "capturedAt": "2026-12-04",
+    "capturedAt": "2026-11-20T21:52:03.272Z",
     "review": "Visually reviewed; approved derivative",
     "rights": "Owner-supplied project source / public interface; no third-party broadcast footage",
-    "caption": "Actual isolated ERPlus application with fictional company records, captured 4 December 2026. No customer database or business results are shown."
+    "caption": "Actual isolated ERPlus application with fictional company records, captured 20 November 2026. No customer database or business results are shown.",
+    "derivativeCreatedAt": "2026-12-04",
+    "sourceCommit": "05aed2aaf99d2d2ce8ba8ca61b01a46ddb2817ff"
   },
   {
     "project": "erplus",
@@ -106,10 +118,12 @@
     "height": 1688,
     "bytes": 44538,
     "environment": "local_demo",
-    "capturedAt": "2026-12-04",
+    "capturedAt": "2026-11-20T21:52:03.272Z",
     "review": "Visually reviewed; approved derivative",
     "rights": "Owner-supplied project source / public interface; no third-party broadcast footage",
-    "caption": "Actual isolated ERPlus application with fictional company records, captured 4 December 2026. No customer database or business results are shown."
+    "caption": "Actual isolated ERPlus application with fictional company records, captured 20 November 2026. No customer database or business results are shown.",
+    "derivativeCreatedAt": "2026-12-04",
+    "sourceCommit": "05aed2aaf99d2d2ce8ba8ca61b01a46ddb2817ff"
   },
   {
     "project": "ayakantana",
@@ -125,7 +139,8 @@
     "capturedAt": "2026-12-04",
     "review": "Visually reviewed; approved derivative",
     "rights": "Explicit owner authorization for portrait and delivered-client classification",
-    "caption": "Actual public website, captured 4 December 2026. This view demonstrates the interface, not customer results."
+    "caption": "Actual public website, captured 4 December 2026. This view demonstrates the interface, not customer results.",
+    "derivativeCreatedAt": "2026-12-04"
   },
   {
     "project": "ayakantana",
@@ -141,7 +156,8 @@
     "capturedAt": "2026-12-04",
     "review": "Visually reviewed; approved derivative",
     "rights": "Explicit owner authorization for portrait and delivered-client classification",
-    "caption": "Actual public website, captured 4 December 2026. This view demonstrates the interface, not customer results."
+    "caption": "Actual public website, captured 4 December 2026. This view demonstrates the interface, not customer results.",
+    "derivativeCreatedAt": "2026-12-04"
   },
   {
     "project": "youssef-control",
@@ -157,7 +173,8 @@
     "capturedAt": "2026-12-04",
     "review": "Visually reviewed; approved derivative",
     "rights": "Owner-supplied project source / public interface; no third-party broadcast footage",
-    "caption": "Actual authenticated read-only local application with fictional websites and existing mock metrics/status providers. This is not real infrastructure health."
+    "caption": "Actual authenticated read-only local application with fictional websites and existing mock metrics/status providers. This is not real infrastructure health.",
+    "derivativeCreatedAt": "2026-12-04"
   },
   {
     "project": "youssef-control",
@@ -173,7 +190,8 @@
     "capturedAt": "2026-12-04",
     "review": "Visually reviewed; approved derivative",
     "rights": "Owner-supplied project source / public interface; no third-party broadcast footage",
-    "caption": "Actual authenticated read-only local application with fictional websites and existing mock metrics/status providers. This is not real infrastructure health."
+    "caption": "Actual authenticated read-only local application with fictional websites and existing mock metrics/status providers. This is not real infrastructure health.",
+    "derivativeCreatedAt": "2026-12-04"
   },
   {
     "project": "youssef-control",
@@ -189,7 +207,8 @@
     "capturedAt": "2026-12-04",
     "review": "Visually reviewed; approved derivative",
     "rights": "Owner-supplied project source / public interface; no third-party broadcast footage",
-    "caption": "Actual authenticated read-only local application with fictional websites and existing mock metrics/status providers. This is not real infrastructure health."
+    "caption": "Actual authenticated read-only local application with fictional websites and existing mock metrics/status providers. This is not real infrastructure health.",
+    "derivativeCreatedAt": "2026-12-04"
   },
   {
     "project": "invoix",
@@ -205,7 +224,8 @@
     "capturedAt": "2026-12-04",
     "review": "Visually reviewed; approved derivative",
     "rights": "Owner-supplied project source / public interface; no third-party broadcast footage",
-    "caption": "Actual authenticated Invoix application in an isolated local database with fictional records. Demo amounts and payment labels are test data; no invoice or payment was sent externally."
+    "caption": "Actual authenticated Invoix application in an isolated local database with fictional records. Demo amounts and payment labels are test data; no invoice or payment was sent externally.",
+    "derivativeCreatedAt": "2026-12-04"
   },
   {
     "project": "invoix",
@@ -221,7 +241,8 @@
     "capturedAt": "2026-12-04",
     "review": "Visually reviewed; approved derivative",
     "rights": "Owner-supplied project source / public interface; no third-party broadcast footage",
-    "caption": "Actual authenticated Invoix application in an isolated local database with fictional records. Demo amounts and payment labels are test data; no invoice or payment was sent externally."
+    "caption": "Actual authenticated Invoix application in an isolated local database with fictional records. Demo amounts and payment labels are test data; no invoice or payment was sent externally.",
+    "derivativeCreatedAt": "2026-12-04"
   },
   {
     "project": "rifimedia",
@@ -237,7 +258,8 @@
     "capturedAt": "2026-12-04",
     "review": "Visually reviewed; approved derivative",
     "rights": "Owner-supplied project source / public interface; no third-party broadcast footage",
-    "caption": "Actual public website, captured 4 December 2026. This view demonstrates the interface, not customer results."
+    "caption": "Actual public website, captured 4 December 2026. This view demonstrates the interface, not customer results.",
+    "derivativeCreatedAt": "2026-12-04"
   },
   {
     "project": "rifimedia",
@@ -253,7 +275,8 @@
     "capturedAt": "2026-12-04",
     "review": "Visually reviewed; approved derivative",
     "rights": "Owner-supplied project source / public interface; no third-party broadcast footage",
-    "caption": "Actual public website, captured 4 December 2026. This view demonstrates the interface, not customer results."
+    "caption": "Actual public website, captured 4 December 2026. This view demonstrates the interface, not customer results.",
+    "derivativeCreatedAt": "2026-12-04"
   },
   {
     "project": "rifimedia",
@@ -269,7 +292,8 @@
     "capturedAt": "2026-12-04",
     "review": "Visually reviewed; approved derivative",
     "rights": "Owner-supplied project source / public interface; no third-party broadcast footage",
-    "caption": "Actual public website, captured 4 December 2026. This view demonstrates the interface, not customer results."
+    "caption": "Actual public website, captured 4 December 2026. This view demonstrates the interface, not customer results.",
+    "derivativeCreatedAt": "2026-12-04"
   },
   {
     "project": "rifitv",
@@ -285,7 +309,8 @@
     "capturedAt": "2026-12-04",
     "review": "Visually reviewed; approved derivative",
     "rights": "Owner-supplied project source / public interface; no third-party broadcast footage",
-    "caption": "Actual public website, captured 4 December 2026. This view demonstrates the interface, not customer results."
+    "caption": "Actual public website, captured 4 December 2026. This view demonstrates the interface, not customer results.",
+    "derivativeCreatedAt": "2026-12-04"
   },
   {
     "project": "telenador",
@@ -301,7 +326,8 @@
     "capturedAt": "2026-12-04",
     "review": "Visually reviewed; approved derivative",
     "rights": "Owner-supplied project source / public interface; no third-party broadcast footage",
-    "caption": "Actual isolated editorial prototype, captured 4 December 2026. Repository demo content and abstract artwork; no production audience is claimed. The live domain did not resolve during this review."
+    "caption": "Actual isolated editorial prototype, captured 4 December 2026. Repository demo content and abstract artwork; no production audience is claimed. The live domain did not resolve during this review.",
+    "derivativeCreatedAt": "2026-12-04"
   },
   {
     "project": "telenador",
@@ -317,7 +343,8 @@
     "capturedAt": "2026-12-04",
     "review": "Visually reviewed; approved derivative",
     "rights": "Owner-supplied project source / public interface; no third-party broadcast footage",
-    "caption": "Actual isolated editorial prototype, captured 4 December 2026. Repository demo content and abstract artwork; no production audience is claimed. The live domain did not resolve during this review."
+    "caption": "Actual isolated editorial prototype, captured 4 December 2026. Repository demo content and abstract artwork; no production audience is claimed. The live domain did not resolve during this review.",
+    "derivativeCreatedAt": "2026-12-04"
   },
   {
     "project": "telenador",
@@ -333,7 +360,8 @@
     "capturedAt": "2026-12-04",
     "review": "Visually reviewed; approved derivative",
     "rights": "Owner-supplied project source / public interface; no third-party broadcast footage",
-    "caption": "Actual isolated editorial prototype, captured 4 December 2026. Repository demo content and abstract artwork; no production audience is claimed. The live domain did not resolve during this review."
+    "caption": "Actual isolated editorial prototype, captured 4 December 2026. Repository demo content and abstract artwork; no production audience is claimed. The live domain did not resolve during this review.",
+    "derivativeCreatedAt": "2026-12-04"
   },
   {
     "project": "telenador",
@@ -349,6 +377,7 @@
     "capturedAt": "2026-12-04",
     "review": "Visually reviewed; approved derivative",
     "rights": "Owner-supplied project source / public interface; no third-party broadcast footage",
-    "caption": "Actual isolated editorial prototype, captured 4 December 2026. Repository demo content and abstract artwork; no production audience is claimed. The live domain did not resolve during this review."
+    "caption": "Actual isolated editorial prototype, captured 4 December 2026. Repository demo content and abstract artwork; no production audience is claimed. The live domain did not resolve during this review.",
+    "derivativeCreatedAt": "2026-12-04"
   }
 ]

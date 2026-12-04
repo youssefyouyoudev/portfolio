@@ -1,0 +1,226 @@
+{
+  "checkedAt": "2026-12-04",
+  "discovery": {
+    "githubRepositories": 23,
+    "privateRepositories": 4,
+    "priorLocalManifestEntries": 49,
+    "priorSourceCandidates": 15,
+    "bounds": "Bounded discovery; selected projects verified further in Phase 3, not an exhaustive disk audit"
+  },
+  "selected": [
+    {
+      "name": "ERPlus",
+      "slug": "erplus",
+      "classification": "live_product",
+      "sourceCommit": "05aed2aaf99d2d2ce8ba8ca61b01a46ddb2817ff (capture provenance)",
+      "liveUrl": "https://erplus.ma/",
+      "stack": [
+        "Next.js marketing",
+        "React / Vite workspace",
+        "Laravel API",
+        "MySQL"
+      ],
+      "assets": 7,
+      "status": "Public product website · authenticated ERP workspace",
+      "publicationApproved": true
+    },
+    {
+      "name": "AyaKantana",
+      "slug": "ayakantana",
+      "classification": "delivered_client",
+      "sourceCommit": "f48296e5cd0435296959f635e980feb44f168a02",
+      "liveUrl": "https://ayakantana.com/",
+      "stack": [
+        "Next.js",
+        "Laravel 13",
+        "Sanctum",
+        "Localized CMS"
+      ],
+      "assets": 2,
+      "status": "Delivered client website · live",
+      "publicationApproved": true
+    },
+    {
+      "name": "Youssef Control",
+      "slug": "youssef-control",
+      "classification": "internal",
+      "sourceCommit": "5863511e97d4eccef90ea1b9275a538d9ecb8578",
+      "liveUrl": null,
+      "stack": [
+        "Next.js",
+        "Laravel",
+        "Sanctum sessions",
+        "Role-based policies"
+      ],
+      "assets": 3,
+      "status": "Private internal tool · isolated read-only demo",
+      "publicationApproved": true
+    },
+    {
+      "name": "Invoix",
+      "slug": "invoix",
+      "classification": "live_product",
+      "sourceCommit": "0f764fb5111eb756e52f3485383842a61be48686",
+      "liveUrl": "https://invoix.ma/",
+      "stack": [
+        "Laravel 10",
+        "Blade",
+        "MySQL",
+        "Document workflows"
+      ],
+      "assets": 2,
+      "status": "Public product website · isolated application demo",
+      "publicationApproved": true
+    },
+    {
+      "name": "RiFiMedia",
+      "slug": "rifimedia",
+      "classification": "live_product",
+      "sourceCommit": "464611d06ebc4f4854d7bb9c0585e9f85fe0906c",
+      "liveUrl": "https://rifimedia.com/",
+      "stack": [
+        "Laravel",
+        "Blade",
+        "Localized public pages",
+        "Account onboarding"
+      ],
+      "assets": 3,
+      "status": "Public service website · separate from RiFiTV",
+      "publicationApproved": true
+    },
+    {
+      "name": "RiFiTV",
+      "slug": "rifitv",
+      "classification": "live_product",
+      "sourceCommit": "0f0048064ffb83457f37152e3d37dbd46451656e",
+      "liveUrl": "https://rifitv.com/",
+      "stack": [
+        "Next.js",
+        "Laravel",
+        "Fixture/channel data",
+        "Background jobs"
+      ],
+      "assets": 1,
+      "status": "Public media application · empty schedule observed",
+      "publicationApproved": true
+    },
+    {
+      "name": "TeleNador",
+      "slug": "telenador",
+      "classification": "prototype",
+      "sourceCommit": "see phase-2/telenador-media-evidence.json",
+      "liveUrl": null,
+      "stack": [
+        "Laravel",
+        "Blade",
+        "Arabic/French content",
+        "Editorial data model"
+      ],
+      "assets": 4,
+      "status": "Working local prototype · public domain unavailable",
+      "publicationApproved": true
+    }
+  ],
+  "deferred": [
+    {
+      "name": "RiFiTV v2",
+      "verification": "Prior source inventory; not newly runtime-verified in Phase 3"
+    },
+    {
+      "name": "FreeOpenAI",
+      "verification": "Prior source inventory; not newly runtime-verified in Phase 3"
+    },
+    {
+      "name": "WaslaCRM",
+      "verification": "Prior source inventory; not newly runtime-verified in Phase 3"
+    },
+    {
+      "name": "ClinicFlow",
+      "verification": "Prior source inventory; not newly runtime-verified in Phase 3"
+    },
+    {
+      "name": "ECars",
+      "verification": "Prior source inventory; not newly runtime-verified in Phase 3"
+    },
+    {
+      "name": "ECars Auto",
+      "verification": "Prior source inventory; not newly runtime-verified in Phase 3"
+    },
+    {
+      "name": "Clinicus",
+      "verification": "Prior source inventory; not newly runtime-verified in Phase 3"
+    },
+    {
+      "name": "FileBox",
+      "verification": "Prior source inventory; not newly runtime-verified in Phase 3"
+    },
+    {
+      "name": "ContactPro",
+      "verification": "Prior source inventory; not newly runtime-verified in Phase 3"
+    },
+    {
+      "name": "Blogify",
+      "verification": "Prior source inventory; not newly runtime-verified in Phase 3"
+    },
+    {
+      "name": "SocialSyncFlow",
+      "verification": "Prior source inventory; not newly runtime-verified in Phase 3"
+    }
+  ],
+  "blocked": [
+    {
+      "name": "Student Transportation",
+      "reason": "Delivered source unavailable per owner; sanitized publication is authorized but delivery evidence remains unavailable"
+    }
+  ],
+  "liveDomains": [
+    {
+      "id": "erplus",
+      "url": "https://erplus.ma",
+      "checkedAt": "2026-12-04T12:12:09.134Z",
+      "status": 200,
+      "finalUrl": "https://erplus.ma/"
+    },
+    {
+      "id": "ayakantana",
+      "url": "https://ayakantana.com",
+      "checkedAt": "2026-12-04T12:12:15.536Z",
+      "status": 200,
+      "finalUrl": "https://ayakantana.com/"
+    },
+    {
+      "id": "rifimedia",
+      "url": "https://rifimedia.com",
+      "checkedAt": "2026-12-04T12:12:19.146Z",
+      "status": 200,
+      "finalUrl": "https://rifimedia.com/"
+    },
+    {
+      "id": "rifitv",
+      "url": "https://rifitv.com",
+      "checkedAt": "2026-12-04T12:12:23.758Z",
+      "status": 200,
+      "finalUrl": "https://rifitv.com/"
+    },
+    {
+      "id": "invoix",
+      "url": "https://invoix.ma",
+      "checkedAt": "2026-12-04T12:12:26.231Z",
+      "status": 200,
+      "finalUrl": "https://invoix.ma/"
+    },
+    {
+      "id": "telenador",
+      "url": "https://telenador.ma",
+      "checkedAt": "2026-12-04T12:12:29.173Z",
+      "error": "DNS resolution failed (ERR_NAME_NOT_RESOLVED)"
+    },
+    {
+      "id": "portfolio",
+      "url": "https://youssefyouyou.com",
+      "checkedAt": "2026-12-04T12:12:30.323Z",
+      "status": 200,
+      "finalUrl": "https://youssefyouyou.com/"
+    }
+  ]
+}

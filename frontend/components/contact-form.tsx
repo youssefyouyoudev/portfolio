@@ -1,4 +1,5 @@
 "use client";
+import {inquiryTypes as types,inquiryTypeLabels as labels} from "@/lib/inquiry-types";
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Send } from "lucide-react";
@@ -10,15 +11,13 @@ const formCopy = {
   fr: { steps:["Votre projet", "Périmètre & délai", "Vos coordonnées"], service:"Quel est votre besoin ?", description:"Que souhaitez-vous créer ou améliorer ?", budget:"Budget estimé", timeline:"Délai souhaité", country:"Pays ou marché", url:"Site existant (facultatif)", name:"Nom complet", email:"Adresse e-mail", company:"Entreprise (facultatif)", phone:"Téléphone (facultatif)", method:"Contact préféré", language:"Langue préférée", privacy:"J’ai lu la notice de confidentialité et j’accepte d’être contacté au sujet de cette demande.", next:"Continuer", back:"Retour", send:"Envoyer ma demande", sending:"Envoi…", success:"Merci. Votre demande a été enregistrée. Je l’étudierai et vous répondrai personnellement.", error:"La demande n’a pas pu être envoyée. Vérifiez les champs et réessayez, ou écrivez à contact@youssefyouyou.com.", required:"Les champs obligatoires sont marqués *.", optional:"Je ne sais pas encore", timelines:["Je ne sais pas encore", "Dès que possible", "Sous 1 à 3 mois", "Flexible"], methods:["E-mail", "Visioconférence", "Téléphone"], validation:"Veuillez vérifier les informations de cette étape.", review:"La revue préliminaire couvre l’ergonomie, le message, les bases SEO et le contact. Ce n’est ni un audit de sécurité ni une analyse SEO complète." },
   ar: { steps:["مشروعك", "النطاق والموعد", "معلومات التواصل"], service:"ما الذي تحتاجه؟", description:"ما الذي تريد بناءه أو تحسينه؟", budget:"الميزانية التقديرية", timeline:"الموعد المطلوب", country:"البلد أو السوق", url:"الموقع الحالي (اختياري)", name:"الاسم الكامل", email:"البريد الإلكتروني", company:"الشركة (اختياري)", phone:"الهاتف (اختياري)", method:"طريقة التواصل المفضلة", language:"اللغة المفضلة", privacy:"قرأت إشعار الخصوصية وأوافق على التواصل معي بشأن هذا الاستفسار.", next:"متابعة", back:"رجوع", send:"إرسال الاستفسار", sending:"جارٍ الإرسال…", success:"شكرًا. تم حفظ استفسارك. سأراجعه وأرد عليك شخصيًا.", error:"تعذر إرسال الاستفسار. راجع الحقول وحاول مجددًا أو راسل contact@youssefyouyou.com.", required:"الحقول المطلوبة تحمل علامة *.", optional:"لست متأكدًا بعد", timelines:["لست متأكدًا بعد", "في أقرب وقت عملي", "خلال شهر إلى ثلاثة", "مرن"], methods:["البريد الإلكتروني", "مكالمة فيديو", "الهاتف"], validation:"يرجى مراجعة معلومات هذه الخطوة.", review:"تشمل المراجعة الأولية سهولة الاستخدام والرسالة وأساسيات البحث والتواصل. ليست تدقيقًا أمنيًا أو تحليلًا شاملًا لمحركات البحث." },
 };
-const types = ["B2B website", "E-commerce", "Internal tool", "Automation", "SaaS", "API integration", "Other"];
-const labels = { en:["Business website", "E-commerce", "Custom software / internal tool", "AI / business automation", "SaaS / product", "API integration / modernization", "Agency support / other"], fr:["Site professionnel", "E-commerce", "Logiciel métier / outil interne", "IA / automatisation", "SaaS / produit", "API / modernisation", "Support agence / autre"], ar:["موقع أعمال", "تجارة إلكترونية", "برمجيات مخصصة / أداة داخلية", "ذكاء اصطناعي / أتمتة", "SaaS / منتج", "API / تحديث", "دعم وكالة / غير ذلك"] };
 export function ContactForm({ locale = "en", kind = "project", service = "", estimate = "" }: { locale?: Locale; kind?: "project" | "audit" | "automation" | "agency"; service?: string; estimate?: string }) {
   const t = formCopy[locale], formRef = useRef<HTMLFormElement>(null), heading = useRef<HTMLHeadingElement>(null);
   const started = useRef(false);
   const requestKey = useRef<string | null>(null);
   const [market] = useMarket();
   const [step,setStep] = useState(0), [status,setStatus] = useState("idle"), [error,setError] = useState(""), [fieldErrors,setFieldErrors] = useState<Record<string,string[]>>({});
-  const [values,setValues] = useState<Record<string,FormDataEntryValue>>({ project_type:service || (kind === "automation" ? "Automation" : "Other"), budget_range:"Not sure yet", preferred_language:locale });
+  const [values,setValues] = useState<Record<string,FormDataEntryValue>>({ project_type:service || (kind === "automation" ? "Automation" : kind === "agency" ? "Agency partnership" : "Other"), budget_range:"Not sure yet", preferred_language:locale });
   function save() { const next={...values,...(formRef.current?Object.fromEntries(new FormData(formRef.current).entries()):{})}; setValues(next); return next; }
   function move(next:number) { save(); setStep(next); setError(""); requestAnimationFrame(() => heading.current?.focus()); }
   async function submit(event:React.FormEvent<HTMLFormElement>) {
@@ -36,7 +35,7 @@ export function ContactForm({ locale = "en", kind = "project", service = "", est
         if(data.errors) { setFieldErrors(data.errors); const names=Object.keys(data.errors); const first=names.some(x=>["project_type","message","website_url"].includes(x))?0:names.some(x=>["budget_range","timeline","country_city"].includes(x))?1:2; setStep(first); }
         throw new Error("submission_failed");
       }
-      setStatus("success"); trackEvent(kind === "audit" ? "audit_requested" : kind === "agency" ? "agency_inquiry_submitted" : "inquiry_submitted", { kind, service:String(submission.project_type) });
+      setStatus("success"); trackEvent(kind === "audit" ? "audit_requested" : kind === "agency" || submission.project_type === "Agency partnership" ? "agency_inquiry_submitted" : "inquiry_submitted", { kind, service:String(submission.project_type) });
     } catch { setStatus("error"); setError(t.error); }
   }
   const field = (name:string,label:string,type="text",required=false,maxLength=160) => <label>{label}{required?" *":""}<input className="yy-field" name={name} type={type} required={required} maxLength={maxLength} defaultValue={String(values[name]??"")} autoComplete={name === "name" ? "name" : name === "email" ? "email" : name === "phone" ? "tel" : undefined} aria-invalid={!!fieldErrors[name]} />{fieldErrors[name] && <small role="alert">{locale === "en" ? fieldErrors[name][0] : t.validation}</small>}</label>;

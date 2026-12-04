@@ -47,7 +47,7 @@ export function AnalyticsEvents() {
 
       trackEvent(eventName, {
         // Never transmit mailto addresses, query strings or free-form text.
-        destination: link.protocol === "mailto:" ? "email" : new URL(link.href).pathname,
+        destination: link.protocol === "mailto:" ? "email" : /wa\.me|whatsapp/i.test(link.href) ? "whatsapp" : link.origin!==window.location.origin ? "external" : new URL(link.href).pathname,
       });
     };
 

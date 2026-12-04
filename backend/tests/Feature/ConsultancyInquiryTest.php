@@ -29,6 +29,12 @@ it('requires privacy acknowledgement and rejects honeypot submissions', function
     $this->postJson('/api/contact', array_replace(inquiryPayload(), ['privacy_acknowledged' => false, 'website' => 'spam']))->assertUnprocessable()->assertJsonValidationErrors(['privacy_acknowledged', 'website']);
     $this->assertDatabaseCount('contact_messages', 0);
 });
+it('preserves specific mobile maintenance and agency service interests', function () {
+    foreach (['Mobile app', 'Maintenance & support', 'Agency partnership'] as $type) {
+        $this->postJson('/api/contact', array_replace(inquiryPayload(), ['project_type' => $type, 'market' => 'EUR']))->assertCreated();
+        $this->assertDatabaseHas('contact_messages', ['project_type' => $type, 'market' => 'EUR']);
+    }
+});
 it('validates audit URLs without requesting them', function () {
     $this->postJson('/api/contact', array_replace(inquiryPayload(), ['inquiry_kind' => 'audit', 'website_url' => 'file:///etc/passwd']))->assertUnprocessable()->assertJsonValidationErrors('website_url');
 });

@@ -39,7 +39,7 @@ class ContactRequest extends FormRequest
             'country_city' => ['nullable', 'string', 'max:160'],
             'business_goal' => ['nullable', 'string', 'max:220'],
             'current_problem' => ['nullable', 'string', 'max:240'],
-            'project_type' => ['required', Rule::in(['B2B website', 'B2C website', 'SaaS', 'Admin dashboard', 'E-commerce', 'API integration', 'Internal tool', 'Digital archiving', 'Automation', 'Other'])],
+            'project_type' => ['required', Rule::in(['B2B website', 'B2C website', 'SaaS', 'Admin dashboard', 'E-commerce', 'API integration', 'Internal tool', 'Digital archiving', 'Automation', 'Other', 'Mobile app', 'Maintenance & support', 'Agency partnership'])],
             'budget_range' => ['required', Rule::in(['Small project', 'Medium project', 'Large project', 'Not sure yet'])],
             'timeline' => ['nullable', 'string', 'max:120'],
             'preferred_contact_method' => ['nullable', Rule::in(['Email', 'WhatsApp on request', 'Google Meet', 'Phone call if needed'])],
