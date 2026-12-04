@@ -1,0 +1,431 @@
+{
+  "date": "2026-12-04T18:22:15.249Z",
+  "sourceSha": "2e16fde3580595b6b639624226cf2c2bdb2d81d1",
+  "base": "https://www.youssefyouyou.com",
+  "consent": "declined for QA",
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "title": "YoussefYouyou | Independent Software & AI Consultancy",
+      "heading": "Software that moves your business forward.",
+      "overflow": false
+    },
+    {
+      "path": "/projects",
+      "status": 200,
+      "title": "Our Work | YoussefYouyou",
+      "heading": "Our Work",
+      "overflow": false
+    },
+    {
+      "path": "/pricing",
+      "status": 200,
+      "title": "Pricing | YoussefYouyou",
+      "heading": "Pricing",
+      "overflow": false
+    },
+    {
+      "path": "/services/mobile-app-development",
+      "status": 200,
+      "title": "Mobile App Development | YoussefYouyou",
+      "heading": "Mobile App Development",
+      "overflow": false
+    },
+    {
+      "path": "/free-website-audit",
+      "status": 200,
+      "title": "Free preliminary website review | YoussefYouyou",
+      "heading": "Free preliminary website review",
+      "overflow": false
+    },
+    {
+      "path": "/projects/erplus",
+      "status": 200,
+      "title": "ERPlus — One workspace for connected business operations. | YoussefYouyou",
+      "heading": "One workspace for connected business operations.",
+      "overflow": false
+    },
+    {
+      "path": "/projects/ayakantana",
+      "status": 200,
+      "title": "AyaKantana — A professional identity built around clear evidence. | YoussefYouyou",
+      "heading": "A professional identity built around clear evidence.",
+      "overflow": false
+    },
+    {
+      "path": "/projects/youssef-control",
+      "status": 200,
+      "title": "Youssef Control — Operational visibility with controlled access. | YoussefYouyou",
+      "heading": "Operational visibility with controlled access.",
+      "overflow": false
+    },
+    {
+      "path": "/projects/invoix",
+      "status": 200,
+      "title": "Invoix — Keep customers, line items and documents connected. | YoussefYouyou",
+      "heading": "Keep customers, line items and documents connected.",
+      "overflow": false
+    },
+    {
+      "path": "/projects/rifimedia",
+      "status": 200,
+      "title": "RiFiMedia — A clearer route from service discovery to support. | YoussefYouyou",
+      "heading": "A clearer route from service discovery to support.",
+      "overflow": false
+    },
+    {
+      "path": "/projects/rifitv",
+      "status": 200,
+      "title": "RiFiTV — Make a media schedule useful, including when it is empty. | YoussefYouyou",
+      "heading": "Make a media schedule useful, including when it is empty.",
+      "overflow": false
+    },
+    {
+      "path": "/projects/telenador",
+      "status": 200,
+      "title": "TeleNador — A regional editorial platform designed for Arabic reading. | YoussefYouyou",
+      "heading": "A regional editorial platform designed for Arabic reading.",
+      "overflow": false
+    },
+    {
+      "path": "/fr/",
+      "status": 200,
+      "title": "YoussefYouyou | Conseil indépendant en logiciels et IA",
+      "heading": "Des logiciels qui font avancer votre entreprise.",
+      "overflow": false
+    },
+    {
+      "path": "/fr/projects",
+      "status": 200,
+      "title": "Réalisations | YoussefYouyou",
+      "heading": "Réalisations",
+      "overflow": false
+    },
+    {
+      "path": "/fr/pricing",
+      "status": 200,
+      "title": "Tarifs | YoussefYouyou",
+      "heading": "Tarifs",
+      "overflow": false
+    },
+    {
+      "path": "/fr/services/mobile-app-development",
+      "status": 200,
+      "title": "Développement d’applications mobiles | YoussefYouyou",
+      "heading": "Développement d’applications mobiles",
+      "overflow": false
+    },
+    {
+      "path": "/fr/free-website-audit",
+      "status": 200,
+      "title": "Revue préliminaire gratuite de votre site | YoussefYouyou",
+      "heading": "Revue préliminaire gratuite de votre site",
+      "overflow": false
+    },
+    {
+      "path": "/fr/projects/erplus",
+      "status": 200,
+      "title": "ERPlus — Un espace pour relier les opérations de l’entreprise. | YoussefYouyou",
+      "heading": "Un espace pour relier les opérations de l’entreprise.",
+      "overflow": false
+    },
+    {
+      "path": "/fr/projects/ayakantana",
+      "status": 200,
+      "title": "AyaKantana — Une identité professionnelle portée par des preuves claires. | YoussefYouyou",
+      "heading": "Une identité professionnelle portée par des preuves claires.",
+      "overflow": false
+    },
+    {
+      "path": "/fr/projects/youssef-control",
+      "status": 200,
+      "title": "Youssef Control — De la visibilité opérationnelle avec des accès contrôlés. | YoussefYouyou",
+      "heading": "De la visibilité opérationnelle avec des accès contrôlés.",
+      "overflow": false
+    },
+    {
+      "path": "/fr/projects/invoix",
+      "status": 200,
+      "title": "Invoix — Relier clients, lignes et documents commerciaux. | YoussefYouyou",
+      "heading": "Relier clients, lignes et documents commerciaux.",
+      "overflow": false
+    },
+    {
+      "path": "/fr/projects/rifimedia",
+      "status": 200,
+      "title": "RiFiMedia — Un parcours plus clair, de la découverte au support. | YoussefYouyou",
+      "heading": "Un parcours plus clair, de la découverte au support.",
+      "overflow": false
+    },
+    {
+      "path": "/fr/projects/rifitv",
+      "status": 200,
+      "title": "RiFiTV — Rendre un programme média utile, même lorsqu’il est vide. | YoussefYouyou",
+      "heading": "Rendre un programme média utile, même lorsqu’il est vide.",
+      "overflow": false
+    },
+    {
+      "path": "/fr/projects/telenador",
+      "status": 200,
+      "title": "TeleNador — Une plateforme éditoriale régionale pensée pour la lecture en arabe. | YoussefYouyou",
+      "heading": "Une plateforme éditoriale régionale pensée pour la lecture en arabe.",
+      "overflow": false
+    },
+    {
+      "path": "/ar/",
+      "status": 200,
+      "title": "YoussefYouyou | استشارات البرمجيات والذكاء الاصطناعي",
+      "heading": "برمجيات تدفع أعمالك إلى الأمام.",
+      "overflow": false
+    },
+    {
+      "path": "/ar/projects",
+      "status": 200,
+      "title": "الأعمال | YoussefYouyou",
+      "heading": "الأعمال",
+      "overflow": false
+    },
+    {
+      "path": "/ar/pricing",
+      "status": 200,
+      "title": "الأسعار | YoussefYouyou",
+      "heading": "الأسعار",
+      "overflow": false
+    },
+    {
+      "path": "/ar/services/mobile-app-development",
+      "status": 200,
+      "title": "تطوير تطبيقات الهاتف | YoussefYouyou",
+      "heading": "تطوير تطبيقات الهاتف",
+      "overflow": false
+    },
+    {
+      "path": "/ar/free-website-audit",
+      "status": 200,
+      "title": "مراجعة أولية مجانية لموقعك | YoussefYouyou",
+      "heading": "مراجعة أولية مجانية لموقعك",
+      "overflow": false
+    },
+    {
+      "path": "/ar/projects/erplus",
+      "status": 200,
+      "title": "ERPlus — مساحة واحدة تربط عمليات الشركة. | YoussefYouyou",
+      "heading": "مساحة واحدة تربط عمليات الشركة.",
+      "overflow": false
+    },
+    {
+      "path": "/ar/projects/ayakantana",
+      "status": 200,
+      "title": "AyaKantana — هوية مهنية مبنية على أدلة واضحة. | YoussefYouyou",
+      "heading": "هوية مهنية مبنية على أدلة واضحة.",
+      "overflow": false
+    },
+    {
+      "path": "/ar/projects/youssef-control",
+      "status": 200,
+      "title": "Youssef Control — رؤية تشغيلية مع وصول محكوم. | YoussefYouyou",
+      "heading": "رؤية تشغيلية مع وصول محكوم.",
+      "overflow": false
+    },
+    {
+      "path": "/ar/projects/invoix",
+      "status": 200,
+      "title": "Invoix — ربط العملاء والبنود والمستندات التجارية. | YoussefYouyou",
+      "heading": "ربط العملاء والبنود والمستندات التجارية.",
+      "overflow": false
+    },
+    {
+      "path": "/ar/projects/rifimedia",
+      "status": 200,
+      "title": "RiFiMedia — مسار أوضح من اكتشاف الخدمة إلى الدعم. | YoussefYouyou",
+      "heading": "مسار أوضح من اكتشاف الخدمة إلى الدعم.",
+      "overflow": false
+    },
+    {
+      "path": "/ar/projects/rifitv",
+      "status": 200,
+      "title": "RiFiTV — جعل جدول الوسائط مفيدًا حتى عندما يكون فارغًا. | YoussefYouyou",
+      "heading": "جعل جدول الوسائط مفيدًا حتى عندما يكون فارغًا.",
+      "overflow": false
+    },
+    {
+      "path": "/ar/projects/telenador",
+      "status": 200,
+      "title": "TeleNador — منصة تحرير إقليمية مصممة للقراءة بالعربية. | YoussefYouyou",
+      "heading": "منصة تحرير إقليمية مصممة للقراءة بالعربية.",
+      "overflow": false
+    }
+  ],
+  "accessibility": [
+    {
+      "path": "/",
+      "violations": []
+    },
+    {
+      "path": "/projects",
+      "violations": []
+    },
+    {
+      "path": "/ar/projects/ayakantana",
+      "violations": []
+    },
+    {
+      "path": "/pricing",
+      "violations": []
+    },
+    {
+      "path": "/services/mobile-app-development",
+      "violations": []
+    },
+    {
+      "path": "/free-website-audit",
+      "violations": []
+    }
+  ],
+  "assetChecks": [
+    {
+      "asset": "/images/projects/phase3/erplus/dashboard-light.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase3/erplus/hr-employees.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase3/erplus/inventory-products.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase3/erplus/financial-documents.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase3/erplus/collaboration-projects.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase3/erplus/dashboard-dark.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase3/erplus/dashboard-mobile.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase3/ayakantana/hero.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase3/ayakantana/projects.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase3/youssef-control/dashboard.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase3/youssef-control/websites.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase3/youssef-control/website-overview.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase3/invoix/invoice-lines.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase3/invoix/saved-invoice.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase3/rifimedia/hero.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase3/rifimedia/services.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase3/rifimedia/trust.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase3/rifitv/hero.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase3/telenador/home.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase3/telenador/category.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase3/telenador/article.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase3/telenador/mobile.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase4/ayakantana/about.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase4/invoix/clients.webp",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "asset": "/images/projects/phase4/invoix/dashboard.webp",
+      "status": 200,
+      "matches": true
+    }
+  ],
+  "brandChecks": [
+    {
+      "name": "founder-original.png",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "name": "yy-ribbon-light.png",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "name": "yy-ribbon-dark.png",
+      "status": 200,
+      "matches": true
+    }
+  ],
+  "javascriptErrors": []
+}

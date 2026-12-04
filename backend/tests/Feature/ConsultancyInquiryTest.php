@@ -11,6 +11,15 @@ use Laravel\Sanctum\Sanctum;
 
 uses(RefreshDatabase::class);
 
+it('returns JSON API errors when clients omit or request an HTML accept header', function () {
+    foreach ([[], ['Accept' => 'text/html']] as $headers) {
+        $this->get('/api/admin/leads', $headers)->assertUnauthorized()->assertJsonPath('message', 'Unauthenticated.')->assertHeader('Content-Type', 'application/json');
+        $this->get('/api/admin/me', $headers)->assertUnauthorized();
+        $this->post('/api/contact', [], $headers)->assertUnprocessable()->assertJsonValidationErrors(['name', 'email']);
+    }
+    $this->assertDatabaseCount('contact_messages', 0);
+});
+
 it('restricts the preserved Filament panel to administrators in production', function () {
     $panel = Panel::make()->id('admin');
     expect(User::factory()->make(['is_admin' => true])->canAccessPanel($panel))->toBeTrue();
