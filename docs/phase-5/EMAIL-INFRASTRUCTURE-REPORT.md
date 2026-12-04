@@ -1,6 +1,6 @@
-# Professional email activation — work in progress
+# Professional email activation — production verification
 
-4 December 2026. This is an execution record, not a completion claim. The mission and the owner's subsequent migration/recovery authorization were read completely. Commercial outreach remains unauthorized and unsent.
+4 December 2026. The mailbox and production inquiry emails are active. Recipient authentication verification remains open as described below; this is not a full completion claim. The mission and the owner's subsequent migration/recovery authorization were read completely. No commercial outreach was sent.
 
 ## Infrastructure and migration authority
 
@@ -30,19 +30,53 @@ Brevo's [shared-IP authentication guidance](https://help.brevo.com/hc/en-us/arti
 
 The existing route initially sent only `erplus.ma` through Brevo. A separate YoussefYouyou condition was added while preserving the ERPlus condition, and settings were explicitly reloaded. The new domain uses strict TLS settings without the existing unrelated invalid-certificate fallback. The first test, sent before the configuration reload, was rejected by Gmail's direct-delivery IP policy; this is retained as a failed test, not a successful delivery.
 
-A subsequent test was accepted by `smtp-relay.brevo.com`. This proves relay acceptance only. Gmail receipt, spam placement and recipient authentication headers are still pending. Brevo API access has been requested to investigate provider delivery/drop logs, sender authorization, domain authentication and limits. No new account, paid plan or marketing campaign was created.
+A subsequent test was accepted by `smtp-relay.brevo.com`, but Brevo's actual event log showed an error: the sender was invalid because the domain was not registered/authenticated. API access was established using a root-only credential file after the owner authorized the production server IP in Brevo. No key is included here.
+
+Registered the existing domain in the existing Brevo account and published its actual generated verification TXT and two DNS-only DKIM CNAME records (`brevo1` and `brevo2`). All pre-existing records were compared unchanged. The existing single DMARC policy was retained; no second policy or speculative SPF include was added. Brevo reports the domain verified/authenticated, both DKIM records valid, and the new sender active without SPF/DKIM errors. The existing shared relay is enabled; the account is on a free send-limit plan (296 remaining credits at the first account inspection; tests consume credits). No paid plan or campaign was created, and existing suppressions were not changed.
+
+Actual owner Gmail inbox receipt is verified for mailbox outbound tests and Laravel confirmations; a Gmail reply was found in the professional mailbox by authenticated, read-only IMAP search. The first recipient headers after publication still report SPF pass, Brevo DKIM “no key,” and DMARC fail. Current public DNS resolves the key; independent DKIM verification of the exact received message succeeds. A recipient DNS cache is a plausible explanation, not a verified completion result. A fresh Gmail message with DKIM/DMARC pass is still required. An additional malformed upstream Stalwart signature is visible in both the original ERPlus flow and the new flow; no working ERPlus signing configuration was changed.
 
 ## Application preparation
 
 Prepared English/French/Arabic HTML and plain-text confirmations for project, review, agency and estimate requests, with RTL, approved embedded logo, reference, reply address, next steps and privacy text. There is no tracking pixel or promised response deadline. Internal notifications contain relevant lead details and a sign-in-protected admin link, with requester Reply-To and the professional From address.
 
+**Owner-approved provider exception:** the templates add no tracking, but inspection of delivered mail/provider events revealed Brevo's automatic tracking. Brevo's [29 October 2026 documentation](https://developers.brevo.com/changelog?rl_entry=184d74014eef) restricts recipient pixel removal to Enterprise; merely passing the option on a free account is ignored. Automatic website emails were briefly held while this conflict was raised. The owner explicitly authorized “Allow existing Brevo tracking for now”; notifications were then re-enabled. This is not a claim that delivered emails are pixel-free. No plan upgrade, new relay or ERPlus tracking change was made.
+
 The job retains saved leads, records per-stage failures without SMTP diagnostic strings, retries missing notifications without repeating recorded transport acceptances, and preserves existing admin retry/activity visibility. Timeout/lock/queue retry intervals are coordinated. A dedicated portfolio mail worker unit is prepared; no unrelated queue service is changed.
 
-Local verification: 42 tests / 293 assertions passed. Twelve localized template variants and partial-failure retry behavior are covered; actual MIME includes HTML, plain text and a CID logo. Six desktop/mobile previews had no overflow; English desktop and Arabic mobile were visually inspected. Production currently remains log-only with notifications disabled until the relay receipt issue is resolved. Code preparation is not represented as deployed mail integration.
+Local verification: 42 tests / 293 assertions passed, including a repeat after deployment preparation. Twelve localized template variants and partial-failure retry behavior are covered; actual MIME includes HTML, plain text and a CID logo. Six desktop/mobile previews had no overflow; English desktop and Arabic mobile were visually inspected.
+
+Code `af5e775c56e1d7be5be3812f8713d23089ea16e3` was pushed to GitHub `main` and fast-forwarded on production using a verified Git bundle when the server Git SSH key required an unavailable passphrase. The existing Next.js artifact was preserved; no frontend source rebuild was needed. A consistent portfolio database/storage/environment/source backup was taken before deployment. Laravel config and Blade caches compiled successfully.
+
+Production SMTP uses the verified public hostname on port 465 with `smtps`, the professional From address, and a separate send-only app credential. IMAP mailbox access using that send-only credential is denied. An empty `MAIL_URL` override discovered during real integration was corrected to `null`; all unrelated environment settings were retained. Notifications are enabled and `portfolio-inquiry-worker.service` is enabled/active as `www-data`, consuming only this application's database mail/default queues. Its unit passed systemd validation. Other applications' workers were not restarted.
+
+## Production evidence
+
+| Check | Verified result |
+| --- | --- |
+| SMTP / IMAP login and TLS | Passed with certificate verification enabled |
+| Gmail to professional mailbox | Actual IMAP inbox receipt |
+| Professional mailbox to Gmail | Actual Gmail INBOX, not SPAM |
+| Gmail reply | Actual professional IMAP inbox receipt |
+| French project / Arabic review forms | Real public UI submissions returned 201; success visible; no mobile overflow |
+| CRM persistence | QA leads persisted before email work |
+| Admin visibility | Authenticated production origin admin API returned the QA leads; test token revoked |
+| Owner notification | Exactly one actual IMAP inbox notification for each active-mail form test; requester Reply-To verified |
+| Customer confirmation | Actual Gmail INBOX receipt in French and Arabic, approved CID logo; English confirmation also received |
+| Scoped transport failure | Only a QA process used an unreachable SMTP port; lead and failure activity survived |
+| Retry | Saved QA lead subsequently delivered owner/customer messages; repeat invocation did not add accepted stages |
+| Queue | Worker processed the real form jobs; jobs=0 and failed_jobs=0 at inspection |
+| ERPlus continuity | Both contact and massine received inbound tests and delivered outbound tests into Gmail INBOX |
+| ERPlus authentication | Working contact test had SPF/DKIM/DMARC pass; its existing extra signature warning was preserved |
+| Cleanup | Temporary ERPlus test app credentials revoked; five bounded owner QA leads archived and soft-deleted after evidence preservation; original leads and mailbox messages preserved |
+
+Private evidence includes provider JSON, DNS before/after snapshots, message references/headers, browser form screenshots and job/activity records. Owner test addresses and secrets are excluded from this public report. Early failed Titan/direct-route/provider tests are retained as failed baselines, not counted as delivery successes.
+
+The secure client setup guide is outside Git at `C:/Users/youssef/.codex/private-mail/phase-5/MAIL-CLIENT-SETUP.md`. It contains verified Gmail mobile/Outlook/Thunderbird settings and only the protected credential location, not a password. The domain registry currently reports expiration on 3 December 2027 and `pending transfer`; no registration or transfer settings were changed.
 
 ## Remaining acceptance checks
 
-Actual Gmail receipt and headers; Gmail reply back to the mailbox; Brevo sender/domain status and limits; production form-to-CRM/admin-to-worker-to-inbox checks; actual internal/customer receipts; scoped production failure/retry verification; ERPlus inbound/outbound continuity evidence and removal of its temporary test credentials. The owner Gmail is the connected owner-controlled account; only marked infrastructure tests are sent.
+Obtain a fresh Gmail authentication result with aligned DKIM/DMARC pass after DNS cache expiry. Confirm the final public origin health and queue state after documentation synchronization. Titan history remains unavailable. The owner Gmail is the connected owner-controlled account; only marked infrastructure tests are sent. No inbox placement guarantee is inferred for other recipients or future correspondence, and no 9.5/10 quality score is claimed from mail activation alone.
 
 ## Rollback
 
