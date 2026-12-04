@@ -13,6 +13,17 @@ CONFIG = pathlib.Path('/etc/youssefyouyou/mail-operations.json')
 def run(args, **kwargs):
     return subprocess.run(args, capture_output=True, text=True, timeout=35, **kwargs)
 
+def service_status(name, args):
+    result=run(args)
+    if name=='portfolio_worker' and result.stdout.strip()!='active':
+        details=run(['systemctl','show','portfolio-inquiry-worker.service','--property=ActiveState,SubState,ExecMainStatus'])
+        state=dict(line.split('=',1) for line in details.stdout.splitlines() if '=' in line)
+        # queue:work exits cleanly at --max-time; systemd intentionally waits five seconds.
+        if state.get('ActiveState')=='activating' and state.get('SubState')=='auto-restart' and state.get('ExecMainStatus')=='0':
+            time.sleep(7)
+            result=run(args)
+    return result
+
 class Management(http.client.HTTPSConnection):
     def __init__(self):
         super().__init__(HOST, 18443, timeout=20, context=ssl.create_default_context())
@@ -55,7 +66,7 @@ def check():
     def issue(text):
         issues.append(text)
     for name,args in [('stalwart',['docker','inspect','--format','{{.State.Status}}','stalwart']),('portfolio_worker',['systemctl','is-active','portfolio-inquiry-worker.service'])]:
-        r=run(args); out[name]=r.stdout.strip()
+        r=service_status(name,args); out[name]=r.stdout.strip()
         if r.returncode or out[name] not in ['running','active']: issue(name+' is not running')
     if run(['systemctl','is-failed','portfolio-mail-backup.service']).stdout.strip()=='failed': issue('The scheduled mail/CRM backup failed')
     out['obsolete_api_key_absent']=not pathlib.Path('/etc/youssefyouyou/secrets/brevo-api.key').exists()
