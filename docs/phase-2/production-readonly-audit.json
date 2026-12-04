@@ -1,0 +1,89 @@
+{
+  "checkedAt": "2026-12-04T02:20:03.261Z",
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "url": "https://www.youssefyouyou.com/",
+      "title": "YoussefYouyou | Independent Software &amp; AI Consultancy",
+      "h1": "Software that moves your business<!-- --> <em>forward.</em>",
+      "cache": "STALE",
+      "cacheControl": "s-maxage=300, stale-while-revalidate=31535700",
+      "hsts": "max-age=31536000",
+      "legacyErplusDomain": false
+    },
+    {
+      "path": "/projects",
+      "status": 200,
+      "url": "https://www.youssefyouyou.com/projects",
+      "title": "Projects Built to Solve Business Problems | Youssef Youyou",
+      "h1": "Projects built to solve real business problems",
+      "cache": "STALE",
+      "cacheControl": "s-maxage=300, stale-while-revalidate=31535700",
+      "hsts": "max-age=31536000",
+      "legacyErplusDomain": false
+    },
+    {
+      "path": "/projects/erplus",
+      "status": 200,
+      "url": "https://www.youssefyouyou.com/projects/erplus",
+      "title": "ERPlus Case Study — Laravel &amp; React ERP Platform | Youssef Youyou",
+      "h1": "ERPlus",
+      "cache": "STALE",
+      "cacheControl": "s-maxage=300, stale-while-revalidate=31535700",
+      "hsts": "max-age=31536000",
+      "legacyErplusDomain": false
+    },
+    {
+      "path": "/fr",
+      "status": 200,
+      "url": "https://www.youssefyouyou.com/fr",
+      "title": "YoussefYouyou | Conseil indépendant en logiciels et IA",
+      "h1": "Des logiciels qui font avancer votre<!-- --> <em>entreprise.</em>",
+      "cache": "STALE",
+      "cacheControl": "s-maxage=300, stale-while-revalidate=31535700",
+      "hsts": "max-age=31536000",
+      "legacyErplusDomain": false
+    },
+    {
+      "path": "/ar",
+      "status": 200,
+      "url": "https://www.youssefyouyou.com/ar",
+      "title": "YoussefYouyou | استشارات البرمجيات والذكاء الاصطناعي",
+      "h1": "برمجيات تدفع أعمالك إلى<!-- --> <em>الأمام.</em>",
+      "cache": "STALE",
+      "cacheControl": "s-maxage=300, stale-while-revalidate=31535700",
+      "hsts": "max-age=31536000",
+      "legacyErplusDomain": false
+    },
+    {
+      "path": "/free-website-audit",
+      "status": 200,
+      "url": "https://www.youssefyouyou.com/free-website-audit",
+      "title": "Free preliminary website review | YoussefYouyou",
+      "h1": "Free preliminary website review",
+      "cache": "STALE",
+      "cacheControl": "s-maxage=300, stale-while-revalidate=31535700",
+      "hsts": "max-age=31536000",
+      "legacyErplusDomain": false
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "url": "https://www.youssefyouyou.com/robots.txt",
+      "cache": "HIT",
+      "cacheControl": "public, max-age=14400, must-revalidate",
+      "hsts": "max-age=31536000",
+      "legacyErplusDomain": false
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "url": "https://www.youssefyouyou.com/sitemap.xml",
+      "cache": "STALE",
+      "cacheControl": "public, max-age=0, must-revalidate",
+      "hsts": "max-age=31536000",
+      "legacyErplusDomain": false
+    }
+  ]
+}

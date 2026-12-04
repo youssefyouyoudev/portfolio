@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-12-04T02:35:49.878Z",
+  "status": 200,
+  "customPriceBookPresent": false,
+  "approvedAmounts": null,
+  "publishedFallbackMAD": {
+    "landing": 1000,
+    "local": 2500,
+    "business": 4500,
+    "dashboard": 5000,
+    "saas": 15000,
+    "seo": 1500
+  },
+  "note": "Public settings API reflects configured price-book visibility. No private DB credentials or settings were read or changed."
+}

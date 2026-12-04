@@ -1,0 +1,167 @@
+{
+  "checkedAt": "2026-12-04T02:25:00.934Z",
+  "discovery": {
+    "localManifestEntries": 49,
+    "githubRepositories": 23,
+    "privateRepositories": 4,
+    "publicRepositories": [
+      "youssefyouyoudev",
+      "todoapp",
+      "ContactPro",
+      "blogify",
+      "FileBox",
+      "DoneDone",
+      "BEGINNER",
+      "GestionStock",
+      "myportfolio",
+      "weatherApp",
+      "game",
+      "RifIPTV",
+      "youssefblog",
+      "BACKEND",
+      "portfolio",
+      "controlpanel",
+      "rifitv-v2.0",
+      "erpluspresent",
+      "freeopenai"
+    ],
+    "bounds": "Desktop top-level plus bounded project manifest walk; excludes dependency/build/runtime data"
+  },
+  "candidates": [
+    {
+      "name": "ERPlus",
+      "modelCount": 81,
+      "controllerCount": 105,
+      "jobCount": 1,
+      "testFileCount": 65,
+      "verification": "Source structure inspected; runtime and business results not established"
+    },
+    {
+      "name": "TeleNador",
+      "modelCount": 21,
+      "controllerCount": 25,
+      "jobCount": 0,
+      "testFileCount": 16,
+      "verification": "Source structure inspected; runtime and business results not established"
+    },
+    {
+      "name": "Youssef Control",
+      "modelCount": 25,
+      "controllerCount": 29,
+      "jobCount": 10,
+      "testFileCount": 11,
+      "verification": "Source structure inspected; runtime and business results not established"
+    },
+    {
+      "name": "RiFiTV v2",
+      "modelCount": 27,
+      "controllerCount": 29,
+      "jobCount": 7,
+      "testFileCount": 12,
+      "verification": "Source structure inspected; runtime and business results not established"
+    },
+    {
+      "name": "Invoix",
+      "modelCount": 16,
+      "controllerCount": 28,
+      "jobCount": 0,
+      "testFileCount": 2,
+      "verification": "Source structure inspected; runtime and business results not established"
+    },
+    {
+      "name": "FreeOpenAI",
+      "modelCount": 6,
+      "controllerCount": 6,
+      "jobCount": 0,
+      "testFileCount": 9,
+      "verification": "Source structure inspected; runtime and business results not established"
+    },
+    {
+      "name": "WaslaCRM",
+      "modelCount": 18,
+      "controllerCount": 31,
+      "jobCount": 0,
+      "testFileCount": 2,
+      "verification": "Source structure inspected; runtime and business results not established"
+    },
+    {
+      "name": "ClinicFlow",
+      "modelCount": 10,
+      "controllerCount": 16,
+      "jobCount": 0,
+      "testFileCount": 3,
+      "verification": "Source structure inspected; runtime and business results not established"
+    },
+    {
+      "name": "ECars",
+      "modelCount": 10,
+      "controllerCount": 27,
+      "jobCount": 0,
+      "testFileCount": 10,
+      "verification": "Source structure inspected; runtime and business results not established"
+    },
+    {
+      "name": "ECars Auto",
+      "modelCount": 11,
+      "controllerCount": 13,
+      "jobCount": 0,
+      "testFileCount": 8,
+      "verification": "Source structure inspected; runtime and business results not established"
+    },
+    {
+      "name": "Clinicus",
+      "modelCount": 9,
+      "controllerCount": 11,
+      "jobCount": 0,
+      "testFileCount": 3,
+      "verification": "Source structure inspected; runtime and business results not established"
+    },
+    {
+      "name": "FileBox",
+      "modelCount": 2,
+      "controllerCount": 13,
+      "jobCount": 0,
+      "testFileCount": 9,
+      "verification": "Source structure inspected; runtime and business results not established"
+    },
+    {
+      "name": "ContactPro",
+      "modelCount": 2,
+      "controllerCount": 4,
+      "jobCount": 0,
+      "testFileCount": 2,
+      "verification": "Source structure inspected; runtime and business results not established"
+    },
+    {
+      "name": "Blogify",
+      "modelCount": 5,
+      "controllerCount": 13,
+      "jobCount": 0,
+      "testFileCount": 8,
+      "verification": "Source structure inspected; runtime and business results not established"
+    },
+    {
+      "name": "SocialSyncFlow",
+      "modelCount": 1,
+      "controllerCount": 1,
+      "jobCount": 0,
+      "testFileCount": 2,
+      "verification": "Source structure inspected; runtime and business results not established"
+    }
+  ],
+  "unavailable": [
+    {
+      "name": "Student Transportation",
+      "publication": "Sanitized publication authorized by user",
+      "source": "Unavailable for now, user confirmed"
+    },
+    {
+      "name": "AyaKantana",
+      "source": "No verified match"
+    },
+    {
+      "name": "AI WhatsApp receptionist",
+      "source": "No verified match"
+    }
+  ]
+}

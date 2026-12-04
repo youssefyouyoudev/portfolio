@@ -37,6 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticPages,
+    ...(["en","fr","ar"] as const).flatMap(locale=>["/projects/telenador","/services/maintenance-support"].map(path=>({url:siteUrl+localePath(locale,path),lastModified:new Date("2026-12-04T00:00:00.000Z"),changeFrequency:"monthly" as const,priority:0.7}))),
     ...["solutions","start-project","free-website-audit","for-agencies","morocco","international","how-we-work","faq","project-estimate"].map(path=>({url:`${siteUrl}/${path}`,lastModified:new Date("2026-12-03"),priority:0.7})),
     ...commercialServices.map(s=>({url:`${siteUrl}/services/${s.slug}`,lastModified:new Date("2026-12-03"),priority:0.8})),
     ...(["fr","ar"] as const).flatMap(locale=>["","services","solutions","projects","pricing","about","blog","contact","start-project","free-website-audit","for-agencies","morocco","international","how-we-work","faq","project-estimate",...commercialServices.map(s=>`services/${s.slug}`),...['erplus','youssef-control','rifitv'].map(s=>`projects/${s}`)].map(path=>({url:`${siteUrl}${localePath(locale,path?`/${path}`:"")}`,lastModified:new Date("2026-12-03"),priority:path?0.7:0.9}))),

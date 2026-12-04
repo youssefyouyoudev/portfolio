@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdirSync } from "node:fs";
-const shots="../docs/rebrand/screenshots";
+const shots=process.env.PLAYWRIGHT_SCREENSHOT_DIR??"../docs/rebrand/screenshots";
 test.beforeAll(()=>mkdirSync(shots,{recursive:true}));
 test.beforeEach(async({page})=>{
   // Browser QA never sends a message to the public API or an external mailbox.
@@ -70,7 +70,7 @@ test("metadata, alternates, sitemap and private indexing",async({page,request})=
 test("HTTP requests redirect to HTTPS and preserve the requested path",async({request})=>{
  const base=new URL(process.env.PLAYWRIGHT_BASE_URL??"http://127.0.0.1:3100");
  const url=new URL('/pricing?release_check=https',base);url.protocol="http:";
- const response=await request.get(url.toString(),{maxRedirects:0,headers:base.hostname==="127.0.0.1"?{"X-Forwarded-Proto":"http"}:{}});
+ const response=await request.get(url.toString(),{maxRedirects:0,headers:base.hostname==="127.0.0.1"?{"X-Forwarded-Proto":"http","Host":"www.youssefyouyou.com"}:{}});
  expect(response.status()).toBe(308);const location=new URL(response.headers().location);expect(location.protocol).toBe("https:");expect(location.hostname).toBe("www.youssefyouyou.com");expect(location.pathname).toBe("/pricing");expect(location.searchParams.get("release_check")).toBe("https");
 });
 test("market choice persists between pricing and the scope planner",async({page})=>{

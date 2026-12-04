@@ -52,6 +52,7 @@ Route::prefix('admin')->group(function (): void {
         Route::get('/leads/export', [LeadController::class, 'export']);
         Route::get('/leads', [LeadController::class, 'index']);
         Route::get('/leads/{lead}', [LeadController::class, 'show'])->whereNumber('lead');
+        Route::post('/leads/{lead}/retry-notification', [LeadController::class, 'retryNotification'])->whereNumber('lead')->middleware('throttle:6,1');
         Route::patch('/leads/{lead}', [LeadController::class, 'update'])->whereNumber('lead');
         Route::post('/media/upload', [CmsController::class, 'upload']);
         Route::post('/projects/{project}/images', [CmsController::class, 'attachProjectImage']);

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "home",
+    "route": "/ar",
+    "width": 1440,
+    "height": 900,
+    "capturedAt": "2026-12-04T02:14:46.642Z",
+    "original": "screenshots/originals/telenador/home.png",
+    "src": "/images/projects/telenador/home.webp",
+    "sha256": "36545a7c76d57445c6529cceda52329a4953d4f1b5b7a7e7c68af47c9ca32955",
+    "classification": "Actual isolated local application with repository demo dataset; no production customer data; abstract demo editorial artwork is part of application content"
+  },
+  {
+    "id": "category",
+    "route": "/ar/actualites",
+    "width": 1440,
+    "height": 900,
+    "capturedAt": "2026-12-04T02:14:47.791Z",
+    "original": "screenshots/originals/telenador/category.png",
+    "src": "/images/projects/telenador/category.webp",
+    "sha256": "ab481ee32c606a2fe7b93650280d8e84aa9e463b6c3c025644b151a71b6ab1f3",
+    "classification": "Actual isolated local application with repository demo dataset; no production customer data; abstract demo editorial artwork is part of application content"
+  },
+  {
+    "id": "article",
+    "route": "/ar/article/النسيج-وجواز-المنتج-الرقمي-نموذج-لشرح-متطلبات-محتملة",
+    "width": 1440,
+    "height": 900,
+    "capturedAt": "2026-12-04T02:14:52.540Z",
+    "original": "screenshots/originals/telenador/article.png",
+    "src": "/images/projects/telenador/article.webp",
+    "sha256": "2f39ae6ee3e8bf17123d0558882b7a9c15837d8379d058e7e91943a594d36349",
+    "classification": "Actual isolated local application with repository demo dataset; no production customer data; abstract demo editorial artwork is part of application content"
+  },
+  {
+    "id": "mobile",
+    "route": "/ar",
+    "width": 390,
+    "height": 844,
+    "capturedAt": "2026-12-04T02:14:53.118Z",
+    "original": "screenshots/originals/telenador/mobile.png",
+    "src": "/images/projects/telenador/mobile.webp",
+    "sha256": "8288aac9abc8b4db3cbd15ae2710fdf77508e8d5b31489032857ba391e80119b",
+    "classification": "Actual isolated local application with repository demo dataset; no production customer data; abstract demo editorial artwork is part of application content"
+  },
+  {
+    "id": "tablet",
+    "route": "/ar",
+    "width": 768,
+    "height": 1024,
+    "capturedAt": "2026-12-04T02:14:53.849Z",
+    "original": "screenshots/originals/telenador/tablet.png",
+    "src": "/images/projects/telenador/tablet.webp",
+    "sha256": "ee2345b9342af425d690f87f677d22a7ae562ee24c6ed978a0e756f51704299e",
+    "classification": "Actual isolated local application with repository demo dataset; no production customer data; abstract demo editorial artwork is part of application content"
+  },
+  {
+    "id": "wide",
+    "route": "/ar",
+    "width": 1920,
+    "height": 1080,
+    "capturedAt": "2026-12-04T02:14:54.677Z",
+    "original": "screenshots/originals/telenador/wide.png",
+    "src": "/images/projects/telenador/wide.webp",
+    "sha256": "747a9479d8196daa634f6d17fe1d3400dd542316115548b197926a287749d54a",
+    "classification": "Actual isolated local application with repository demo dataset; no production customer data; abstract demo editorial artwork is part of application content"
+  }
+]

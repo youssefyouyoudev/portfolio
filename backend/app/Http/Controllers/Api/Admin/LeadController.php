@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\ContactMessage;
+use App\Jobs\SendInquiryNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -23,7 +24,28 @@ class LeadController extends Controller
 
     public function show(ContactMessage $lead)
     {
-        return $lead->load('activities');
+        return $lead->load('activities')->setAttribute('notifications_available', $this->notificationsAvailable());
+    }
+
+    private function notificationsAvailable(): bool
+    {
+        return config('consultancy.notify') && ! in_array(config('mail.default'), ['log', 'array'], true);
+    }
+
+    public function retryNotification(Request $request, ContactMessage $lead)
+    {
+        abort_unless($this->notificationsAvailable(), 503, 'A real mail transport and inquiry notifications must be configured first.');
+        abort_if($lead->activities()->where('type', 'notification_requester_accepted')->exists()
+            && (! config('consultancy.notification_email') || $lead->activities()->where('type', 'notification_owner_accepted')->exists()), 409, 'Notifications already accepted by the configured transport.');
+        $lead->activities()->create(['user_id' => $request->user()->id, 'type' => 'notification_retry_requested', 'details' => []]);
+        try {
+            SendInquiryNotification::dispatch($lead->id);
+        } catch (\Throwable $exception) {
+            $lead->activities()->create(['type' => 'notification_dispatch_failed', 'details' => []]);
+            return response()->json(['message' => 'Notification dispatch failed. The inquiry remains saved.'], 503);
+        }
+
+        return response()->json(['message' => 'Notification retry requested; transport acceptance does not confirm inbox delivery.'], 202);
     }
 
     public function update(Request $request, ContactMessage $lead)
@@ -46,7 +68,7 @@ class LeadController extends Controller
             $lead->fill(collect($data)->except('activity')->all())->save();
             $lead->activities()->create(['user_id' => $request->user()->id, 'type' => $old !== $lead->status ? 'status_changed' : 'updated', 'details' => ['from' => $old, 'to' => $lead->status, 'note' => $data['activity'] ?? null]]);
 
-            return $lead->load('activities');
+            return $lead->load('activities')->setAttribute('notifications_available', $this->notificationsAvailable());
         });
     }
 

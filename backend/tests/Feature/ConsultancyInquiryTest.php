@@ -6,6 +6,7 @@ use App\Models\User;
 use Filament\Panel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\Mail;
 use Laravel\Sanctum\Sanctum;
 
 uses(RefreshDatabase::class);
@@ -30,6 +31,32 @@ it('requires privacy acknowledgement and rejects honeypot submissions', function
 });
 it('validates audit URLs without requesting them', function () {
     $this->postJson('/api/contact', array_replace(inquiryPayload(), ['inquiry_kind' => 'audit', 'website_url' => 'file:///etc/passwd']))->assertUnprocessable()->assertJsonValidationErrors('website_url');
+});
+it('does not offer notification retry when only a log mailer is configured', function () {
+    config(['consultancy.notify' => true, 'mail.default' => 'log']);
+    $lead = ContactMessage::create(inquiryPayload());
+    $this->postJson('/api/admin/leads/'.$lead->id.'/retry-notification')->assertUnauthorized();
+    Sanctum::actingAs(User::factory()->create(['is_admin' => true]));
+    $this->getJson('/api/admin/leads/'.$lead->id)->assertOk()->assertJsonPath('notifications_available', false);
+    $this->postJson('/api/admin/leads/'.$lead->id.'/retry-notification')->assertStatus(503);
+});
+it('records transport acceptance and skips accepted recipients on a sequential retry', function () {
+    config(['consultancy.notify' => true, 'consultancy.notification_email' => 'owner@example.test', 'mail.default' => 'smtp']);
+    Mail::shouldReceive('raw')->twice()->andReturnNull();
+    $lead = ContactMessage::create(inquiryPayload());
+    (new SendInquiryNotification($lead->id))->handle();
+    (new SendInquiryNotification($lead->id))->handle();
+    expect($lead->activities()->where('type', 'notification_owner_accepted')->count())->toBe(1)
+        ->and($lead->activities()->where('type', 'notification_requester_accepted')->count())->toBe(1);
+});
+it('accepts a minimal website review and preserves optional objectives', function () {
+    $minimal = ['inquiry_kind' => 'audit', 'email' => 'review@example.com', 'website_url' => 'https://example.com', 'privacy_acknowledged' => true];
+    $this->postJson('/api/contact', $minimal)->assertCreated();
+    $lead = ContactMessage::firstOrFail();
+    expect($lead->name)->toBe('Website review requester')->and($lead->website_url)->toBe('https://example.com')->and($lead->inquiry_kind)->toBe('audit')->and($lead->activities()->count())->toBe(1);
+    $this->postJson('/api/contact', $minimal + ['message' => 'More inquiries'])->assertCreated();
+    expect(ContactMessage::orderByDesc('id')->first()->message)->toBe('More inquiries');
+    $this->postJson('/api/contact', array_replace($minimal, ['privacy_acknowledged' => false]))->assertUnprocessable();
 });
 it('rejects forged pipeline fields and attribution keys from public callers', function () {
     $this->postJson('/api/contact', inquiryPayload() + ['status' => 'won', 'private_notes' => 'forged', 'attribution' => ['secret' => 'no']])->assertUnprocessable();

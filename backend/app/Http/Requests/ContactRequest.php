@@ -7,6 +7,18 @@ use Illuminate\Validation\Rule;
 
 class ContactRequest extends FormRequest
 {
+    protected function prepareForValidation(): void
+    {
+        if ($this->input('inquiry_kind') === 'audit') {
+            $this->merge([
+                'name' => $this->filled('name') ? $this->input('name') : 'Website review requester',
+                'project_type' => 'B2B website',
+                'budget_range' => 'Not sure yet',
+                'message' => $this->filled('message') ? $this->input('message') : 'Please review my website usability, messaging, basic SEO and contact experience.',
+            ]);
+        }
+    }
+
     public function authorize(): bool
     {
         return true;
@@ -27,7 +39,7 @@ class ContactRequest extends FormRequest
             'preferred_contact_method' => ['nullable', Rule::in(['Email', 'WhatsApp on request', 'Google Meet', 'Phone call if needed'])],
             'contact_as' => ['nullable', Rule::in(['Business owner', 'Agency', 'Recruiter', 'Startup founder', 'Developer/team', 'Other'])],
             'engagement_type' => ['nullable', Rule::in(['Freelance project', 'Remote job', 'Part-time contract', 'Consultation', 'Maintenance/fix', 'Long-term collaboration'])],
-            'message' => ['required', 'string', 'min:20', 'max:3000'],
+            'message' => ['required', 'string', $this->input('inquiry_kind') === 'audit' ? 'min:1' : 'min:20', 'max:3000'],
             'website' => ['nullable', 'prohibited'],
             // Legacy contact clients remain valid. New commercial inquiries require acknowledgement.
             'inquiry_kind' => ['sometimes', Rule::in(['project', 'audit', 'automation', 'agency'])],

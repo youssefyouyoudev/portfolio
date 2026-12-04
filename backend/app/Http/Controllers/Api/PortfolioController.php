@@ -162,6 +162,7 @@ class PortfolioController extends Controller
             try {
                 SendInquiryNotification::dispatch($lead->id);
             } catch (\Throwable $exception) {
+                $lead->activities()->create(['type' => 'notification_dispatch_failed', 'details' => []]);
                 Log::warning('Inquiry notification dispatch failed', ['lead_id' => $lead->id]);
             }
         }

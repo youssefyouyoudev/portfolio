@@ -3,7 +3,10 @@ import { NextResponse, type NextRequest } from "next/server";
 // Cloudflare terminates TLS before forwarding to the existing HTTP origin.
 export function proxy(request: NextRequest) {
   const protocol = request.headers.get("x-forwarded-proto")?.split(",")[0].trim().toLowerCase();
-  if (process.env.NODE_ENV === "production" && protocol === "http") {
+  // Keep loopback previews and Next's local image reads local. Public ingress still redirects.
+  const host = (request.headers.get("host") ?? request.nextUrl.host).toLowerCase().replace(/:\d+$/, "");
+  const loopback = ["localhost", "127.0.0.1", "[::1]"].includes(host);
+  if (process.env.NODE_ENV === "production" && protocol === "http" && !loopback) {
     const target = request.nextUrl.clone();
     target.protocol = "https:";
     target.hostname = "www.youssefyouyou.com";
