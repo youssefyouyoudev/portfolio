@@ -13,3 +13,11 @@ Production traffic has not been switched for Phase 2. The request requires final
 9. If health fails, restore the immediately preceding source/build/runtime artifacts and process configuration. Preserve lead records and current credentials; do not blindly restore historical environment files or reset the DB.
 
 SMTP activation needs real provider configuration and a separately authorized test recipient. Until then, notifications stay disabled and the admin inbox remains the authoritative inquiry record.
+
+## Candidate staged and verified
+
+Runtime commit `a20a56ca09f84f47d249ced214aae4cb0bbab5ea` was fetched and built successfully in a separate server release worktree, using unchanged production dependency versions and a bounded Node heap. A temporary Next listener bound only to 127.0.0.1:3199 passed 12 content/locale/asset/redirect checks. See `staging-checks.json`. Five changed PHP files passed PHP 8.3 syntax checks.
+
+The initial server redirect probe used Node 22 fetch with an overridden Host header, which did not preserve that header in this harness. Raw HTTP with the intended Host returned the expected 308 and preserved the path/query; the corrected harness passed. This was a test-client difference, not a concealed production redirect failure.
+
+The preview process was stopped after checking its PID and release working directory. No staging listener remains. The built release is retained for the approved switch. Production source remains clean at `1695f31`, and its existing PM2 process remains online with the same restart count. No migrations, mail sends or traffic switch occurred. Draft review: https://github.com/youssefyouyoudev/portfolio/pull/2.

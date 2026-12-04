@@ -1,0 +1,67 @@
+{
+  "commit": "a20a56ca09f84f47d249ced214aae4cb0bbab5ea",
+  "checkedAt": "2026-12-04T02:52:20.207Z",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "expectedTextFound": true
+    },
+    {
+      "path": "/projects",
+      "status": 200,
+      "expectedTextFound": true
+    },
+    {
+      "path": "/projects/erplus",
+      "status": 200,
+      "expectedTextFound": true
+    },
+    {
+      "path": "/projects/telenador",
+      "status": 200,
+      "expectedTextFound": true
+    },
+    {
+      "path": "/fr/projects/erplus",
+      "status": 200,
+      "expectedTextFound": true
+    },
+    {
+      "path": "/ar/projects/telenador",
+      "status": 200,
+      "expectedTextFound": true
+    },
+    {
+      "path": "/services/maintenance-support",
+      "status": 200,
+      "expectedTextFound": true
+    },
+    {
+      "path": "/free-website-audit",
+      "status": 200,
+      "expectedTextFound": true
+    },
+    {
+      "path": "/pricing",
+      "status": 200,
+      "expectedTextFound": true
+    },
+    {
+      "path": "/images/projects/erplus/dashboard-light.webp",
+      "status": 200,
+      "hashVerified": true
+    },
+    {
+      "path": "/images/projects/telenador/home.webp",
+      "status": 200,
+      "hashVerified": true
+    },
+    {
+      "path": "public-host HTTP ingress",
+      "status": 308,
+      "location": "https://www.youssefyouyou.com/pricing?release_check=https"
+    }
+  ],
+  "harnessNote": "Node 22 fetch does not preserve overridden Host in this check; raw HTTP verified ingress header behavior."
+}

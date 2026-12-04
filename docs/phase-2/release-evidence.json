@@ -1,0 +1,35 @@
+{
+  "runtimeCommit": "a20a56ca09f84f47d249ced214aae4cb0bbab5ea",
+  "review": "https://github.com/youssefyouyoudev/portfolio/pull/2",
+  "productionBaseline": "1695f316a7e07cf9aaeb96e2721c004431ae0974",
+  "switchApproved": false,
+  "backend": {
+    "passed": 17,
+    "assertions": 56
+  },
+  "browser": {
+    "passed": 16,
+    "failed": 0
+  },
+  "lighthouseIdle": {
+    "performance": 96,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcpMs": 2373.3594,
+    "cls": 0,
+    "tbtMs": 179.3802
+  },
+  "fieldInpMeasured": false,
+  "notificationsProductionEnabled": false,
+  "studentTransportationSourceAvailable": false,
+  "server": {
+    "buildPassed": true,
+    "checksPassed": 12,
+    "checkedAt": "2026-12-04T02:52:20.207Z",
+    "php83SyntaxFilesPassed": 5,
+    "previewStopped": true,
+    "productionSourceUnchanged": true,
+    "productionPm2RestartCountUnchanged": true
+  }
+}
