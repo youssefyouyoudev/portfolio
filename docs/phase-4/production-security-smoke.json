@@ -1,0 +1,48 @@
+{
+  "checkedAt": "2026-12-04T18:25:09.985Z",
+  "sourceSha": "2cf8710c4ed11e92f3177452a4c63e44b077b029",
+  "rows": [
+    {
+      "url": "https://www.youssefyouyou.com/.env",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://www.youssefyouyou.com/.git/config",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://api.youssefyouyou.com/.env",
+      "status": 403,
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://api.youssefyouyou.com/.git/config",
+      "status": 403,
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://api.youssefyouyou.com/api/admin/leads",
+      "status": 401,
+      "contentType": "application/json"
+    },
+    {
+      "url": "https://api.youssefyouyou.com/api/admin/me",
+      "status": 401,
+      "contentType": "application/json"
+    },
+    {
+      "check": "CORS",
+      "origin": "https://www.youssefyouyou.com",
+      "status": 204,
+      "allowedOrigin": "https://www.youssefyouyou.com"
+    },
+    {
+      "check": "CORS",
+      "origin": "https://unauthorized.example",
+      "status": 204,
+      "allowedOrigin": null
+    }
+  ]
+}

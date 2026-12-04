@@ -1,0 +1,78 @@
+{
+  "verifiedAt": "2026-12-04T18:28:37.463Z",
+  "site": "https://www.youssefyouyou.com",
+  "github": "https://github.com/youssefyouyoudev/portfolio",
+  "frontendSourceSha": "2e16fde3580595b6b639624226cf2c2bdb2d81d1",
+  "backendSourceSha": "2cf8710c4ed11e92f3177452a4c63e44b077b029",
+  "buildId": "HZSNDQyPhiJeuZPRGCEfv",
+  "process": {
+    "name": "youssef-frontend",
+    "status": "online",
+    "cwd": "/var/www/youssefyouyou.com/frontend"
+  },
+  "backup": {
+    "pointer": "/home/youssef/.portfolio-phase4-backup",
+    "databaseIntegrity": true,
+    "sourceBundleVerified": true,
+    "disposableRestoreMatched": true,
+    "previousNext": "/var/www/youssefyouyou-releases/phase4-before-2e16fde.next"
+  },
+  "checks": {
+    "lint": true,
+    "generatedRoutes": 174,
+    "backendTests": 27,
+    "backendAssertions": 140,
+    "browserTests": 28,
+    "publicRoutes": 36,
+    "axeScans": 6,
+    "axeViolations": 0,
+    "projectHashesMatched": 25,
+    "brandHashesMatched": 3,
+    "anonymousAdminStatus": 401,
+    "productionDependencyAdvisories": 0,
+    "lighthouseRuns": 18
+  },
+  "privatePreparation": {
+    "researchTargets": 100,
+    "morocco": 59,
+    "internationalAgencies": 41,
+    "initialDrafts": 60,
+    "languages": {
+      "fr": 40,
+      "ar": 10,
+      "en": 10
+    },
+    "researchFitIsNotSalesQualification": true
+  },
+  "outreachSent": 0,
+  "verifiedPayments": 0,
+  "mailReceiptVerified": false,
+  "quality": {
+    "rubric": "Phase 4 weighted reviewer judgement",
+    "score": 9,
+    "target": 9.5,
+    "targetAchieved": false
+  },
+  "addedAssets": [
+    {
+      "path": "/images/projects/phase4/ayakantana/about.webp",
+      "sha256": "5a65bd40fa1f7ca562e94105cf8485331eef3cfeff635715f90efb8e6cdeb874"
+    },
+    {
+      "path": "/images/projects/phase4/invoix/clients.webp",
+      "sha256": "99d3554b08b007ec4dfb8f1f04147deb8a4a516c17ab2770bed8e778b6585ffb"
+    },
+    {
+      "path": "/images/projects/phase4/invoix/dashboard.webp",
+      "sha256": "fca3acf5cc95fae5ec526ac3dd8ef04e0255a3c16c6de2751c2b7ca839276d0d"
+    }
+  ],
+  "remaining": [
+    "Designated inbox and actual mail receipt",
+    "Outreach approval and per-channel eligibility",
+    "Legal/invoicing identity, payment method and delivery capacity",
+    "Separate Invoix provider revocation/rotation",
+    "Student Transportation source unavailable",
+    "Search Console / GA property / field INP / assistive technology verification"
+  ]
+}
