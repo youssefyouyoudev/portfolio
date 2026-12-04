@@ -9,6 +9,10 @@ class ContactRequest extends FormRequest
 {
     protected function prepareForValidation(): void
     {
+        // Only this bounded header may supply the replay key; public pipeline fields remain ignored.
+        if ($this->header('Idempotency-Key') !== null) {
+            $this->merge(['submission_key' => $this->header('Idempotency-Key')]);
+        }
         if ($this->input('inquiry_kind') === 'audit') {
             $this->merge([
                 'name' => $this->filled('name') ? $this->input('name') : 'Website review requester',
@@ -27,6 +31,8 @@ class ContactRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'submission_key' => ['sometimes', 'uuid'],
+            'market' => ['nullable', Rule::in(['MAD', 'USD', 'EUR'])],
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email:rfc', 'max:160'],
             'company' => ['nullable', 'string', 'max:160'],

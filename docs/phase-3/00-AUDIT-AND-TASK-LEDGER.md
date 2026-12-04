@@ -1,0 +1,30 @@
+# Phase 3 audit and task ledger
+
+Baseline: `6d50d5223fb4f68f6327fb63c32f8c23f5ff2481`, clean main, 4 December 2026. Branch: `codex/phase-3-commercial-proof`. The active portfolio is one repository containing Next.js frontend and Laravel backend; historical separate portfolio copies/remotes are being inventoried rather than assumed to be the production source.
+
+Baseline checks: 17 backend tests / 56 assertions passed; frontend lint passed; production build passed (158 routes). Approved YY-Hero-Original.png is byte-identical to the preserved founder-original.png (SHA-256 `7940931e1e863776ba33cbaa2fb835b51012714575c1e2c1964225567fdf384b`). Source hero and logos remain unchanged.
+
+| ID | Fresh evidence / reproduction | Status and root cause | Implementation / acceptance | Approval dependency | Commit |
+|---|---|---|---|---|---|
+| A01 | Phase 2 library is commercial but its five cards are a separate frontend array | Improve: duplicated source bypasses CMS | Use existing project records and localized case-study fields; verify hide/edit behavior | No approval for reversible code | Pending |
+| A02 | Current dedicated ERPlus route includes real demo gallery and erplus.ma | Already substantially resolved; verify current captures, enrich walkthrough | Public/internal evidence mapped to modules; no unsupported adoption | Reuse already authorized demo assets | Pending |
+| A03 | Youssef Control uses a private text card; RiFiTV lacks a real cover | In progress | Isolated Control demo and safe RiFiTV captures; no live streams or infrastructure details | Confidential assets remain withheld | Pending |
+| A04 | Current review is already single-step with URL/email/consent | Preserve; add replay reliability, market and exact localized CTA | Isolated persistence, validation, duplicate retry and failed notification tests | No production submission/mail without authorization | Pending |
+| A05 | Six numeric packages plus one general quote-only paragraph | Improve catalog and admin control without changing amounts | Dedicated editable quote-only AI/automation/maintenance entries; service/currency preselection | Numeric price changes require owner approval | Pending |
+| A06 | Six specific workflow sections/FAQs exist; related evidence is limited | Extend substantive differences and evidence links | Unique deliverables/examples, supported mobile offer, inquiry selections | No contractual promises | Pending |
+| A07 | Fresh clean Chromium retrieves current consultancy homepage | Compare raw/public/origin/API and record release/cache evidence | Distinguish old crawler content from actual current responses; no global purge | Production switch requires task authorization | Pending |
+| A08 | Core localized pages exist; supporting case metadata/catalog remain mixed | Audit all selected cases and journeys | EN/FR/AR statuses/categories/content/metadata, RTL and market persistence | No approval dependency | Pending |
+| A09 | Baseline tests pass; Phase 2 public LCP 2.91s and real SMTP unavailable | In progress | Median performance, security/access tests, safe mail sink and browser evidence | Real SMTP receipt needs designated authorized recipient | Pending |
+| A10 | Fresh public captures of six reachable domains; TeleNador DNS fails | In progress | Authenticate contributions and rights; actual reviewed derivative assets only | AyaKantana personal imagery/delivery classification asked; client confidentiality respected | Pending |
+
+## Live-domain discovery checkpoint
+
+Actual Chromium visits completed for erplus.ma, ayakantana.com, rifimedia.com, rifitv.com, invoix.ma and youssefyouyou.com, all HTTP 200. telenador.ma failed DNS resolution in this environment. RiFiMedia is a Smart TV/media-device support website, independently distinct from RiFiTV's match/channel application. RiFiTV's real homepage currently has an empty match schedule; this is documented and not filled with fabricated live matches. Invoix's public site describes invoicing but authenticated functionality still needs isolated verification. AyaKantana includes personal/professional content; capture permission is separate from publication permission.
+
+Original screenshots, private source locations and inspection text stay in ignored `private/`. Only privacy/rights-reviewed optimized derivatives are eligible for public assets. No production project forms, purchases or login bypass were attempted.
+
+## Implementation checkpoint: inquiry replay protection
+
+Added an optional UUID idempotency key, a unique nullable database hash, payload matching and a market field. A replay returns the existing saved result without duplicating the lead, creation history or notification dispatch; a changed payload using the same key is rejected. The browser retains the key after a failed response and replaces it when the user edits a failed submission. Existing clients without a key remain compatible. The review CTA now uses the requested localized wording. No submitted URL is fetched.
+
+Validation: 19 backend tests / 69 assertions passed, including same-key replay, changed-payload conflict and invalid key/market. Baseline 16 browser tests also passed before runtime changes. Migration is additive and tested only against isolated SQLite so far; production remains unchanged.

@@ -32,6 +32,24 @@ it('requires privacy acknowledgement and rejects honeypot submissions', function
 it('validates audit URLs without requesting them', function () {
     $this->postJson('/api/contact', array_replace(inquiryPayload(), ['inquiry_kind' => 'audit', 'website_url' => 'file:///etc/passwd']))->assertUnprocessable()->assertJsonValidationErrors('website_url');
 });
+it('stores a replayed request once and does not repeat its notification dispatch', function () {
+    Queue::fake();
+    config(['consultancy.notify' => true]);
+    $key = (string) Illuminate\Support\Str::uuid();
+    $payload = inquiryPayload() + ['market' => 'USD'];
+    $this->withHeader('Idempotency-Key', $key)->postJson('/api/contact', $payload)->assertCreated();
+    $this->withHeader('Idempotency-Key', $key)->postJson('/api/contact', $payload)->assertCreated();
+    $this->assertDatabaseCount('contact_messages', 1);
+    $this->assertDatabaseCount('lead_activities', 1);
+    expect(ContactMessage::first()->market)->toBe('USD');
+    Queue::assertPushed(SendInquiryNotification::class, 1);
+    $this->withHeader('Idempotency-Key', $key)->postJson('/api/contact', array_replace($payload, ['message' => 'A changed request must not overwrite the original saved inquiry.']))->assertStatus(409);
+    $this->assertDatabaseCount('contact_messages', 1);
+});
+it('rejects malformed replay keys and unsupported markets', function () {
+    $this->withHeader('Idempotency-Key', 'not-a-uuid')->postJson('/api/contact', inquiryPayload() + ['market' => 'GBP'])->assertUnprocessable()->assertJsonValidationErrors(['submission_key', 'market']);
+    $this->assertDatabaseCount('contact_messages', 0);
+});
 it('does not offer notification retry when only a log mailer is configured', function () {
     config(['consultancy.notify' => true, 'mail.default' => 'log']);
     $lead = ContactMessage::create(inquiryPayload());

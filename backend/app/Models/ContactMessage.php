@@ -16,6 +16,7 @@ class ContactMessage extends Model
         'inquiry_kind', 'preferred_language', 'phone', 'website_url', 'current_tools',
         'privacy_acknowledged_at', 'attribution', 'estimate_summary', 'status', 'private_notes',
         'follow_up_at', 'estimated_value', 'currency', 'lost_reason',
+        'submission_key_hash', 'submission_payload_hash', 'market',
     ];
 
     protected function casts(): array

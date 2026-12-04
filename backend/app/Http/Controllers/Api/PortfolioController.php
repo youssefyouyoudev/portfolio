@@ -149,16 +149,37 @@ class PortfolioController extends Controller
 
     public function contact(ContactRequest $request): JsonResponse
     {
-        $data = $request->safe()->except(['privacy_acknowledged', 'website']);
+        $data = $request->safe()->except(['privacy_acknowledged', 'website', 'submission_key']);
+        $key = $request->validated('submission_key');
+        if ($key) {
+            $normalize = function (array $value) use (&$normalize): array {
+                ksort($value);
+                foreach ($value as &$item) {
+                    if (is_array($item)) {
+                        $item = $normalize($item);
+                    }
+                }
+                return $value;
+            };
+            $data['submission_payload_hash'] = hash_hmac('sha256', json_encode($normalize($data), JSON_THROW_ON_ERROR), config('app.key'));
+            $data['submission_key_hash'] = hash_hmac('sha256', $key, config('app.key'));
+        }
         $data['privacy_acknowledged_at'] = $request->boolean('privacy_acknowledged') ? now() : null;
         // No fingerprinting or redundant IP/user-agent storage for new inquiries.
         $lead = DB::transaction(function () use ($data) {
-            $lead = ContactMessage::query()->create($data);
-            $lead->activities()->create(['type' => 'created', 'details' => ['status' => 'new']]);
+            $lead = isset($data['submission_key_hash'])
+                ? ContactMessage::query()->withTrashed()->firstOrCreate(['submission_key_hash' => $data['submission_key_hash']], $data)
+                : ContactMessage::query()->create($data);
+            if (isset($data['submission_payload_hash'])) {
+                abort_unless(hash_equals($lead->submission_payload_hash ?? '', $data['submission_payload_hash']), 409, 'This submission key has already been used for a different inquiry.');
+            }
+            if ($lead->wasRecentlyCreated) {
+                $lead->activities()->create(['type' => 'created', 'details' => ['status' => 'new']]);
+            }
 
             return $lead;
         });
-        if (config('consultancy.notify')) {
+        if ($lead->wasRecentlyCreated && config('consultancy.notify')) {
             try {
                 SendInquiryNotification::dispatch($lead->id);
             } catch (\Throwable $exception) {
