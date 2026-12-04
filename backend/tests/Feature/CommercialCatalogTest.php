@@ -13,6 +13,36 @@ function reviewedProject(): array
     return json_decode(file_get_contents(base_path('../frontend/content/case-studies.json')), true)['projects'][0];
 }
 
+it('appends evidence once without overwriting owner content or changing hidden and edited galleries', function () {
+    $this->artisan('portfolio:sync-case-studies', ['--apply' => true])->assertSuccessful();
+    $manifest = json_decode(file_get_contents(base_path('../frontend/content/phase-4-evidence-additions.json')), true);
+    foreach ($manifest['patches'] as $patch) {
+        $project = Project::where('slug', $patch['slug'])->firstOrFail();
+        $case = $project->case_study;
+        $case['commercial']['gallery'] = array_values(array_filter($case['commercial']['gallery'], fn ($image) => in_array($image['id'], $patch['expectedGalleryIds'], true)));
+        $case['commercial']['locales']['fr']['summary'] = 'Owner summary';
+        $project->update(['case_study' => $case, 'sort_order' => 42]);
+    }
+    $aya = Project::where('slug', 'ayakantana')->firstOrFail();
+    $this->artisan('portfolio:extend-case-evidence')->assertSuccessful();
+    expect(count($aya->fresh()->case_study['commercial']['gallery']))->toBe(2);
+    $this->artisan('portfolio:extend-case-evidence', ['--apply' => true])->assertSuccessful();
+    $this->artisan('portfolio:extend-case-evidence', ['--apply' => true])->assertSuccessful();
+    expect(count($aya->fresh()->case_study['commercial']['gallery']))->toBe(3)
+        ->and($aya->fresh()->case_study['commercial']['locales']['fr']['summary'])->toBe('Owner summary')
+        ->and($aya->fresh()->sort_order)->toBe(42);
+    $aya->refresh();
+    $case = $aya->case_study;
+    array_pop($case['commercial']['gallery']);
+    $aya->update(['case_study' => $case, 'is_published' => false]);
+    $this->artisan('portfolio:extend-case-evidence', ['--apply' => true])->assertSuccessful();
+    expect(count($aya->fresh()->case_study['commercial']['gallery']))->toBe(2);
+    array_pop($case['commercial']['gallery']);
+    $aya->update(['case_study' => $case, 'is_published' => true]);
+    $this->artisan('portfolio:extend-case-evidence', ['--apply' => true])->assertSuccessful();
+    expect(count($aya->fresh()->case_study['commercial']['gallery']))->toBe(1);
+});
+
 it('applies the reviewed featured selection once while preserving legacy publication and content', function () {
     $legacy = Project::create(['title' => 'RiFiTV', 'slug' => 'rifitv', 'category' => 'media', 'summary' => 'Owner legacy summary', 'business_value' => 'Value', 'stack' => [], 'features' => [], 'problems_solved' => [], 'is_published' => false, 'is_featured' => true, 'sort_order' => 0]);
     $this->artisan('portfolio:sync-case-studies', ['--apply' => true])->assertSuccessful();

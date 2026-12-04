@@ -6,5 +6,5 @@ export function LocaleDocument({locale}:{locale:Locale}) {
  return null;
 }
 export function ResetAnalytics({locale}:{locale:Locale}) {
- return <button className="yy-button yy-button-secondary" onClick={()=>{localStorage.removeItem("yy-analytics-consent");window.location.reload();}}>{locale==="fr"?"Modifier mon choix statistique":locale==="ar"?"تغيير خيار التحليلات":"Change analytics choice"}</button>;
+ return <button className="yy-button yy-button-secondary" onClick={()=>{try{localStorage.removeItem("yy-analytics-consent");}catch{}window.location.reload();}}>{locale==="fr"?"Modifier mon choix statistique":locale==="ar"?"تغيير خيار التحليلات":"Change analytics choice"}</button>;
 }

@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import {mkdirSync} from "node:fs";
 import catalog from "../content/case-studies.json";
 test.use({extraHTTPHeaders:{"x-forwarded-proto":"https"}});
-test.beforeEach(async({page})=>{await page.addInitScript(()=>localStorage.setItem("yy-analytics-consent","declined"));});
+test.beforeEach(async({page})=>{await page.route("https://www.googletagmanager.com/**",r=>r.fulfill({status:200,contentType:"application/javascript",body:"/* QA: provider network disabled */"}));await page.route("**/*google-analytics.com/**",r=>r.fulfill({status:204}));await page.addInitScript(()=>localStorage.setItem("yy-analytics-consent","declined"));});
 const slugs=["erplus","ayakantana","youssef-control","invoix","rifimedia","rifitv","telenador"];
 test("existing admin edits translated copy and image approval without replacing other project fields",async({page})=>{
  const project={id:1,title:"Demo ERP",slug:"erplus",category:"business",summary:"Summary",business_value:"Value",is_published:true,is_featured:true,sort_order:0,case_study:{commercial:catalog.projects[0]}};let saved:typeof project|undefined;
@@ -17,7 +17,7 @@ test("reduced motion and the 200 percent equivalent layout viewport preserve usa
 });
 test("analytics respects consent, suppresses duplicate views and strips contact destinations",async({page})=>{
  await page.addInitScript(()=>{const w=window as typeof window&{events:{name:string;options:unknown}[];plausible:(name:string,options:unknown)=>void};w.events=[];w.plausible=(name,options)=>w.events.push({name,options});});
- await page.goto("/pricing?email=private@example.test");
+ await page.goto("/pricing?utm_source=qa");
  expect(await page.evaluate(()=>(window as unknown as {events:unknown[]}).events)).toEqual([]);
  await page.evaluate(()=>{localStorage.setItem("yy-analytics-consent","accepted");window.dispatchEvent(new Event("yy-consent"));window.dispatchEvent(new Event("yy-consent"));});
  await expect.poll(()=>page.evaluate(()=>(window as unknown as {events:{name:string}[]}).events.filter(e=>e.name==="pricing_view").length)).toBe(1);

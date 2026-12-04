@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { analyticsEvents, trackEvent } from "@/lib/analytics";
+import { analyticsEvents, trackEvent, configureGoogleAnalytics, analyticsLocationAllowed } from "@/lib/analytics";
 
 function eventForLink(link: HTMLAnchorElement) {
   const href = link.getAttribute("href") ?? "";
@@ -23,6 +23,8 @@ export function AnalyticsEvents() {
   const lastView = useRef<string | null>(null);
   useEffect(() => {
     const view = () => {
+      configureGoogleAnalytics();
+      if(!analyticsLocationAllowed())return;
       try { if(localStorage.getItem("yy-analytics-consent")!=="accepted"||lastView.current===pathname)return; } catch { return; }
       lastView.current=pathname;
       const path = pathname.replace(/^\/(fr|ar)(?=\/|$)/, "");

@@ -1,0 +1,94 @@
+{
+  "patches": [
+    {
+      "slug": "ayakantana",
+      "expectedGalleryIds": [
+        "hero",
+        "projects"
+      ],
+      "images": [
+        {
+          "id": "about",
+          "src": "/images/projects/phase4/ayakantana/about.webp",
+          "width": 1440,
+          "height": 900,
+          "label": {
+            "en": "About and professional background",
+            "fr": "À propos et parcours professionnel",
+            "ar": "نبذة والمسار المهني"
+          },
+          "alt": {
+            "en": "AyaKantana — About and professional background",
+            "fr": "AyaKantana — À propos et parcours professionnel",
+            "ar": "AyaKantana — نبذة والمسار المهني"
+          },
+          "caption": {
+            "en": "Public About page on ayakantana.com, captured 4 December 2026. Portrait and public professional details are published with owner authorization.",
+            "fr": "Page À propos publique sur ayakantana.com, capturée le 4 décembre 2026. Portrait et informations professionnelles publiés avec autorisation.",
+            "ar": "صفحة النبذة العامة على ayakantana.com، التُقطت في 4 ديسمبر 2026. نشر الصورة والمعلومات المهنية العامة مصرح به."
+          },
+          "environment": "production",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        }
+      ]
+    },
+    {
+      "slug": "invoix",
+      "expectedGalleryIds": [
+        "invoice-lines",
+        "saved-invoice"
+      ],
+      "images": [
+        {
+          "id": "clients",
+          "src": "/images/projects/phase4/invoix/clients.webp",
+          "width": 1440,
+          "height": 900,
+          "label": {
+            "en": "Client directory",
+            "fr": "Répertoire clients",
+            "ar": "دليل العملاء"
+          },
+          "alt": {
+            "en": "Invoix — Client directory",
+            "fr": "Invoix — Répertoire clients",
+            "ar": "Invoix — دليل العملاء"
+          },
+          "caption": {
+            "en": "Authenticated client directory in the real Invoix application, isolated local database. All identities, addresses and identifiers shown are fictional demonstration data.",
+            "fr": "Répertoire clients authentifié dans l’application Invoix réelle, base locale isolée. Identités, adresses et identifiants affichés sont fictifs.",
+            "ar": "دليل العملاء بعد المصادقة في تطبيق Invoix الفعلي بقاعدة محلية معزولة. جميع الأسماء والعناوين والمعرفات الظاهرة خيالية."
+          },
+          "environment": "local_demo",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        },
+        {
+          "id": "dashboard",
+          "src": "/images/projects/phase4/invoix/dashboard.webp",
+          "width": 1440,
+          "height": 900,
+          "label": {
+            "en": "Dashboard overview",
+            "fr": "Vue du tableau de bord",
+            "ar": "نظرة على لوحة التحكم"
+          },
+          "alt": {
+            "en": "Invoix — Dashboard overview",
+            "fr": "Invoix — Vue du tableau de bord",
+            "ar": "Invoix — نظرة على لوحة التحكم"
+          },
+          "caption": {
+            "en": "Actual authenticated Invoix dashboard with fictional local records. Empty charts and zero revenue reflect the demonstration database, not customer revenue or verified payment.",
+            "fr": "Tableau de bord Invoix réel avec données locales fictives. Graphiques vides et revenus nuls correspondent à la base de démonstration, pas à des résultats clients.",
+            "ar": "لوحة Invoix الفعلية ببيانات محلية خيالية. الرسوم الفارغة والإيرادات الصفرية تخص قاعدة العرض ولا تمثل نتائج العملاء أو دفعات موثقة."
+          },
+          "environment": "local_demo",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        }
+      ]
+    }
+  ]
+}
