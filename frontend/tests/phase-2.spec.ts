@@ -5,7 +5,7 @@ import { mkdirSync } from "node:fs";
 // Production proxy requires the HTTPS ingress signal even on this local HTTP QA listener.
 test.use({extraHTTPHeaders:{"x-forwarded-proto":"https"}});
 
-test.beforeAll(()=>mkdirSync("../docs/phase-2/screenshots/portfolio",{recursive:true}));
+test.beforeAll(()=>mkdirSync("../docs/phase-3/private/regression-screenshots",{recursive:true}));
 test.beforeEach(async({page})=>{
   await page.addInitScript(()=>localStorage.setItem("yy-analytics-consent","declined"));
   await page.route("**/api/contact",route=>route.fulfill({status:201,contentType:"application/json",body:'{"message":"Isolated browser fixture"}'}));
@@ -34,8 +34,8 @@ test("case study gallery, native dialog and library filters work",async({page})=
   await expect(page.locator(".yy-gallery-image img")).toHaveAttribute("src",/inventory-products/);
   await page.getByRole("button",{name:"Enlarge screenshot"}).click();
   await expect(page.locator("dialog")).toBeVisible();await page.keyboard.press("Escape");await expect(page.locator("dialog")).not.toBeVisible();
-  await page.goto("/projects");await page.getByRole("button",{name:"Internal tools",exact:true}).click();
-  await expect(page.locator(".yy-library-card")).toHaveCount(2);
+  await page.goto("/projects");await page.getByRole("button",{name:"Infrastructure",exact:true}).click();
+  await expect(page.locator(".yy-library-card")).toHaveCount(1);
   await expect(page.locator(".yy-library-card")).not.toContainText(["ERPlus","RiFiTV"]);
 });
 
@@ -49,7 +49,7 @@ test("phase 2 pages preserve responsive layout, localization and accessibility",
         await expect(page.getByRole("heading",{level:1})).toBeVisible();
         await page.evaluate(()=>document.fonts.ready);
         expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${locale}/${path}/${width}`).toBeTruthy();
-        await page.screenshot({path:`../docs/phase-2/screenshots/portfolio/${locale}-${theme}-${width}-${path.replaceAll("/","-")}.png`,fullPage:true});
+        await page.screenshot({path:`../docs/phase-3/private/regression-screenshots/${locale}-${theme}-${width}-${path.replaceAll("/","-")}.png`,fullPage:true});
       }
     }
   }}

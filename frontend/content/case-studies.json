@@ -1,0 +1,1533 @@
+{
+  "version": 3,
+  "reviewedAt": "2026-12-04T12:38:47.281Z",
+  "projects": [
+    {
+      "version": 3,
+      "slug": "erplus",
+      "title": "ERPlus",
+      "category": "business",
+      "classification": "live_product",
+      "publicationApproved": true,
+      "featured": true,
+      "order": 0,
+      "liveUrl": "https://erplus.ma/",
+      "stack": [
+        "Next.js marketing",
+        "React / Vite workspace",
+        "Laravel API",
+        "MySQL"
+      ],
+      "relatedServices": [
+        "saas-development",
+        "custom-software-development",
+        "ai-automation"
+      ],
+      "locales": {
+        "en": {
+          "headline": "One workspace for connected business operations.",
+          "summary": "A Laravel API and React ERP connecting people, stock, financial documents and project work. The Next.js marketing site introduces the product separately at erplus.ma.",
+          "status": "Public product website · authenticated ERP workspace",
+          "context": "When employee records, stock lists, quotations and tasks live in separate files, the team spends time reconstructing context. ERPlus brings those records into company-scoped modules with shared navigation and permissions.",
+          "role": "Full-stack product engineering: Laravel API and data models, React/Vite workspace, company-scoped workflows, permissions, product integration and deployment work. The public marketing layer uses Next.js.",
+          "solution": "A Laravel API and React ERP connecting people, stock, financial documents and project work. The Next.js marketing site introduces the product separately at erplus.ma.",
+          "capabilities": "Implemented module interfaces, API routes and connected demo records establish the product structure. No active customer count, time saving, revenue uplift or independent security certification is claimed. ERPlus has a public product website; the workspace requires authentication.",
+          "limitations": "Continue company-isolation and permission regression tests, payroll rule verification, billing lifecycle tests and monitored rollout checks before making stronger operational claims.",
+          "workflows": [
+            {
+              "title": "People & HR",
+              "text": "Employee records, contracts, attendance, leave and payroll periods sit within the company context. Demo payroll is an uncalculated draft; these captures do not prove payroll accuracy."
+            },
+            {
+              "title": "Inventory",
+              "text": "Products and variants connect to warehouses, suppliers, quantities and stock movements. The seeded examples include opening-stock receipts and fictional SKUs."
+            },
+            {
+              "title": "Financial documents",
+              "text": "Customers connect to quotations, invoices and document line items. The screenshots show unpaid sample records, rather than customer revenue or completed payment flows."
+            },
+            {
+              "title": "Collaboration",
+              "text": "Projects, membership and assigned tasks connect operational work. The demo contains a fictional launch project; it is not evidence of customer adoption."
+            }
+          ],
+          "objectives": [
+            "People & HR",
+            "Inventory",
+            "Financial documents",
+            "Collaboration"
+          ],
+          "architecture": [
+            "Next.js marketing · public content and product discovery",
+            "React / Vite workspace · authenticated module interfaces",
+            "Laravel API · validation, authorization and business rules",
+            "MySQL · company-scoped operational records"
+          ],
+          "decisions": [
+            "Separate the marketing site from the ERP workspace so public discovery and authenticated operations can evolve independently.",
+            "Carry company context through models and protected routes; a screenshot alone cannot establish tenant isolation, so authorization still needs regression testing.",
+            "Keep permissions and plan access explicit. The reviewed API exposes permitted modules and gates assistant operations; external AI quality and provider availability remain separate operational concerns.",
+            "Preserve document and stock relationships rather than treating each screen as an unrelated CRUD list."
+          ]
+        },
+        "fr": {
+          "headline": "Un espace pour relier les opérations de l’entreprise.",
+          "summary": "Une API Laravel et un ERP React reliant équipe, stock, documents financiers et projets. Le site marketing Next.js présente séparément le produit sur erplus.ma.",
+          "status": "Site produit public · ERP avec authentification",
+          "context": "Lorsque dossiers salariés, stocks, devis et tâches sont dispersés, l’équipe doit reconstituer le contexte. ERPlus regroupe ces données dans des modules rattachés à l’entreprise, avec navigation et permissions communes.",
+          "role": "Développement produit complet : API et modèles Laravel, espace React/Vite, processus par entreprise, permissions, intégrations et déploiement. Le site marketing public utilise Next.js.",
+          "solution": "Une API Laravel et un ERP React reliant équipe, stock, documents financiers et projets. Le site marketing Next.js présente séparément le produit sur erplus.ma.",
+          "capabilities": "Interfaces implémentées, routes API et données de démonstration liées établissent la structure du produit. Aucun nombre de clients actifs, gain de temps, hausse de revenus ou certification indépendante n’est revendiqué. Le site produit est public ; l’ERP demande une authentification.",
+          "limitations": "Poursuivre les tests d’isolation et de permissions, la vérification des règles de paie, les tests du cycle de facturation et le suivi du déploiement avant toute affirmation opérationnelle plus forte.",
+          "workflows": [
+            {
+              "title": "Équipe & RH",
+              "text": "Dossiers salariés, contrats, présence, congés et périodes de paie restent liés à l’entreprise. La paie de démonstration est un brouillon non calculé ; ces captures ne prouvent pas l’exactitude des calculs."
+            },
+            {
+              "title": "Stock",
+              "text": "Produits et variantes sont reliés aux entrepôts, fournisseurs, quantités et mouvements. Les exemples comprennent des réceptions initiales et des références fictives."
+            },
+            {
+              "title": "Documents financiers",
+              "text": "Les clients sont reliés aux devis, factures et lignes de documents. Les captures montrent des exemples impayés, sans prouver un chiffre d’affaires ou un paiement effectué."
+            },
+            {
+              "title": "Collaboration",
+              "text": "Projets, membres et tâches relient le travail opérationnel. Le projet de lancement fictif ne constitue pas une preuve d’adoption client."
+            }
+          ],
+          "objectives": [
+            "Équipe & RH",
+            "Stock",
+            "Documents financiers",
+            "Collaboration"
+          ],
+          "architecture": [
+            "Marketing Next.js · contenu public et découverte",
+            "Espace React / Vite · interfaces des modules authentifiés",
+            "API Laravel · validation, autorisation et règles métier",
+            "MySQL · données opérationnelles par entreprise"
+          ],
+          "decisions": [
+            "Séparer marketing et ERP pour faire évoluer la découverte publique et les opérations authentifiées indépendamment.",
+            "Conserver le contexte entreprise dans les modèles et routes protégées. Une capture ne prouve pas l’isolation : les autorisations nécessitent des tests de régression.",
+            "Rendre explicites permissions et accès par formule. L’API inspectée expose les modules autorisés et contrôle l’assistant ; qualité IA et disponibilité du fournisseur restent des sujets opérationnels distincts.",
+            "Préserver les relations entre documents et stocks plutôt que créer des listes CRUD indépendantes."
+          ]
+        },
+        "ar": {
+          "headline": "مساحة واحدة تربط عمليات الشركة.",
+          "summary": "واجهة API بـ Laravel ونظام ERP بـ React يربطان الموظفين والمخزون والمستندات المالية والمشاريع. يقدم موقع تسويقي منفصل بـ Next.js المنتج على erplus.ma.",
+          "status": "موقع منتج عام · نظام ERP يتطلب تسجيل الدخول",
+          "context": "عندما تتوزع سجلات الموظفين والمخزون وعروض الأسعار والمهام على ملفات متفرقة، يضيع الوقت في جمع السياق. يجمع ERPlus هذه السجلات ضمن وحدات مرتبطة بالشركة مع تنقل وصلاحيات مشتركة.",
+          "role": "هندسة المنتج كاملة: API ونماذج Laravel، ومساحة React/Vite، وإجراءات مرتبطة بالشركة، وصلاحيات وتكاملات ونشر. تستخدم الطبقة التسويقية العامة Next.js.",
+          "solution": "واجهة API بـ Laravel ونظام ERP بـ React يربطان الموظفين والمخزون والمستندات المالية والمشاريع. يقدم موقع تسويقي منفصل بـ Next.js المنتج على erplus.ma.",
+          "capabilities": "تثبت الواجهات المنفذة ومسارات API والسجلات التجريبية المترابطة بنية المنتج. لا ادعاء بعدد عملاء نشطين أو وقت موفر أو زيادة إيرادات أو شهادة أمنية مستقلة. موقع المنتج عام ومساحة ERP تتطلب تسجيل الدخول.",
+          "limitations": "مواصلة اختبارات عزل الشركات والصلاحيات وقواعد الرواتب ودورة الفوترة ومراقبة الإطلاق قبل تقديم ادعاءات تشغيلية أقوى.",
+          "workflows": [
+            {
+              "title": "الفريق والموارد البشرية",
+              "text": "سجلات الموظفين والعقود والحضور والإجازات وفترات الرواتب ضمن الشركة. الرواتب التجريبية مسودة غير محسوبة؛ لا تثبت اللقطات صحة الحسابات."
+            },
+            {
+              "title": "المخزون",
+              "text": "ترتبط المنتجات والنسخ بالمستودعات والموردين والكميات وحركات المخزون. تتضمن الأمثلة إيصالات مخزون افتتاحي ومراجع خيالية."
+            },
+            {
+              "title": "المستندات المالية",
+              "text": "يرتبط العملاء بعروض الأسعار والفواتير وبنود المستندات. تظهر اللقطات سجلات تجريبية غير مدفوعة، وليست إيرادات عملاء أو مدفوعات مكتملة."
+            },
+            {
+              "title": "التعاون",
+              "text": "تربط المشاريع والعضوية والمهام العمل اليومي. مشروع الإطلاق الخيالي لا يثبت اعتماد عملاء حقيقيين للمنتج."
+            }
+          ],
+          "objectives": [
+            "الفريق والموارد البشرية",
+            "المخزون",
+            "المستندات المالية",
+            "التعاون"
+          ],
+          "architecture": [
+            "تسويق Next.js · محتوى عام واكتشاف المنتج",
+            "مساحة React / Vite · واجهات وحدات تتطلب الدخول",
+            "API Laravel · تحقق وصلاحيات وقواعد العمل",
+            "MySQL · سجلات تشغيلية مرتبطة بالشركة"
+          ],
+          "decisions": [
+            "فصل الموقع التسويقي عن ERP لتطوير الاكتشاف العام والعمليات المحمية بشكل مستقل.",
+            "تمرير سياق الشركة عبر النماذج والمسارات المحمية. اللقطات لا تثبت العزل وحدها؛ تتطلب الصلاحيات اختبارات مستمرة.",
+            "توضيح الصلاحيات والوحدات المتاحة حسب الخطة. تعرض API التي تمت مراجعتها الوحدات المسموحة وتضبط المساعد؛ تبقى جودة الذكاء الاصطناعي وتوفر المزود مسائل تشغيلية منفصلة.",
+            "الحفاظ على العلاقات بين المستندات والمخزون بدل إنشاء قوائم مستقلة غير مترابطة."
+          ]
+        }
+      },
+      "gallery": [
+        {
+          "id": "dashboard-light",
+          "src": "/images/projects/phase3/erplus/dashboard-light.webp",
+          "width": 1600,
+          "height": 1000,
+          "label": {
+            "en": "Workspace",
+            "fr": "Espace de travail",
+            "ar": "مساحة العمل"
+          },
+          "alt": {
+            "en": "ERPlus — Workspace",
+            "fr": "ERPlus — Espace de travail",
+            "ar": "ERPlus — مساحة العمل"
+          },
+          "caption": {
+            "en": "Actual isolated ERPlus application with fictional company records, captured 4 December 2026. No customer database or business results are shown.",
+            "fr": "Application ERPlus réelle et isolée, données d’entreprise fictives, capture du 4 décembre 2026. Aucune base client ni résultat commercial.",
+            "ar": "تطبيق ERPlus الفعلي والمعزول، ببيانات شركة خيالية، لقطة 4 ديسمبر 2026. لا بيانات عملاء أو نتائج تجارية."
+          },
+          "environment": "local_demo",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        },
+        {
+          "id": "hr-employees",
+          "src": "/images/projects/phase3/erplus/hr-employees.webp",
+          "width": 1600,
+          "height": 1000,
+          "label": {
+            "en": "People",
+            "fr": "Équipe",
+            "ar": "الفريق"
+          },
+          "alt": {
+            "en": "ERPlus — People",
+            "fr": "ERPlus — Équipe",
+            "ar": "ERPlus — الفريق"
+          },
+          "caption": {
+            "en": "Actual isolated ERPlus application with fictional company records, captured 4 December 2026. No customer database or business results are shown.",
+            "fr": "Application ERPlus réelle et isolée, données d’entreprise fictives, capture du 4 décembre 2026. Aucune base client ni résultat commercial.",
+            "ar": "تطبيق ERPlus الفعلي والمعزول، ببيانات شركة خيالية، لقطة 4 ديسمبر 2026. لا بيانات عملاء أو نتائج تجارية."
+          },
+          "environment": "local_demo",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        },
+        {
+          "id": "inventory-products",
+          "src": "/images/projects/phase3/erplus/inventory-products.webp",
+          "width": 1600,
+          "height": 1000,
+          "label": {
+            "en": "Inventory",
+            "fr": "Stock",
+            "ar": "المخزون"
+          },
+          "alt": {
+            "en": "ERPlus — Inventory",
+            "fr": "ERPlus — Stock",
+            "ar": "ERPlus — المخزون"
+          },
+          "caption": {
+            "en": "Actual isolated ERPlus application with fictional company records, captured 4 December 2026. No customer database or business results are shown.",
+            "fr": "Application ERPlus réelle et isolée, données d’entreprise fictives, capture du 4 décembre 2026. Aucune base client ni résultat commercial.",
+            "ar": "تطبيق ERPlus الفعلي والمعزول، ببيانات شركة خيالية، لقطة 4 ديسمبر 2026. لا بيانات عملاء أو نتائج تجارية."
+          },
+          "environment": "local_demo",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        },
+        {
+          "id": "financial-documents",
+          "src": "/images/projects/phase3/erplus/financial-documents.webp",
+          "width": 1600,
+          "height": 1000,
+          "label": {
+            "en": "Finance",
+            "fr": "Finance",
+            "ar": "المالية"
+          },
+          "alt": {
+            "en": "ERPlus — Finance",
+            "fr": "ERPlus — Finance",
+            "ar": "ERPlus — المالية"
+          },
+          "caption": {
+            "en": "Actual isolated ERPlus application with fictional company records, captured 4 December 2026. No customer database or business results are shown.",
+            "fr": "Application ERPlus réelle et isolée, données d’entreprise fictives, capture du 4 décembre 2026. Aucune base client ni résultat commercial.",
+            "ar": "تطبيق ERPlus الفعلي والمعزول، ببيانات شركة خيالية، لقطة 4 ديسمبر 2026. لا بيانات عملاء أو نتائج تجارية."
+          },
+          "environment": "local_demo",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        },
+        {
+          "id": "collaboration-projects",
+          "src": "/images/projects/phase3/erplus/collaboration-projects.webp",
+          "width": 1600,
+          "height": 1000,
+          "label": {
+            "en": "Projects",
+            "fr": "Projets",
+            "ar": "المشاريع"
+          },
+          "alt": {
+            "en": "ERPlus — Projects",
+            "fr": "ERPlus — Projets",
+            "ar": "ERPlus — المشاريع"
+          },
+          "caption": {
+            "en": "Actual isolated ERPlus application with fictional company records, captured 4 December 2026. No customer database or business results are shown.",
+            "fr": "Application ERPlus réelle et isolée, données d’entreprise fictives, capture du 4 décembre 2026. Aucune base client ni résultat commercial.",
+            "ar": "تطبيق ERPlus الفعلي والمعزول، ببيانات شركة خيالية، لقطة 4 ديسمبر 2026. لا بيانات عملاء أو نتائج تجارية."
+          },
+          "environment": "local_demo",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        },
+        {
+          "id": "dashboard-dark",
+          "src": "/images/projects/phase3/erplus/dashboard-dark.webp",
+          "width": 1600,
+          "height": 1000,
+          "label": {
+            "en": "Dark theme",
+            "fr": "Thème sombre",
+            "ar": "الوضع الداكن"
+          },
+          "alt": {
+            "en": "ERPlus — Dark theme",
+            "fr": "ERPlus — Thème sombre",
+            "ar": "ERPlus — الوضع الداكن"
+          },
+          "caption": {
+            "en": "Actual isolated ERPlus application with fictional company records, captured 4 December 2026. No customer database or business results are shown.",
+            "fr": "Application ERPlus réelle et isolée, données d’entreprise fictives, capture du 4 décembre 2026. Aucune base client ni résultat commercial.",
+            "ar": "تطبيق ERPlus الفعلي والمعزول، ببيانات شركة خيالية، لقطة 4 ديسمبر 2026. لا بيانات عملاء أو نتائج تجارية."
+          },
+          "environment": "local_demo",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        },
+        {
+          "id": "dashboard-mobile",
+          "src": "/images/projects/phase3/erplus/dashboard-mobile.webp",
+          "width": 780,
+          "height": 1688,
+          "label": {
+            "en": "Mobile",
+            "fr": "Mobile",
+            "ar": "الهاتف"
+          },
+          "alt": {
+            "en": "ERPlus — Mobile",
+            "fr": "ERPlus — Mobile",
+            "ar": "ERPlus — الهاتف"
+          },
+          "caption": {
+            "en": "Actual isolated ERPlus application with fictional company records, captured 4 December 2026. No customer database or business results are shown.",
+            "fr": "Application ERPlus réelle et isolée, données d’entreprise fictives, capture du 4 décembre 2026. Aucune base client ni résultat commercial.",
+            "ar": "تطبيق ERPlus الفعلي والمعزول، ببيانات شركة خيالية، لقطة 4 ديسمبر 2026. لا بيانات عملاء أو نتائج تجارية."
+          },
+          "environment": "local_demo",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "slug": "ayakantana",
+      "title": "AyaKantana",
+      "category": "website",
+      "classification": "delivered_client",
+      "publicationApproved": true,
+      "featured": true,
+      "order": 1,
+      "liveUrl": "https://ayakantana.com/",
+      "stack": [
+        "Next.js",
+        "Laravel 13",
+        "Sanctum",
+        "Localized CMS"
+      ],
+      "relatedServices": [
+        "business-website-development",
+        "api-development"
+      ],
+      "locales": {
+        "en": {
+          "headline": "A professional identity built around clear evidence.",
+          "summary": "A bespoke French/English professional website for an audit and finance profile, with a content-managed project narrative and a consistent personal visual identity.",
+          "status": "Delivered client website · live",
+          "context": "A finance professional needs to explain her expertise and experience clearly, rather than asking visitors to assemble a story from a résumé alone.",
+          "role": "Website implementation across the Next.js experience and Laravel content API. The owner explicitly authorized this delivered-client case study and its personal imagery.",
+          "solution": "A dedicated visual system, project and experience sections, editorial pages and a clear contact journey. The screenshots preserve the client website’s own identity.",
+          "capabilities": "Live homepage, about and project routes were inspected and captured. The local source includes the content API and protected administration.",
+          "limitations": "Public reading and responsive layouts were verified; no claim is made about client recruitment outcomes, chatbot accuracy or completed production form submissions.",
+          "workflows": [
+            {
+              "title": "Professional positioning",
+              "text": "A clear introduction and grouped areas of expertise orient the visitor."
+            },
+            {
+              "title": "Project storytelling",
+              "text": "Dedicated project pages connect context, scope and professional evidence."
+            },
+            {
+              "title": "Bilingual navigation",
+              "text": "French and English public routes support the client’s audiences."
+            }
+          ],
+          "objectives": [
+            "Professional positioning",
+            "Project storytelling",
+            "Bilingual navigation"
+          ],
+          "architecture": [
+            "Next.js public interface",
+            "Laravel content and contact API",
+            "Protected administration and persistent content"
+          ],
+          "decisions": [
+            "Keep the client identity distinct from the consultancy brand.",
+            "Separate professional content management from the public reading experience."
+          ]
+        },
+        "fr": {
+          "headline": "Une identité professionnelle portée par des preuves claires.",
+          "summary": "Un site professionnel sur mesure en français et anglais pour un profil audit/finance, avec projets administrables et identité visuelle personnelle cohérente.",
+          "status": "Site client livré · en ligne",
+          "context": "Une professionnelle de la finance doit expliquer expertise et parcours sans demander au visiteur de reconstituer son histoire à partir d’un CV.",
+          "role": "Réalisation du site Next.js et de son API de contenu Laravel. Le propriétaire a autorisé cette étude de site client livré et les visuels personnels.",
+          "solution": "Identité dédiée, pages de projets et parcours, contenus éditoriaux et contact clair. Les captures conservent la marque propre au site client.",
+          "capabilities": "Accueil, présentation et projets ont été inspectés et capturés en production. Le code local comprend API de contenu et administration protégée.",
+          "limitations": "Lecture publique et responsive vérifiés ; aucun résultat de recrutement, précision du chatbot ou envoi de formulaire de production n’est revendiqué.",
+          "workflows": [
+            {
+              "title": "Positionnement professionnel",
+              "text": "Une introduction lisible et des domaines regroupés orientent le visiteur."
+            },
+            {
+              "title": "Récits de projets",
+              "text": "Les pages détaillées relient contexte, périmètre et éléments professionnels."
+            },
+            {
+              "title": "Navigation bilingue",
+              "text": "Les routes françaises et anglaises servent les publics du client."
+            }
+          ],
+          "objectives": [
+            "Positionnement professionnel",
+            "Récits de projets",
+            "Navigation bilingue"
+          ],
+          "architecture": [
+            "Interface publique Next.js",
+            "API Laravel de contenu et contact",
+            "Administration protégée et données persistantes"
+          ],
+          "decisions": [
+            "Respecter l’identité du client plutôt que la recolorer en YY.",
+            "Séparer administration et expérience de lecture."
+          ]
+        },
+        "ar": {
+          "headline": "هوية مهنية مبنية على أدلة واضحة.",
+          "summary": "موقع مهني مخصص بالفرنسية والإنجليزية لملف في التدقيق والمالية، مع عرض مشاريع قابل للإدارة وهوية بصرية شخصية متناسقة.",
+          "status": "موقع عميل تم تسليمه · متاح فعليًا",
+          "context": "تحتاج المتخصصة المالية إلى توضيح خبرتها ومسارها دون أن يضطر الزائر إلى تجميع قصتها من السيرة الذاتية وحدها.",
+          "role": "تنفيذ واجهة Next.js وواجهة محتوى Laravel. أجاز المالك صراحة نشر دراسة الموقع المسلّم وصورها الشخصية.",
+          "solution": "نظام بصري خاص وصفحات للمشاريع والمسار والمحتوى والتواصل. تحافظ اللقطات على هوية موقع العميل.",
+          "capabilities": "تمت مراجعة الرئيسية والتعريف والمشاريع والتقاطها من الإنتاج. يتضمن المصدر المحلي API للمحتوى وإدارة محمية.",
+          "limitations": "تم التحقق من القراءة العامة والتجاوب؛ لا ادعاء بنتائج توظيف أو دقة مساعد الدردشة أو إرسال نماذج إنتاجية.",
+          "workflows": [
+            {
+              "title": "التموقع المهني",
+              "text": "تعريف واضح ومجالات خبرة منظمة لتوجيه الزائر."
+            },
+            {
+              "title": "عرض المشاريع",
+              "text": "تربط الصفحات التفصيلية السياق والنطاق والأدلة المهنية."
+            },
+            {
+              "title": "تنقل بلغتين",
+              "text": "مسارات فرنسية وإنجليزية لخدمة جمهور العميل."
+            }
+          ],
+          "objectives": [
+            "التموقع المهني",
+            "عرض المشاريع",
+            "تنقل بلغتين"
+          ],
+          "architecture": [
+            "واجهة عامة Next.js",
+            "API Laravel للمحتوى والتواصل",
+            "إدارة محمية وبيانات دائمة"
+          ],
+          "decisions": [
+            "الحفاظ على هوية العميل بدل إعادة تلوينها بعلامة YY.",
+            "فصل إدارة المحتوى عن تجربة القراءة."
+          ]
+        }
+      },
+      "gallery": [
+        {
+          "id": "hero",
+          "src": "/images/projects/phase3/ayakantana/hero.webp",
+          "width": 1440,
+          "height": 900,
+          "label": {
+            "en": "Public homepage",
+            "fr": "Accueil public",
+            "ar": "الصفحة العامة"
+          },
+          "alt": {
+            "en": "AyaKantana — Public homepage",
+            "fr": "AyaKantana — Accueil public",
+            "ar": "AyaKantana — الصفحة العامة"
+          },
+          "caption": {
+            "en": "Actual public website, captured 4 December 2026. This view demonstrates the interface, not customer results.",
+            "fr": "Site public réel, capture du 4 décembre 2026. Cette vue montre l’interface, sans revendiquer de résultats clients.",
+            "ar": "الموقع العام الفعلي، لقطة 4 ديسمبر 2026. تُظهر الواجهة ولا تمثل نتائج للعملاء."
+          },
+          "environment": "production",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        },
+        {
+          "id": "projects",
+          "src": "/images/projects/phase3/ayakantana/projects.webp",
+          "width": 1440,
+          "height": 900,
+          "label": {
+            "en": "Project presentation",
+            "fr": "Présentation des projets",
+            "ar": "عرض المشاريع"
+          },
+          "alt": {
+            "en": "AyaKantana — Project presentation",
+            "fr": "AyaKantana — Présentation des projets",
+            "ar": "AyaKantana — عرض المشاريع"
+          },
+          "caption": {
+            "en": "Actual public website, captured 4 December 2026. This view demonstrates the interface, not customer results.",
+            "fr": "Site public réel, capture du 4 décembre 2026. Cette vue montre l’interface, sans revendiquer de résultats clients.",
+            "ar": "الموقع العام الفعلي، لقطة 4 ديسمبر 2026. تُظهر الواجهة ولا تمثل نتائج للعملاء."
+          },
+          "environment": "production",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "slug": "youssef-control",
+      "title": "Youssef Control",
+      "category": "infrastructure",
+      "classification": "internal",
+      "publicationApproved": true,
+      "featured": true,
+      "order": 2,
+      "liveUrl": null,
+      "stack": [
+        "Next.js",
+        "Laravel",
+        "Sanctum sessions",
+        "Role-based policies"
+      ],
+      "relatedServices": [
+        "custom-software-development",
+        "api-development",
+        "maintenance-support"
+      ],
+      "locales": {
+        "en": {
+          "headline": "Operational visibility with controlled access.",
+          "summary": "A private operations workspace for website inventory, service visibility and administrative workflows. The public demo uses fictional records and mock metrics.",
+          "status": "Private internal tool · isolated read-only demo",
+          "context": "Scattered administrative tools make it hard to see what belongs to a website and which actions are permitted.",
+          "role": "Full-stack operations interface and Laravel API, authorization boundaries, audit/deployment models and conservative administrative workflows, verified against the source.",
+          "solution": "A dashboard, website inventory and component overview behind actual Sanctum authentication. Existing portfolio-demo middleware blocks infrastructure mutations.",
+          "capabilities": "The isolated application was migrated and seeded with fictional sites. Real sign-in, dashboard, inventory and component views were exercised.",
+          "limitations": "Displayed metrics come from the existing mock provider. No real server health, deployment, backup, terminal or database action is demonstrated by these captures.",
+          "workflows": [
+            {
+              "title": "Sign in before operations",
+              "text": "The real application authentication flow grants access to the private workspace."
+            },
+            {
+              "title": "Website inventory",
+              "text": "Fictional websites show framework, status and links to their operational sections."
+            },
+            {
+              "title": "Component context",
+              "text": "The selected site groups a demo web interface and application API."
+            }
+          ],
+          "objectives": [
+            "Sign in before operations",
+            "Website inventory",
+            "Component context"
+          ],
+          "architecture": [
+            "Next.js authenticated workspace",
+            "Laravel API and authorization policies",
+            "Isolated SQLite demo records",
+            "Existing mock metrics/status providers"
+          ],
+          "decisions": [
+            "Keep demo operations read-only at the backend as well as in the interface.",
+            "Never use live infrastructure records as portfolio screenshot fixtures."
+          ]
+        },
+        "fr": {
+          "headline": "De la visibilité opérationnelle avec des accès contrôlés.",
+          "summary": "Un espace privé pour inventaire web, état des services et tâches administratives. La démonstration publique utilise des données fictives et métriques simulées.",
+          "status": "Outil interne privé · démonstration isolée en lecture",
+          "context": "Des outils administratifs dispersés compliquent la compréhension des composants d’un site et des actions autorisées.",
+          "role": "Interface opérationnelle et API Laravel, autorisations, modèles d’audit/déploiement et processus administratifs prudents, vérifiés dans le code.",
+          "solution": "Tableau de bord, inventaire et aperçu des composants derrière une vraie authentification Sanctum. Le middleware de démonstration interdit les mutations d’infrastructure.",
+          "capabilities": "Application isolée migrée et alimentée avec des sites fictifs. Connexion réelle, tableau de bord, inventaire et composants ont été parcourus.",
+          "limitations": "Les métriques proviennent du fournisseur simulé existant. Ces captures ne démontrent aucune action réelle de déploiement, sauvegarde, terminal ou base de données.",
+          "workflows": [
+            {
+              "title": "Authentification préalable",
+              "text": "Le parcours réel de connexion protège l’espace privé."
+            },
+            {
+              "title": "Inventaire de sites",
+              "text": "Des sites fictifs présentent stack, état et sections opérationnelles."
+            },
+            {
+              "title": "Contexte des composants",
+              "text": "Un site regroupe interface web et API applicative de démonstration."
+            }
+          ],
+          "objectives": [
+            "Authentification préalable",
+            "Inventaire de sites",
+            "Contexte des composants"
+          ],
+          "architecture": [
+            "Espace Next.js authentifié",
+            "API Laravel et politiques d’autorisation",
+            "Données SQLite isolées",
+            "Fournisseurs existants de métriques simulées"
+          ],
+          "decisions": [
+            "Bloquer les mutations aussi côté serveur.",
+            "Ne pas utiliser les données réelles d’infrastructure comme décor."
+          ]
+        },
+        "ar": {
+          "headline": "رؤية تشغيلية مع وصول محكوم.",
+          "summary": "مساحة عمليات خاصة لجرد المواقع وحالة الخدمات والإجراءات الإدارية. يستخدم العرض العام بيانات خيالية ومقاييس محاكاة.",
+          "status": "أداة داخلية خاصة · عرض معزول للقراءة فقط",
+          "context": "تشتت أدوات الإدارة يصعب فهم مكونات الموقع والإجراءات المسموح بها.",
+          "role": "واجهة عمليات وAPI Laravel وحدود صلاحيات ونماذج تدقيق ونشر وإجراءات إدارية حذرة تمت مراجعتها في المصدر.",
+          "solution": "لوحة وجرد مواقع ومكونات خلف مصادقة Sanctum فعلية. تمنع برمجية العرض الوسيطة أي تعديل للبنية التحتية.",
+          "capabilities": "تم إنشاء قاعدة معزولة ومواقع خيالية وتجربة تسجيل الدخول واللوحة والجرد والمكونات الفعلية.",
+          "limitations": "المقاييس من مزود المحاكاة الموجود. لا تثبت اللقطات صحة خادم حقيقي أو تنفيذ نشر أو نسخ احتياطي أو طرفية أو إجراء قاعدة بيانات.",
+          "workflows": [
+            {
+              "title": "الدخول قبل العمليات",
+              "text": "يحمي مسار المصادقة الحقيقي مساحة العمل الخاصة."
+            },
+            {
+              "title": "جرد المواقع",
+              "text": "تعرض المواقع الخيالية تقنياتها وحالتها وروابط أقسامها."
+            },
+            {
+              "title": "سياق المكونات",
+              "text": "يجمع الموقع واجهة ويب وAPI تجريبيتين."
+            }
+          ],
+          "objectives": [
+            "الدخول قبل العمليات",
+            "جرد المواقع",
+            "سياق المكونات"
+          ],
+          "architecture": [
+            "مساحة Next.js محمية",
+            "API Laravel وسياسات الصلاحيات",
+            "بيانات SQLite معزولة",
+            "مزودو مقاييس وحالة محاكاة موجودون"
+          ],
+          "decisions": [
+            "منع التعديل في الخلفية والواجهة معًا.",
+            "عدم استخدام سجلات البنية التحتية الحقيقية في صور المعرض."
+          ]
+        }
+      },
+      "gallery": [
+        {
+          "id": "dashboard",
+          "src": "/images/projects/phase3/youssef-control/dashboard.webp",
+          "width": 1440,
+          "height": 900,
+          "label": {
+            "en": "Dashboard",
+            "fr": "Tableau de bord",
+            "ar": "لوحة التحكم"
+          },
+          "alt": {
+            "en": "Youssef Control — Dashboard",
+            "fr": "Youssef Control — Tableau de bord",
+            "ar": "Youssef Control — لوحة التحكم"
+          },
+          "caption": {
+            "en": "Actual authenticated read-only local application with fictional websites and existing mock metrics/status providers. This is not real infrastructure health.",
+            "fr": "Application locale réelle, authentifiée et en lecture seule, avec sites fictifs et fournisseurs de métriques/statuts simulés existants. Il ne s’agit pas de la santé réelle d’un serveur.",
+            "ar": "التطبيق المحلي الفعلي بعد المصادقة وفي وضع القراءة فقط، بمواقع خيالية ومقاييس وحالات محاكاة موجودة في التطبيق. لا تمثل صحة بنية تحتية حقيقية."
+          },
+          "environment": "local_demo",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        },
+        {
+          "id": "websites",
+          "src": "/images/projects/phase3/youssef-control/websites.webp",
+          "width": 1440,
+          "height": 900,
+          "label": {
+            "en": "Websites",
+            "fr": "Sites web",
+            "ar": "المواقع"
+          },
+          "alt": {
+            "en": "Youssef Control — Websites",
+            "fr": "Youssef Control — Sites web",
+            "ar": "Youssef Control — المواقع"
+          },
+          "caption": {
+            "en": "Actual authenticated read-only local application with fictional websites and existing mock metrics/status providers. This is not real infrastructure health.",
+            "fr": "Application locale réelle, authentifiée et en lecture seule, avec sites fictifs et fournisseurs de métriques/statuts simulés existants. Il ne s’agit pas de la santé réelle d’un serveur.",
+            "ar": "التطبيق المحلي الفعلي بعد المصادقة وفي وضع القراءة فقط، بمواقع خيالية ومقاييس وحالات محاكاة موجودة في التطبيق. لا تمثل صحة بنية تحتية حقيقية."
+          },
+          "environment": "local_demo",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        },
+        {
+          "id": "website-overview",
+          "src": "/images/projects/phase3/youssef-control/website-overview.webp",
+          "width": 1440,
+          "height": 900,
+          "label": {
+            "en": "Website components",
+            "fr": "Composants du site",
+            "ar": "مكونات الموقع"
+          },
+          "alt": {
+            "en": "Youssef Control — Website components",
+            "fr": "Youssef Control — Composants du site",
+            "ar": "Youssef Control — مكونات الموقع"
+          },
+          "caption": {
+            "en": "Actual authenticated read-only local application with fictional websites and existing mock metrics/status providers. This is not real infrastructure health.",
+            "fr": "Application locale réelle, authentifiée et en lecture seule, avec sites fictifs et fournisseurs de métriques/statuts simulés existants. Il ne s’agit pas de la santé réelle d’un serveur.",
+            "ar": "التطبيق المحلي الفعلي بعد المصادقة وفي وضع القراءة فقط، بمواقع خيالية ومقاييس وحالات محاكاة موجودة في التطبيق. لا تمثل صحة بنية تحتية حقيقية."
+          },
+          "environment": "local_demo",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "slug": "invoix",
+      "title": "Invoix",
+      "category": "business",
+      "classification": "live_product",
+      "publicationApproved": true,
+      "featured": false,
+      "order": 3,
+      "liveUrl": "https://invoix.ma/",
+      "stack": [
+        "Laravel 10",
+        "Blade",
+        "MySQL",
+        "Document workflows"
+      ],
+      "relatedServices": [
+        "custom-software-development",
+        "api-development"
+      ],
+      "locales": {
+        "en": {
+          "headline": "Keep customers, line items and documents connected.",
+          "summary": "Invoicing software with customer and item records, quotation/invoice workflows and reporting-oriented screens.",
+          "status": "Public product website · isolated application demo",
+          "context": "Preparing quotations and invoices across disconnected documents creates repeat entry and makes customer context difficult to follow.",
+          "role": "Laravel/Blade application work across business records, document controllers and templates; the inspected source and isolated runtime establish the available scope.",
+          "solution": "An authenticated workspace connects customers, products/services and documents. A fresh dedicated MySQL schema, fictional company and sample records support the demonstration.",
+          "capabilities": "Public marketing and sign-in pages are reachable. Authenticated local views are captured separately with fictional business data.",
+          "limitations": "No real invoice, payment or customer data is used. These demonstrations do not establish accounting compliance, payment completion, provider delivery or audited production security.",
+          "workflows": [
+            {
+              "title": "Customer context",
+              "text": "Keep a fictional customer directory associated with the demo account."
+            },
+            {
+              "title": "Item catalog",
+              "text": "Products/services provide reusable document inputs."
+            },
+            {
+              "title": "Document preparation",
+              "text": "The actual interface organizes quotation and invoice preparation."
+            }
+          ],
+          "objectives": [
+            "Customer context",
+            "Item catalog",
+            "Document preparation"
+          ],
+          "architecture": [
+            "Laravel controllers and Blade templates",
+            "MySQL document/customer/item relationships",
+            "Session-authenticated administrative workspace"
+          ],
+          "decisions": [
+            "Use a dedicated local database, never a production export.",
+            "Separate sample documents from real accounting outcomes."
+          ]
+        },
+        "fr": {
+          "headline": "Relier clients, lignes et documents commerciaux.",
+          "summary": "Logiciel de facturation avec clients, articles, devis/factures et écrans de suivi.",
+          "status": "Site produit public · démonstration applicative isolée",
+          "context": "Des devis et factures dispersés entraînent ressaisies et perte du contexte client.",
+          "role": "Développement Laravel/Blade des données métier, contrôleurs et modèles de documents ; code et exécution isolée établissent le périmètre disponible.",
+          "solution": "Un espace authentifié relie clients, produits/services et documents. Une nouvelle base MySQL dédiée et des données fictives servent à la démonstration.",
+          "capabilities": "Site public et connexion accessibles. Les vues authentifiées locales sont capturées séparément avec des informations fictives.",
+          "limitations": "Aucune vraie facture, donnée client ou paiement utilisé. Ce parcours ne prouve ni conformité comptable, ni paiement effectif, ni livraison externe, ni sécurité de production auditée.",
+          "workflows": [
+            {
+              "title": "Contexte client",
+              "text": "Un répertoire fictif est associé au compte de démonstration."
+            },
+            {
+              "title": "Catalogue d’articles",
+              "text": "Produits et services fournissent des éléments réutilisables."
+            },
+            {
+              "title": "Préparation documentaire",
+              "text": "L’interface réelle organise devis et factures."
+            }
+          ],
+          "objectives": [
+            "Contexte client",
+            "Catalogue d’articles",
+            "Préparation documentaire"
+          ],
+          "architecture": [
+            "Contrôleurs Laravel et modèles Blade",
+            "Relations MySQL clients/articles/documents",
+            "Administration authentifiée par session"
+          ],
+          "decisions": [
+            "Utiliser une base locale dédiée sans export de production.",
+            "Distinguer exemples et résultats comptables réels."
+          ]
+        },
+        "ar": {
+          "headline": "ربط العملاء والبنود والمستندات التجارية.",
+          "summary": "برنامج فواتير يتضمن العملاء والمواد وإجراءات عروض الأسعار والفواتير وشاشات المتابعة.",
+          "status": "موقع منتج عام · عرض تطبيق معزول",
+          "context": "إعداد عروض الأسعار والفواتير في ملفات منفصلة يكرر الإدخال ويشتت سياق العميل.",
+          "role": "عمل Laravel وBlade في السجلات ووحدات تحكم المستندات وقوالبها؛ يحدد المصدر والتشغيل المعزول النطاق المتاح.",
+          "solution": "مساحة محمية تربط العملاء والمنتجات والخدمات والمستندات. تستخدم التجربة قاعدة MySQL جديدة مخصصة وشركة وسجلات خيالية.",
+          "capabilities": "الموقع العام وصفحة الدخول متاحان. تلتقط الشاشات المحلية المحمية منفصلة ببيانات أعمال خيالية.",
+          "limitations": "لا تستخدم فواتير أو مدفوعات أو بيانات عملاء حقيقية. لا يثبت العرض امتثالًا محاسبيًا أو اكتمال دفع أو توصيل مزود خارجي أو تدقيق أمن الإنتاج.",
+          "workflows": [
+            {
+              "title": "سياق العميل",
+              "text": "دليل عملاء خيالي مرتبط بحساب العرض."
+            },
+            {
+              "title": "كتالوج المواد",
+              "text": "منتجات وخدمات قابلة لإعادة الاستخدام ضمن المستندات."
+            },
+            {
+              "title": "إعداد المستندات",
+              "text": "تنظم الواجهة الفعلية إعداد عروض الأسعار والفواتير."
+            }
+          ],
+          "objectives": [
+            "سياق العميل",
+            "كتالوج المواد",
+            "إعداد المستندات"
+          ],
+          "architecture": [
+            "وحدات تحكم Laravel وقوالب Blade",
+            "علاقات MySQL للعملاء والمواد والمستندات",
+            "إدارة محمية بجلسة دخول"
+          ],
+          "decisions": [
+            "استخدام قاعدة محلية مخصصة دون تصدير إنتاجي.",
+            "فصل المستندات التجريبية عن النتائج المحاسبية الحقيقية."
+          ]
+        }
+      },
+      "gallery": [
+        {
+          "id": "invoice-lines",
+          "src": "/images/projects/phase3/invoix/invoice-lines.webp",
+          "width": 1440,
+          "height": 900,
+          "label": {
+            "en": "Invoice line items",
+            "fr": "Lignes de facture",
+            "ar": "بنود الفاتورة"
+          },
+          "alt": {
+            "en": "Invoix — Invoice line items",
+            "fr": "Invoix — Lignes de facture",
+            "ar": "Invoix — بنود الفاتورة"
+          },
+          "caption": {
+            "en": "Actual authenticated Invoix application in an isolated local database with fictional records. Demo amounts and payment labels are test data; no invoice or payment was sent externally.",
+            "fr": "Application Invoix réelle et authentifiée, base locale isolée et données fictives. Montants et statuts de paiement sont des données de test ; aucun envoi ni paiement externe.",
+            "ar": "تطبيق Invoix الفعلي بعد المصادقة، بقاعدة محلية معزولة وبيانات خيالية. المبالغ وحالات الدفع تجريبية؛ لم تُرسل فاتورة أو دفعة خارجية."
+          },
+          "environment": "local_demo",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        },
+        {
+          "id": "saved-invoice",
+          "src": "/images/projects/phase3/invoix/saved-invoice.webp",
+          "width": 1440,
+          "height": 900,
+          "label": {
+            "en": "Saved demo invoice",
+            "fr": "Facture de démonstration enregistrée",
+            "ar": "الفاتورة التجريبية المحفوظة"
+          },
+          "alt": {
+            "en": "Invoix — Saved demo invoice",
+            "fr": "Invoix — Facture de démonstration enregistrée",
+            "ar": "Invoix — الفاتورة التجريبية المحفوظة"
+          },
+          "caption": {
+            "en": "Actual authenticated Invoix application in an isolated local database with fictional records. Demo amounts and payment labels are test data; no invoice or payment was sent externally.",
+            "fr": "Application Invoix réelle et authentifiée, base locale isolée et données fictives. Montants et statuts de paiement sont des données de test ; aucun envoi ni paiement externe.",
+            "ar": "تطبيق Invoix الفعلي بعد المصادقة، بقاعدة محلية معزولة وبيانات خيالية. المبالغ وحالات الدفع تجريبية؛ لم تُرسل فاتورة أو دفعة خارجية."
+          },
+          "environment": "local_demo",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "slug": "rifimedia",
+      "title": "RiFiMedia",
+      "category": "website",
+      "classification": "live_product",
+      "publicationApproved": true,
+      "featured": false,
+      "order": 4,
+      "liveUrl": "https://rifimedia.com/",
+      "stack": [
+        "Laravel",
+        "Blade",
+        "Localized public pages",
+        "Account onboarding"
+      ],
+      "relatedServices": [
+        "business-website-development",
+        "api-development"
+      ],
+      "locales": {
+        "en": {
+          "headline": "A clearer route from service discovery to support.",
+          "summary": "A Moroccan Smart TV and media-device support website with service explanations, onboarding entry points and a distinct trust center.",
+          "status": "Public service website · separate from RiFiTV",
+          "context": "Visitors need to understand setup/support options and how to take the next step without confusing technical products or account access.",
+          "role": "Laravel public-page and onboarding implementation verified against the matching local source and live routes. No audience or support-volume results are claimed.",
+          "solution": "A branded service journey connects homepage, services, packages, contact and public policy pages with account entry points.",
+          "capabilities": "Actual production homepage, services, trust center and mobile layouts were captured. This is a service website, not the RiFiTV match application.",
+          "limitations": "Public pages were reviewed without ordering, submitting contact forms or entering private accounts. Provider licensing, customer outcomes and completed support delivery are not established here.",
+          "workflows": [
+            {
+              "title": "Explain the service",
+              "text": "Public pages distinguish setup, app guidance and device/account support."
+            },
+            {
+              "title": "Make the next step clear",
+              "text": "Service and package pages connect to the account/contact journey."
+            },
+            {
+              "title": "Organize trust content",
+              "text": "A dedicated hub groups public policy and safety information."
+            }
+          ],
+          "objectives": [
+            "Explain the service",
+            "Make the next step clear",
+            "Organize trust content"
+          ],
+          "architecture": [
+            "Laravel route/controller layer",
+            "Blade public templates and localized content",
+            "Separate account/onboarding routes"
+          ],
+          "decisions": [
+            "Keep RiFiMedia and RiFiTV classified separately.",
+            "Treat the site’s own commercial promises as its content, not measured consultancy outcomes."
+          ]
+        },
+        "fr": {
+          "headline": "Un parcours plus clair, de la découverte au support.",
+          "summary": "Site marocain d’assistance Smart TV et appareils multimédias, avec présentation des services, entrées d’inscription et centre de confiance distinct.",
+          "status": "Site de services public · distinct de RiFiTV",
+          "context": "Les visiteurs doivent comprendre les options de configuration/support et l’étape suivante sans confondre produits techniques et accès aux comptes.",
+          "role": "Pages publiques et intégration du parcours Laravel, vérifiées dans le code local correspondant et les routes en ligne. Aucun résultat d’audience ou de volume de support revendiqué.",
+          "solution": "Un parcours de marque relie accueil, services, offres, contact, politiques et accès au compte.",
+          "capabilities": "Accueil, services, centre de confiance et mobile réels capturés en production. Il s’agit d’un site de services, pas de l’application de matchs RiFiTV.",
+          "limitations": "Aucune commande, demande de contact ou connexion privée réalisée. Licences des fournisseurs, résultats clients et service effectivement livré ne sont pas établis ici.",
+          "workflows": [
+            {
+              "title": "Expliquer les services",
+              "text": "Les pages distinguent configuration, aide aux applications et appareils/comptes."
+            },
+            {
+              "title": "Clarifier la suite",
+              "text": "Services et offres conduisent vers inscription ou contact."
+            },
+            {
+              "title": "Structurer la confiance",
+              "text": "Un espace dédié regroupe politiques et informations de sécurité publiques."
+            }
+          ],
+          "objectives": [
+            "Expliquer les services",
+            "Clarifier la suite",
+            "Structurer la confiance"
+          ],
+          "architecture": [
+            "Routes et contrôleurs Laravel",
+            "Modèles Blade et contenu localisé",
+            "Parcours de compte et d’inscription distincts"
+          ],
+          "decisions": [
+            "Classer RiFiMedia séparément de RiFiTV.",
+            "Ne pas transformer les promesses du site en résultats mesurés de la prestation."
+          ]
+        },
+        "ar": {
+          "headline": "مسار أوضح من اكتشاف الخدمة إلى الدعم.",
+          "summary": "موقع مغربي لدعم التلفاز الذكي وأجهزة الوسائط، مع شرح الخدمات ومسارات التسجيل ومركز ثقة مستقل.",
+          "status": "موقع خدمات عام · مستقل عن RiFiTV",
+          "context": "يحتاج الزائر إلى فهم خيارات الإعداد والدعم والخطوة التالية دون خلط المنتجات التقنية والوصول للحسابات.",
+          "role": "تنفيذ صفحات Laravel العامة ومسار التسجيل، مع التحقق من المصدر المحلي المطابق والمسارات الحية. لا ادعاء بأرقام جمهور أو طلبات دعم.",
+          "solution": "يربط المسار الرئيسية والخدمات والعروض والتواصل والسياسات ومداخل الحساب.",
+          "capabilities": "التقطت الرئيسية والخدمات ومركز الثقة والهاتف من الإنتاج. هذا موقع خدمات وليس تطبيق مباريات RiFiTV.",
+          "limitations": "لم تنفذ طلبات شراء أو تواصل أو دخول لحسابات خاصة. لا يثبت العرض تراخيص المزودين أو نتائج العملاء أو تقديم خدمة دعم فعلية.",
+          "workflows": [
+            {
+              "title": "توضيح الخدمة",
+              "text": "تميز الصفحات الإعداد وإرشاد التطبيقات ودعم الأجهزة والحسابات."
+            },
+            {
+              "title": "توضيح الخطوة التالية",
+              "text": "تربط الخدمات والعروض مسار الحساب أو التواصل."
+            },
+            {
+              "title": "تنظيم معلومات الثقة",
+              "text": "يجمع مركز مستقل السياسات ومعلومات الأمان العامة."
+            }
+          ],
+          "objectives": [
+            "توضيح الخدمة",
+            "توضيح الخطوة التالية",
+            "تنظيم معلومات الثقة"
+          ],
+          "architecture": [
+            "طبقة مسارات ووحدات تحكم Laravel",
+            "قوالب Blade ومحتوى محلي",
+            "مسارات حساب وتسجيل مستقلة"
+          ],
+          "decisions": [
+            "تصنيف RiFiMedia وRiFiTV بشكل منفصل.",
+            "عدم تحويل وعود الموقع إلى نتائج مقاسة للاستشارة."
+          ]
+        }
+      },
+      "gallery": [
+        {
+          "id": "hero",
+          "src": "/images/projects/phase3/rifimedia/hero.webp",
+          "width": 1440,
+          "height": 900,
+          "label": {
+            "en": "Public homepage",
+            "fr": "Accueil public",
+            "ar": "الصفحة العامة"
+          },
+          "alt": {
+            "en": "RiFiMedia — Public homepage",
+            "fr": "RiFiMedia — Accueil public",
+            "ar": "RiFiMedia — الصفحة العامة"
+          },
+          "caption": {
+            "en": "Actual public website, captured 4 December 2026. This view demonstrates the interface, not customer results.",
+            "fr": "Site public réel, capture du 4 décembre 2026. Cette vue montre l’interface, sans revendiquer de résultats clients.",
+            "ar": "الموقع العام الفعلي، لقطة 4 ديسمبر 2026. تُظهر الواجهة ولا تمثل نتائج للعملاء."
+          },
+          "environment": "production",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        },
+        {
+          "id": "services",
+          "src": "/images/projects/phase3/rifimedia/services.webp",
+          "width": 1440,
+          "height": 900,
+          "label": {
+            "en": "Services",
+            "fr": "Services",
+            "ar": "الخدمات"
+          },
+          "alt": {
+            "en": "RiFiMedia — Services",
+            "fr": "RiFiMedia — Services",
+            "ar": "RiFiMedia — الخدمات"
+          },
+          "caption": {
+            "en": "Actual public website, captured 4 December 2026. This view demonstrates the interface, not customer results.",
+            "fr": "Site public réel, capture du 4 décembre 2026. Cette vue montre l’interface, sans revendiquer de résultats clients.",
+            "ar": "الموقع العام الفعلي، لقطة 4 ديسمبر 2026. تُظهر الواجهة ولا تمثل نتائج للعملاء."
+          },
+          "environment": "production",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        },
+        {
+          "id": "trust",
+          "src": "/images/projects/phase3/rifimedia/trust.webp",
+          "width": 1440,
+          "height": 900,
+          "label": {
+            "en": "Trust center",
+            "fr": "Centre de confiance",
+            "ar": "مركز الثقة"
+          },
+          "alt": {
+            "en": "RiFiMedia — Trust center",
+            "fr": "RiFiMedia — Centre de confiance",
+            "ar": "RiFiMedia — مركز الثقة"
+          },
+          "caption": {
+            "en": "Actual public website, captured 4 December 2026. This view demonstrates the interface, not customer results.",
+            "fr": "Site public réel, capture du 4 décembre 2026. Cette vue montre l’interface, sans revendiquer de résultats clients.",
+            "ar": "الموقع العام الفعلي، لقطة 4 ديسمبر 2026. تُظهر الواجهة ولا تمثل نتائج للعملاء."
+          },
+          "environment": "production",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "slug": "rifitv",
+      "title": "RiFiTV",
+      "category": "media",
+      "classification": "live_product",
+      "publicationApproved": true,
+      "featured": false,
+      "order": 5,
+      "liveUrl": "https://rifitv.com/",
+      "stack": [
+        "Next.js",
+        "Laravel",
+        "Fixture/channel data",
+        "Background jobs"
+      ],
+      "relatedServices": [
+        "api-development",
+        "custom-software-development"
+      ],
+      "locales": {
+        "en": {
+          "headline": "Make a media schedule useful, including when it is empty.",
+          "summary": "A responsive match and channel discovery interface with competition navigation and source-backed operational jobs.",
+          "status": "Public media application · empty schedule observed",
+          "context": "Time-sensitive media interfaces need clear navigation, explicit empty states and reliable data boundaries rather than invented activity.",
+          "role": "Application engineering across public discovery, Laravel content/data routes and source-backed synchronization/operational work.",
+          "solution": "Public routes organize matches, competitions and channel discovery. The inspected source contains fixture/results synchronization and health/cleanup jobs.",
+          "capabilities": "Real desktop and mobile public views were captured. At capture time the homepage reported no matches today; the case study preserves that state.",
+          "limitations": "No stream is embedded or redistributed. Job presence does not prove successful provider synchronization or broadcast rights; those outcomes are not claimed.",
+          "workflows": [
+            {
+              "title": "Schedule navigation",
+              "text": "The live interface exposes date and competition filters."
+            },
+            {
+              "title": "Honest empty states",
+              "text": "When there are no fixtures, the page explains the state and links to matches."
+            },
+            {
+              "title": "Operational boundaries",
+              "text": "Source jobs separate synchronization, health checks and cleanup from public reading."
+            }
+          ],
+          "objectives": [
+            "Schedule navigation",
+            "Honest empty states",
+            "Operational boundaries"
+          ],
+          "architecture": [
+            "Next.js public interface",
+            "Laravel data/API layer",
+            "Fixture/channel models and background jobs"
+          ],
+          "decisions": [
+            "Do not manufacture matches to make a production capture busier.",
+            "Do not republish third-party streams or uncertain artwork as portfolio proof."
+          ]
+        },
+        "fr": {
+          "headline": "Rendre un programme média utile, même lorsqu’il est vide.",
+          "summary": "Une interface responsive de découverte des matchs et chaînes, avec navigation par compétition et tâches opérationnelles attestées par le code.",
+          "status": "Application média publique · programme vide observé",
+          "context": "Une interface liée au temps doit offrir navigation claire, états vides explicites et limites fiables plutôt qu’une activité inventée.",
+          "role": "Développement des parcours publics, données/contenus Laravel et travaux de synchronisation/opérations présents dans le code.",
+          "solution": "Les routes publiques organisent matchs, compétitions et chaînes. Le code contient synchronisation des calendriers/résultats, contrôles et nettoyage.",
+          "capabilities": "Vues publiques desktop/mobile réellement capturées. La page annonçait zéro match ce jour-là ; cet état est conservé.",
+          "limitations": "Aucun flux intégré ou redistribué. La présence de tâches ne prouve ni synchronisation réussie ni droits de diffusion ; ces résultats ne sont pas revendiqués.",
+          "workflows": [
+            {
+              "title": "Navigation du programme",
+              "text": "L’interface propose filtres de date et de compétition."
+            },
+            {
+              "title": "États vides honnêtes",
+              "text": "Sans rencontre, la page explique l’état et mène au calendrier."
+            },
+            {
+              "title": "Limites opérationnelles",
+              "text": "Les tâches séparent synchronisation, santé et nettoyage de la lecture publique."
+            }
+          ],
+          "objectives": [
+            "Navigation du programme",
+            "États vides honnêtes",
+            "Limites opérationnelles"
+          ],
+          "architecture": [
+            "Interface publique Next.js",
+            "API et données Laravel",
+            "Modèles matchs/chaînes et tâches de fond"
+          ],
+          "decisions": [
+            "Ne pas inventer des rencontres pour embellir une capture.",
+            "Ne pas republier flux ou visuels tiers aux droits incertains."
+          ]
+        },
+        "ar": {
+          "headline": "جعل جدول الوسائط مفيدًا حتى عندما يكون فارغًا.",
+          "summary": "واجهة متجاوبة لاكتشاف المباريات والقنوات والتنقل حسب المسابقة، مع مهام تشغيلية موثقة في المصدر.",
+          "status": "تطبيق إعلامي عام · لوحظ جدول فارغ",
+          "context": "تحتاج الواجهات المرتبطة بالوقت إلى تنقل واضح وحالات فارغة صريحة وحدود بيانات موثوقة بدل اختلاق النشاط.",
+          "role": "هندسة التصفح العام ومسارات محتوى وبيانات Laravel وأعمال مزامنة وتشغيل موجودة في المصدر.",
+          "solution": "تنظم المسارات المباريات والمسابقات والقنوات. يتضمن المصدر مهام مزامنة الجداول والنتائج وفحوص الصحة والتنظيف.",
+          "capabilities": "التقطت واجهات فعلية للحاسوب والهاتف. أعلنت الرئيسية عدم وجود مباريات يوم الالتقاط؛ وحافظت الدراسة على تلك الحالة.",
+          "limitations": "لا تضمين أو إعادة توزيع للبث. وجود المهام لا يثبت نجاح مزامنة المزود أو حقوق البث؛ لا ندعي هذه النتائج.",
+          "workflows": [
+            {
+              "title": "تنقل الجدول",
+              "text": "تظهر الواجهة مرشحات التاريخ والمسابقة."
+            },
+            {
+              "title": "حالات فارغة صادقة",
+              "text": "عند غياب المباريات توضح الصفحة الحالة وتربط الجدول."
+            },
+            {
+              "title": "حدود التشغيل",
+              "text": "تفصل المهام المزامنة والصحة والتنظيف عن التصفح العام."
+            }
+          ],
+          "objectives": [
+            "تنقل الجدول",
+            "حالات فارغة صادقة",
+            "حدود التشغيل"
+          ],
+          "architecture": [
+            "واجهة عامة Next.js",
+            "طبقة API وبيانات Laravel",
+            "نماذج مباريات وقنوات ومهام خلفية"
+          ],
+          "decisions": [
+            "عدم اختلاق مباريات لتجميل لقطة الإنتاج.",
+            "عدم نشر بث أو صور أطراف أخرى بحقوق غير مؤكدة."
+          ]
+        }
+      },
+      "gallery": [
+        {
+          "id": "hero",
+          "src": "/images/projects/phase3/rifitv/hero.webp",
+          "width": 1440,
+          "height": 900,
+          "label": {
+            "en": "Match dashboard: empty state",
+            "fr": "Tableau des matchs : état vide",
+            "ar": "لوحة المباريات: الحالة الفارغة"
+          },
+          "alt": {
+            "en": "RiFiTV — Match dashboard: empty state",
+            "fr": "RiFiTV — Tableau des matchs : état vide",
+            "ar": "RiFiTV — لوحة المباريات: الحالة الفارغة"
+          },
+          "caption": {
+            "en": "Actual public website, captured 4 December 2026. This view demonstrates the interface, not customer results.",
+            "fr": "Site public réel, capture du 4 décembre 2026. Cette vue montre l’interface, sans revendiquer de résultats clients.",
+            "ar": "الموقع العام الفعلي، لقطة 4 ديسمبر 2026. تُظهر الواجهة ولا تمثل نتائج للعملاء."
+          },
+          "environment": "production",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "slug": "telenador",
+      "title": "TeleNador",
+      "category": "media",
+      "classification": "prototype",
+      "publicationApproved": true,
+      "featured": false,
+      "order": 6,
+      "liveUrl": null,
+      "stack": [
+        "Laravel",
+        "Blade",
+        "Arabic/French content",
+        "Editorial data model"
+      ],
+      "relatedServices": [
+        "business-website-development",
+        "custom-software-development"
+      ],
+      "locales": {
+        "en": {
+          "headline": "A regional editorial platform designed for Arabic reading.",
+          "summary": "A regional publication needs clear Arabic typography, category and region navigation, translated article metadata and a controlled editorial workflow. Public reading and sensitive publishing actions need different access boundaries.",
+          "status": "Working local prototype · public domain unavailable",
+          "context": "A regional publication needs clear Arabic typography, category and region navigation, translated article metadata and a controlled editorial workflow. Public reading and sensitive publishing actions need different access boundaries.",
+          "role": "The inspected implementation contains article/category/region translations, media handling, imports, SEO review, slug redirects and editorial account security. The public interface was run locally against a fresh SQLite database; 50 demo articles were seeded using the application’s own guarded seeder.",
+          "solution": "Laravel serves Blade pages and editorial controllers. Article, translation, category, region and media records provide the content model. Public sitemaps and localized routes support discovery; protected editorial routes separate content changes from reading. SQLite is used only for this isolated demonstration, not asserted as the production database.",
+          "capabilities": "The inspected implementation contains article/category/region translations, media handling, imports, SEO review, slug redirects and editorial account security. The public interface was run locally against a fresh SQLite database; 50 demo articles were seeded using the application’s own guarded seeder.",
+          "limitations": "Captures establish public reading layouts and demo navigation. Publishing, imports, MFA and recovery routes were inspected but not exercised end to end in this session. Next validation should cover editorial permissions, import provenance, localized publishing and real production release gates. No traffic, ranking or editorial outcome is invented.",
+          "workflows": [
+            {
+              "title": "Arabic reading",
+              "text": "RTL reading layouts, category navigation and article structure."
+            },
+            {
+              "title": "Editorial structure",
+              "text": "Translated article, category, region and media records are present in source."
+            },
+            {
+              "title": "Isolated demonstration",
+              "text": "The existing guarded demo seeder provides clearly marked example content."
+            }
+          ],
+          "objectives": [
+            "Arabic reading",
+            "Editorial structure",
+            "Isolated demonstration"
+          ],
+          "architecture": [
+            "Laravel / Blade",
+            "Article / translation / category / region / media",
+            "Isolated demo database"
+          ],
+          "decisions": [
+            "Keep unverified editorial workflows outside demonstrated claims."
+          ]
+        },
+        "fr": {
+          "headline": "Une plateforme éditoriale régionale pensée pour la lecture en arabe.",
+          "summary": "Une publication régionale a besoin d’une typographie arabe lisible, de catégories et régions, de métadonnées traduites et d’un processus éditorial contrôlé. Lecture publique et actions de publication sensibles exigent des accès distincts.",
+          "status": "Prototype local fonctionnel · domaine public indisponible",
+          "context": "Une publication régionale a besoin d’une typographie arabe lisible, de catégories et régions, de métadonnées traduites et d’un processus éditorial contrôlé. Lecture publique et actions de publication sensibles exigent des accès distincts.",
+          "role": "Le code inspecté contient traductions des articles, catégories et régions, médias, imports, revue SEO, redirections de slugs et sécurité des comptes éditoriaux. L’interface publique a été exécutée localement sur une nouvelle base SQLite avec 50 articles du seeder protégé du projet.",
+          "solution": "Laravel sert les pages Blade et contrôleurs éditoriaux. Articles, traductions, catégories, régions et médias structurent le contenu. Sitemaps et routes localisées facilitent la découverte ; les routes éditoriales protègent les modifications. SQLite concerne uniquement cette démonstration isolée, pas une base de production revendiquée.",
+          "capabilities": "Le code inspecté contient traductions des articles, catégories et régions, médias, imports, revue SEO, redirections de slugs et sécurité des comptes éditoriaux. L’interface publique a été exécutée localement sur une nouvelle base SQLite avec 50 articles du seeder protégé du projet.",
+          "limitations": "Les captures établissent les mises en page et la navigation de lecture. Publication, imports, MFA et récupération ont été inspectés sans test complet dans cette session. La suite doit vérifier droits éditoriaux, provenance des imports, publication localisée et critères de mise en production. Aucun trafic, classement ou résultat éditorial inventé.",
+          "workflows": [
+            {
+              "title": "Lecture en arabe",
+              "text": "Lecture RTL, catégories et structure des articles."
+            },
+            {
+              "title": "Structure éditoriale",
+              "text": "Articles, catégories, régions et médias traduits présents dans le code."
+            },
+            {
+              "title": "Démonstration isolée",
+              "text": "Le seeder protégé fournit des exemples clairement signalés."
+            }
+          ],
+          "objectives": [
+            "Lecture en arabe",
+            "Structure éditoriale",
+            "Démonstration isolée"
+          ],
+          "architecture": [
+            "Laravel / Blade",
+            "Article / translation / category / region / media",
+            "Isolated demo database"
+          ],
+          "decisions": [
+            "Ne pas présenter les processus non testés comme démontrés."
+          ]
+        },
+        "ar": {
+          "headline": "منصة تحرير إقليمية مصممة للقراءة بالعربية.",
+          "summary": "تحتاج الصحيفة الإقليمية إلى خط عربي واضح وتصنيفات ومناطق وبيانات مقالات مترجمة ومسار تحرير محكوم. تتطلب القراءة العامة وإجراءات النشر الحساسة حدود وصول مختلفة.",
+          "status": "نموذج محلي يعمل · النطاق العام غير متاح",
+          "context": "تحتاج الصحيفة الإقليمية إلى خط عربي واضح وتصنيفات ومناطق وبيانات مقالات مترجمة ومسار تحرير محكوم. تتطلب القراءة العامة وإجراءات النشر الحساسة حدود وصول مختلفة.",
+          "role": "تتضمن النسخة المراجعة ترجمات المقالات والتصنيفات والمناطق والوسائط والاستيراد ومراجعة SEO وتحويل الروابط وأمن حسابات التحرير. شغلت الواجهة محليًا بقاعدة SQLite جديدة و50 مقالًا من أداة البيانات التجريبية المحمية للتطبيق.",
+          "solution": "يقدم Laravel صفحات Blade ووحدات تحكم التحرير. تنظم المقالات والترجمات والتصنيفات والمناطق والوسائط المحتوى. تدعم خرائط الموقع والمسارات المحلية الاكتشاف وتحمي مسارات التحرير التعديلات. تستخدم SQLite لهذا العرض المعزول فقط ولا يفترض استخدامها للإنتاج.",
+          "capabilities": "تتضمن النسخة المراجعة ترجمات المقالات والتصنيفات والمناطق والوسائط والاستيراد ومراجعة SEO وتحويل الروابط وأمن حسابات التحرير. شغلت الواجهة محليًا بقاعدة SQLite جديدة و50 مقالًا من أداة البيانات التجريبية المحمية للتطبيق.",
+          "limitations": "تثبت اللقطات تخطيط القراءة والتنقل التجريبي. تمت مراجعة مسارات النشر والاستيراد والمصادقة المتعددة والاستعادة دون اختبار شامل لها في هذه الجلسة. يلزم لاحقًا فحص صلاحيات التحرير ومصدر الاستيراد والنشر المحلي وشروط الإنتاج. لا اختلاق للزيارات أو الترتيب أو النتائج التحريرية.",
+          "workflows": [
+            {
+              "title": "القراءة بالعربية",
+              "text": "تخطيط قراءة من اليمين وتصنيفات وبنية مقالات."
+            },
+            {
+              "title": "البنية التحريرية",
+              "text": "سجلات مترجمة للمقالات والتصنيفات والمناطق والوسائط موجودة في المصدر."
+            },
+            {
+              "title": "عرض معزول",
+              "text": "تقدم أداة البيانات التجريبية المحمية أمثلة معنونة بوضوح."
+            }
+          ],
+          "objectives": [
+            "القراءة بالعربية",
+            "البنية التحريرية",
+            "عرض معزول"
+          ],
+          "architecture": [
+            "Laravel / Blade",
+            "Article / translation / category / region / media",
+            "Isolated demo database"
+          ],
+          "decisions": [
+            "عدم الادعاء بإثبات إجراءات تحرير لم تختبر."
+          ]
+        }
+      },
+      "gallery": [
+        {
+          "id": "home",
+          "src": "/images/projects/phase3/telenador/home.webp",
+          "width": 1440,
+          "height": 900,
+          "label": {
+            "en": "Homepage",
+            "fr": "Accueil",
+            "ar": "الرئيسية"
+          },
+          "alt": {
+            "en": "TeleNador — Homepage",
+            "fr": "TeleNador — Accueil",
+            "ar": "TeleNador — الرئيسية"
+          },
+          "caption": {
+            "en": "Actual isolated editorial prototype, captured 4 December 2026. Repository demo content and abstract artwork; no production audience is claimed. The live domain did not resolve during this review.",
+            "fr": "Prototype éditorial réel et isolé, capture du 4 décembre 2026. Contenu de démonstration et illustrations abstraites ; aucune audience revendiquée. Le domaine public ne répondait pas lors de cette revue.",
+            "ar": "النموذج التحريري الفعلي والمعزول، لقطة 4 ديسمبر 2026. محتوى تجريبي ورسوم تجريدية؛ لا ادعاء بجمهور إنتاجي. لم يُحل اسم النطاق العام أثناء المراجعة."
+          },
+          "environment": "local_demo",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        },
+        {
+          "id": "category",
+          "src": "/images/projects/phase3/telenador/category.webp",
+          "width": 1440,
+          "height": 900,
+          "label": {
+            "en": "News listing",
+            "fr": "Liste d’articles",
+            "ar": "قائمة الأخبار"
+          },
+          "alt": {
+            "en": "TeleNador — News listing",
+            "fr": "TeleNador — Liste d’articles",
+            "ar": "TeleNador — قائمة الأخبار"
+          },
+          "caption": {
+            "en": "Actual isolated editorial prototype, captured 4 December 2026. Repository demo content and abstract artwork; no production audience is claimed. The live domain did not resolve during this review.",
+            "fr": "Prototype éditorial réel et isolé, capture du 4 décembre 2026. Contenu de démonstration et illustrations abstraites ; aucune audience revendiquée. Le domaine public ne répondait pas lors de cette revue.",
+            "ar": "النموذج التحريري الفعلي والمعزول، لقطة 4 ديسمبر 2026. محتوى تجريبي ورسوم تجريدية؛ لا ادعاء بجمهور إنتاجي. لم يُحل اسم النطاق العام أثناء المراجعة."
+          },
+          "environment": "local_demo",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        },
+        {
+          "id": "article",
+          "src": "/images/projects/phase3/telenador/article.webp",
+          "width": 1440,
+          "height": 900,
+          "label": {
+            "en": "Article",
+            "fr": "Article",
+            "ar": "المقال"
+          },
+          "alt": {
+            "en": "TeleNador — Article",
+            "fr": "TeleNador — Article",
+            "ar": "TeleNador — المقال"
+          },
+          "caption": {
+            "en": "Actual isolated editorial prototype, captured 4 December 2026. Repository demo content and abstract artwork; no production audience is claimed. The live domain did not resolve during this review.",
+            "fr": "Prototype éditorial réel et isolé, capture du 4 décembre 2026. Contenu de démonstration et illustrations abstraites ; aucune audience revendiquée. Le domaine public ne répondait pas lors de cette revue.",
+            "ar": "النموذج التحريري الفعلي والمعزول، لقطة 4 ديسمبر 2026. محتوى تجريبي ورسوم تجريدية؛ لا ادعاء بجمهور إنتاجي. لم يُحل اسم النطاق العام أثناء المراجعة."
+          },
+          "environment": "local_demo",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        },
+        {
+          "id": "mobile",
+          "src": "/images/projects/phase3/telenador/mobile.webp",
+          "width": 390,
+          "height": 844,
+          "label": {
+            "en": "Mobile",
+            "fr": "Mobile",
+            "ar": "الهاتف"
+          },
+          "alt": {
+            "en": "TeleNador — Mobile",
+            "fr": "TeleNador — Mobile",
+            "ar": "TeleNador — الهاتف"
+          },
+          "caption": {
+            "en": "Actual isolated editorial prototype, captured 4 December 2026. Repository demo content and abstract artwork; no production audience is claimed. The live domain did not resolve during this review.",
+            "fr": "Prototype éditorial réel et isolé, capture du 4 décembre 2026. Contenu de démonstration et illustrations abstraites ; aucune audience revendiquée. Le domaine public ne répondait pas lors de cette revue.",
+            "ar": "النموذج التحريري الفعلي والمعزول، لقطة 4 ديسمبر 2026. محتوى تجريبي ورسوم تجريدية؛ لا ادعاء بجمهور إنتاجي. لم يُحل اسم النطاق العام أثناء المراجعة."
+          },
+          "environment": "local_demo",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        }
+      ]
+    }
+  ]
+}

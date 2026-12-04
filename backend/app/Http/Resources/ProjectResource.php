@@ -11,6 +11,18 @@ class ProjectResource extends JsonResource
     public function toArray(Request $request): array
     {
         $caseStudy = $this->case_study ?? [];
+        $commercial = $caseStudy['commercial'] ?? null;
+        if (! ($commercial['publicationApproved'] ?? false)) {
+            $commercial = null;
+            unset($caseStudy['commercial']);
+        } elseif (is_array($commercial['gallery'] ?? null)) {
+            $commercial['slug'] = $this->slug;
+            $commercial['title'] = $this->title;
+            $commercial['featured'] = (bool) $this->is_featured;
+            $commercial['order'] = (int) $this->sort_order;
+            $commercial['gallery'] = array_values(array_filter($commercial['gallery'], fn ($image) => $image['publicationApproved'] ?? false));
+            $caseStudy['commercial'] = $commercial;
+        }
         $coverImage = $this->absoluteUrl($this->cover_image);
 
         return [
@@ -31,7 +43,8 @@ class ProjectResource extends JsonResource
             'keyFeatures' => $this->features,
             'problems_solved' => $this->problems_solved,
             'challengesSolved' => $this->problems_solved,
-            'case_study' => $this->case_study,
+            'case_study' => $caseStudy,
+            'commercial' => $commercial,
             'businessProblem' => $caseStudy['business_problem'] ?? null,
             'solution' => $caseStudy['solution'] ?? null,
             'myRole' => $this->my_role ?? ($caseStudy['role'] ?? null),

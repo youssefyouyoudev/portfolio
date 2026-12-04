@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { analyticsEvents, trackEvent } from "@/lib/analytics";
 
@@ -12,17 +12,22 @@ function eventForLink(link: HTMLAnchorElement) {
   if (href.startsWith("mailto:")) return analyticsEvents.emailClick;
   if (/\/cv-download|\.pdf(?:$|\?)/i.test(href) || label.includes("download cv")) return analyticsEvents.cvDownload;
   if (/\/projects(?:\/|$)|#projects/.test(href)) return analyticsEvents.projectClick;
-  if (/\/hire-|\/work-with-me|#contact|\/contact(?:$|\?)/.test(href)) return analyticsEvents.hireCtaClick;
+  if (/\/free-website-audit(?:$|\?)/.test(href)) return "website_review_clicked";
+  if (/\/hire-|\/work-with-me|\/start-project(?:$|\?)|#contact|\/contact(?:$|\?)/.test(href)) return analyticsEvents.hireCtaClick;
   if (/calendly|calendar|booking|book-a-call/i.test(href + label)) return analyticsEvents.bookingCallClick;
   return null;
 }
 
 export function AnalyticsEvents() {
   const pathname = usePathname();
+  const lastView = useRef<string | null>(null);
   useEffect(() => {
     const view = () => {
+      try { if(localStorage.getItem("yy-analytics-consent")!=="accepted"||lastView.current===pathname)return; } catch { return; }
+      lastView.current=pathname;
       const path = pathname.replace(/^\/(fr|ar)(?=\/|$)/, "");
-      if (path === "/pricing") trackEvent("pricing_view");
+      const locale=/^\/(fr|ar)(?=\/|$)/.exec(pathname)?.[1]??"en";
+      if (path === "/pricing") trackEvent("pricing_view",{locale});
       else if (path.startsWith("/services/")) trackEvent("service_view", { service: path.split("/")[2] });
       else if (path.startsWith("/projects/")) trackEvent("case_study_view", { project: path.split("/")[2] });
     };

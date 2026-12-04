@@ -5,6 +5,7 @@ namespace App\Jobs;
 use App\Models\ContactMessage;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Queue\Middleware\WithoutOverlapping;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
@@ -20,6 +21,13 @@ class SendInquiryNotification implements ShouldQueue
     }
 
     public function __construct(public int $leadId) {}
+
+    public function middleware(): array
+    {
+        // Serialize owner-triggered retries and queue retries for the same lead.
+        // SMTP acceptance followed by a worker crash still needs transport-side reconciliation.
+        return [(new WithoutOverlapping('inquiry-notification:'.$this->leadId))->shared()->releaseAfter(30)->expireAfter(300)];
+    }
 
     public function handle(): void
     {

@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import {CaseStudyEditor} from "./CaseStudyEditor";
 import {
   Archive,
   Bot,
@@ -90,13 +91,14 @@ const resources: Resource[] = [
     template: {
       title: "New project",
       slug: "new-project",
-      category: "Dashboard / Website",
+      category: "business",
       subtitle: "Laravel • React • MySQL",
       summary: "Short project summary.",
       business_value: "Business value without fake numbers.",
       stack: ["Laravel", "React"],
       features: [],
       problems_solved: [],
+      case_study: {commercial: {version:3,slug:"new-project",title:"New project",category:"business",classification:"prototype",publicationApproved:false,featured:false,order:0,liveUrl:null,stack:[],relatedServices:[],gallery:[],locales:Object.fromEntries(["en","fr","ar"].map(locale=>[locale,{headline:"",summary:"",status:"",context:"",objectives:[],role:"",solution:"",workflows:[],architecture:[],decisions:[],capabilities:"",limitations:""}]))}},
       project_type: "Personal Project",
       status: "Concept",
       is_featured: false,
@@ -584,6 +586,7 @@ export default function AdminDashboard() {
                   {saving ? <Loader2 className="animate-spin" size={16} /> : <Save size={16} />} Save
                 </button>
               </div>
+              {activeKey==="projects"&&<CaseStudyEditor value={editor} onChange={setEditor}/>}
               <textarea
                 value={editor}
                 onChange={(event) => setEditor(event.target.value)}

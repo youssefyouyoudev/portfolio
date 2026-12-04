@@ -85,7 +85,8 @@ class PortfolioController extends Controller
 
     public function projects()
     {
-        return ProjectResource::collection(Project::query()->published()->with('images')->ordered()->get());
+        return ProjectResource::collection(Project::query()->published()->with('images')->ordered()->get())
+            ->additional(['meta' => ['commercial_catalog_version' => 3]]);
     }
 
     public function featuredProjects()

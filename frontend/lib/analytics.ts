@@ -17,7 +17,8 @@ export type AnalyticsEventName =
   | (string & {});
 
 export function trackEvent(name: AnalyticsEventName, props?: Record<string, string | number | boolean>) {
-  if (typeof window === "undefined" || localStorage.getItem("yy-analytics-consent") !== "accepted") return;
+  if (typeof window === "undefined") return;
+  try { if(localStorage.getItem("yy-analytics-consent") !== "accepted") return; } catch { return; }
 
   if (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID) sendGAEvent("event", name, props ?? {});
 

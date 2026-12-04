@@ -137,9 +137,9 @@ class CmsController extends Controller
     public function upload(Request $request): JsonResponse
     {
         $data = $request->validate([
-            'file' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,gif,svg,pdf', 'max:8192'],
+            'file' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,avif,gif,pdf', 'max:8192'],
             'alt_text' => ['nullable', 'string', 'max:180'],
-            'directory' => ['nullable', 'string', 'max:80'],
+            'directory' => ['nullable', 'string', 'max:80', 'regex:/^[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*$/'],
         ]);
 
         $file = $data['file'];
@@ -246,6 +246,44 @@ class CmsController extends Controller
             'chat-messages' => ['metadata' => ['nullable', 'array']],
         ][$resource] ?? abort(404);
 
+        if ($resource === 'projects' && $request->has('case_study.commercial')) {
+            $prefix = 'case_study.commercial';
+            $rules += [
+                "$prefix" => ['required', 'array'],
+                "$prefix.version" => ['required', 'integer', 'in:3'],
+                "$prefix.publicationApproved" => ['required', 'boolean'],
+                "$prefix.classification" => ['required', Rule::in(['live_product', 'delivered_client', 'internal', 'prototype'])],
+                "$prefix.category" => ['required', Rule::in(['business', 'website', 'infrastructure', 'media', 'automation', 'mobile'])],
+                "$prefix.liveUrl" => ['nullable', 'url:https', 'max:500'],
+                "$prefix.stack" => ['required', 'array', 'max:20'],
+                "$prefix.stack.*" => ['string', 'max:100'],
+                "$prefix.relatedServices" => ['required', 'array', 'max:12'],
+                "$prefix.relatedServices.*" => ['string', 'regex:/^[a-z0-9-]+$/', 'max:100'],
+                "$prefix.gallery" => ['present', 'array', 'max:24'],
+                "$prefix.gallery.*.id" => ['required', 'string', 'max:80', 'distinct'],
+                "$prefix.gallery.*.src" => ['required', 'string', 'regex:/^\/images\/projects\/[a-zA-Z0-9\/_-]+\.(webp|avif|png)$/'],
+                "$prefix.gallery.*.width" => ['required', 'integer', 'between:1,8000'],
+                "$prefix.gallery.*.height" => ['required', 'integer', 'between:1,20000'],
+                "$prefix.gallery.*.environment" => ['required', Rule::in(['production', 'local_demo'])],
+                "$prefix.gallery.*.capturedAt" => ['required', 'date'],
+                "$prefix.gallery.*.publicationApproved" => ['required', 'boolean'],
+            ];
+            foreach (['en', 'fr', 'ar'] as $locale) {
+                foreach (['headline', 'summary', 'status', 'context', 'role', 'solution', 'capabilities', 'limitations'] as $field) {
+                    $rules["$prefix.locales.$locale.$field"] = ['required', 'string', 'max:12000'];
+                }
+                foreach (['objectives', 'architecture', 'decisions'] as $field) {
+                    $rules["$prefix.locales.$locale.$field"] = ['required', 'array', 'max:20'];
+                    $rules["$prefix.locales.$locale.$field.*"] = ['string', 'max:2000'];
+                }
+                $rules["$prefix.locales.$locale.workflows"] = ['required', 'array', 'max:20'];
+                $rules["$prefix.locales.$locale.workflows.*.title"] = ['required', 'string', 'max:200'];
+                $rules["$prefix.locales.$locale.workflows.*.text"] = ['required', 'string', 'max:4000'];
+                foreach (['label', 'alt', 'caption'] as $field) {
+                    $rules["$prefix.gallery.*.$field.$locale"] = ['required', 'string', 'max:2000'];
+                }
+            }
+        }
         $data = $request->validate($rules);
 
         if (isset($data['title']) && array_key_exists('slug', $rules) && blank($data['slug'] ?? null)) {
