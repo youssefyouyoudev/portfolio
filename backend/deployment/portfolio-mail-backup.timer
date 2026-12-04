@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily consistent portfolio and mail recovery backup
+
+[Timer]
+OnCalendar=*-*-* 03:45:00 UTC
+Persistent=true
+RandomizedDelaySec=300
+Unit=portfolio-mail-backup.service
+
+[Install]
+WantedBy=timers.target

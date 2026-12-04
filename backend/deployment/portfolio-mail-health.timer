@@ -1,0 +1,11 @@
+[Unit]
+Description=Check portfolio mail health every five minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+Persistent=true
+Unit=portfolio-mail-health.service
+
+[Install]
+WantedBy=timers.target

@@ -81,10 +81,74 @@ The secure client setup guide is outside Git at `C:/Users/youssef/.codex/private
 
 ## Operational limitations and follow-up
 
-Titan history remains unavailable. Existing certificates expire on 10 February 2027 and must continue renewing through the existing infrastructure. The Brevo free-plan quota is shared and should be monitored; no paid upgrade was authorized. DMARC remains in monitoring mode pending broader legitimate-sender coverage. The extra upstream signature warning remains, while aligned Brevo DKIM and DMARC pass. The API key supplied in chat should be replaced/revoked through the owner's provider account after diagnostics; its protected server copy is root-only and no key was committed or included in this report. The owner Gmail is the connected owner-controlled account; only marked infrastructure tests are sent. No inbox placement guarantee is inferred for other recipients or future correspondence, and no 9.5/10 quality score is claimed from mail activation alone.
+Titan history remains unavailable. Existing certificates expire on 10 February 2027; automatic Stalwart renewal is verified below. The shared Brevo free-plan quota is now monitored without a new API key; no paid upgrade was authorized. DMARC remains in monitoring mode pending broader legitimate-sender coverage. The additional YoussefYouyou signature warning was remediated in the final verification below; ERPlus signing was preserved. The owner revoked the exposed API key, its rejection was verified, and its obsolete server copy was removed. The owner Gmail is the connected owner-controlled account; only marked infrastructure tests are sent. No inbox placement guarantee is inferred for other recipients or future correspondence, and no 9.5/10 quality score is claimed from mail activation alone.
 
 The functional mail-activation acceptance checks passed with the explicit owner-approved provider tracking exception. Fresh post-cache website tests persisted in CRM, were visible through the authenticated admin API, were processed automatically by the production worker, produced actual owner inbox notifications, and produced actual Gmail customer inbox confirmations with SPF/DKIM/DMARC pass. Test authentication headers and IDs are retained privately. No sale, payment, marketing send or universal deliverability claim is inferred from these tests.
 
 ## Rollback
 
 Keep mailbox data and newly received messages. Never restore an old mail-data archive over current mail as a routine rollback. For configuration failure, restore only the reviewed affected routing/domain settings from snapshots, preserve ERPlus settings, and reload Stalwart. The original container configuration is retained. DNS rollback must be deliberate: obsolete Titan routing is not a working destination according to the owner. For Laravel failure, disable notifications, stop only the portfolio worker, restore the previous backend source/environment/configuration cache, and retain all CRM rows and queued/failed-job evidence. Do not resend any message already recorded accepted without reconciling provider logs.
+
+## Final security and operational verification — 4 December 2026
+
+The following checks were performed after the owner revoked the exposed API key. No replacement API key was generated, no subscription was purchased, no website redesign was performed and no commercial outreach was sent.
+
+### 1. Revoked API key rejection
+
+At 20:20 UTC, a TLS-verified request from the previously authorized production server to Brevo `/v3/account` returned HTTP 401, code `unauthorized`, message `Key not found`. This confirms key rejection, rather than an IP-allowlist failure. The sanitized result is retained privately.
+
+### 2. Obsolete server copy and references
+
+The exact key was searched in the relevant server secret directory, private Phase 5 work directory and backend configuration/source scope before removal; only the designated credential file matched. `/etc/youssefyouyou/secrets/brevo-api.key` was deleted. No active mail configuration depends on that file. The health monitor checks that it does not reappear. Historical report references describe the completed remediation and contain no key value.
+
+### 3. Independent SMTP credentials
+
+Laravel's cached SMTP credential matches its separate send-only mailbox credential, uses `smtps` on `mail.erplus.ma:465`, and is not a Brevo REST API key. Stalwart's existing relay has its own SMTP authentication secret and verified TLS to `smtp-relay.brevo.com:465`. Actual messages delivered after API revocation prove neither production path depends on the revoked key. No working SMTP password was rotated.
+
+### 4. Professional mailbox inbound and outbound
+
+A fresh owner Gmail message was received in the professional IMAP inbox using certificate-verified authentication. Professional outbound tests reached the actual Gmail inbox after revocation and after the targeted signing fix. This is recipient evidence, not SMTP acceptance alone.
+
+### 5. Gmail inbox and authentication
+
+The fresh clean-signature test reached Gmail INBOX with SPF pass, exactly one aligned Brevo DKIM signature passing, and DMARC pass. Fresh French project and Arabic website-review confirmations also reached INBOX with all three passing and no malformed-signature warning. Private Gmail header evidence and message references are retained.
+
+### 6. Production inquiry notifications and confirmations
+
+Actual public French project and Arabic review forms returned 201 and displayed success, before and after the signing change. All four owner notifications were found exactly once in the professional inbox. Fresh customer messages included the approved CID logo and HTML/plain-text alternatives. The four bounded QA rows were archived and soft-deleted after evidence preservation; existing CRM rows were untouched. The earlier Brevo tracking exception remains explicitly owner-approved.
+
+### 7. ERPlus continuity
+
+The same fresh Gmail inbound test was received in both `contact@erplus.ma` and `massine@erplus.ma`. Both outbound tests reached Gmail INBOX with SPF/DKIM/DMARC pass. An additional contact test after the signing change also reached INBOX. Temporary QA app passwords were then revoked and their files removed. Original mailbox credentials, message stores, routing, signing keys and other-domain signing branches were preserved. ERPlus retains its pre-existing extra upstream signature warning; it was not changed as part of this targeted remediation.
+
+### 8. Queues and failed jobs
+
+Laravel notifications remain enabled with SMTP; the dedicated worker is active. Inspections found zero pending Laravel jobs, zero failed jobs and zero Stalwart queued messages. The five-minute health service checks queue age, failed jobs and failed Stalwart tasks, retaining a protected status JSON and system journal independent of successful alert-email delivery. An actual monitor test email reached the owner Gmail inbox.
+
+### 9. Certificate renewal automation
+
+The certificate used by SMTP/IMAP is the existing wildcard ERPlus certificate covering `mail.erplus.ma`, expiring 10 February 2027. Stalwart's ERPlus domain has automatic certificate management through its existing Let's Encrypt DNS-01 provider, with `R23` renewal timing. Its pending `AcmeRenewal` task is scheduled for **11 January 2027 at 12:24:23 UTC**. The YoussefYouyou mailbox uses this hostname/certificate; no separate certificate is needed for its email address. Current SMTP/IMAP certificate verification passes. A future CA challenge was not forced as a test. The monitor checks that the renewal task exists, alerts on failed tasks, and warns below 21 days of certificate validity. The unrelated Certbot timer was inspected but is not represented as the mail certificate's renewal mechanism.
+
+### 10. Shared Brevo quota and monitoring
+
+The newly available connected Brevo account tool independently confirmed at 20:34 UTC: Free plan, `sendLimit`, **300 daily allowance, 276 remaining, 24 consumed, 8% utilization**, relay enabled. Daily reset and no rollover are documented by [Brevo](https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan); the exact reset time was not exposed or assumed.
+
+The configured thresholds are **70%: 210/90; 85%: 255/45; 95%: 285/15; 100%: 300/0** (consumed/remaining). An active hourly Codex heartbeat, **Monitor shared Brevo quota**, reads authoritative provider-wide credits through the existing connected plugin. It tracks threshold transitions, recovery, plan changes and connector failures, without storing connector credentials on the server or generating a key. It requires the connected account and the device scheduler to remain available.
+
+Separately, `portfolio-mail-health.timer` inspects local Stalwart relay usage and quota-rejection events every five minutes. Its log-based counts are explicitly estimates over a UTC observation window, exclude other Brevo channels and never replace actual provider balance. Local status therefore does not claim provider-wide verification. Email alerts can be blocked by the same relay/quota outage; systemd state, journal and protected JSON remain available. No sending limit or campaign was changed.
+
+### 11. Malformed DKIM investigation and targeted remediation
+
+An actual locally delivered message had two separate, well-formed Stalwart signatures. Its Brevo-relayed counterpart showed a combined, corrupted upstream signature plus Brevo's valid final signature, localizing the observed transformation to the relay path. Brevo also transforms message content for its approved tracking, making the final relay signature the useful recipient-facing signature.
+
+Using the documented [Stalwart signing-domain expression](https://stalw.art/docs/mta/authentication/dkim/sign/), one branch excludes redundant upstream signing only when `sender_domain == 'youssefyouyou.com'`. The full prior DATA-stage object was backed up, settings were reloaded, and every other field/branch was compared unchanged. Keys and DNS records were retained. Actual subsequent Gmail headers show one valid Brevo signature and SPF/DKIM/DMARC pass without the malformed warning. ERPlus signing was not altered. The rollback field and procedure are recorded in the operations guide.
+
+### 12. Backup and restoration readiness
+
+The original stopped-store mail archive was actually restored into an isolated, network-disabled container using the exact existing Stalwart image, with no published ports or production volumes. Five original accounts loaded; real messages were read from both ERPlus inboxes over verified TLS. The original SQL archive separately restored 38 tables and the original two CRM rows into a temporary database. These tests did not overwrite production.
+
+A fresh LVM point-in-time backup was then taken without stopping production mail. The complete RocksDB directory and WAL were captured together, with configuration, storage, a transactional SQL dump, protected recovery credentials/environment and source bundle. A completion manifest verifies checksums/sizes. That fresh copy was also restored in a network-disabled container: six accounts loaded and real messages were read from all three tested inboxes, including the professional mailbox. Its SQL dump restored 38 tables and 13 rows including QA history. All test containers, copied stores, temporary credentials and temporary databases were removed afterward.
+
+`portfolio-mail-backup.timer` now runs daily at 03:45 UTC with bounded jitter and retains three completed copies. The backup helper validates the actual LVM/ext4 origin, cleans up its short-lived snapshot, verifies archives/source, and advances `latest.json` only after completion. A first source-bundle attempt safely failed Git ownership checks; scoped per-command trust fixed it, the incomplete copy was removed, and the next backup completed. No production mail restart was needed. The health monitor checks backup failures and freshness. Off-server copy verification is recorded in the closing release evidence below.
+
+Operations and recovery procedures: [MAIL-OPERATIONS.md](../../backend/deployment/MAIL-OPERATIONS.md). Protected backup and credential files are never committed. No guarantee of future renewal, uninterrupted third-party service, universal inbox placement or zero-loss recovery is inferred from these tests.
