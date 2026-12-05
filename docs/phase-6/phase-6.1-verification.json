@@ -1,0 +1,133 @@
+{
+  "verified_date": "2026-12-05",
+  "frontend_revision": "c2753c23e254e355b8839900b50ee276ae3b6878",
+  "frontend_build_id": "ykDgXMBO6g_c0l4NfxW0Z",
+  "backend_revision": "f2c5382369bcd16c172b702f52c0abaeda563121",
+  "backend_changed": false,
+  "seobility": {
+    "url": "https://www.seobility.net/en/seocheck/check/?url=https%3A%2F%2Fwww.youssefyouyou.com%2F&mode=standard",
+    "progression": [
+      63,
+      80,
+      90
+    ],
+    "latest": {
+      "overall": 90,
+      "metadata": 100,
+      "page_quality": 94,
+      "page_structure": 95,
+      "links": 97,
+      "server": 100,
+      "external_factors": 3
+    },
+    "words": 896,
+    "paragraphs": 22,
+    "headings": 27,
+    "critical_errors": 0,
+    "warnings_remaining": true,
+    "remaining_free_checks": 0,
+    "source": "Actual rendered Standard report screenshot after a normal Analyze action"
+  },
+  "lighthouse": {
+    "mobile": {
+      "samples": [
+        {
+          "fetch_time": "2026-12-05T01:17:14.585Z",
+          "scores": {
+            "performance": 93,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "fetch_time": "2026-12-05T01:18:57.103Z",
+          "scores": {
+            "performance": 97,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "fetch_time": "2026-12-05T01:19:26.078Z",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        }
+      ],
+      "median": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      }
+    },
+    "desktop": {
+      "samples": [
+        {
+          "fetch_time": "2026-12-05T01:17:29.106Z",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "fetch_time": "2026-12-05T01:19:11.445Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        },
+        {
+          "fetch_time": "2026-12-05T01:19:40.158Z",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          }
+        }
+      ],
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      }
+    }
+  },
+  "crawl": {
+    "pages": 146,
+    "uniqueInternalDestinations": 143,
+    "issues": [],
+    "brokenLinks": []
+  },
+  "image_audit": {
+    "elements": 114,
+    "missing_alt": 0,
+    "intentional_empty_alt": 21
+  },
+  "schema_org": {
+    "errors": 0,
+    "warnings": 0,
+    "scope": "Production homepage via validator.schema.org"
+  },
+  "evidence": {
+    "seobility-phase61-after.png": {
+      "bytes": 1075812,
+      "sha256": "ff099afe40a38ada37fc7605f25d4eff694bf039f9cd01c55a9deedbf6b58900"
+    },
+    "seobility-phase61-before.png": {
+      "bytes": 1100474,
+      "sha256": "b224ba6f90554373c5e6ee574c35ee9bd1e0d641cb42139f5c903ab75a6cf41d"
+    }
+  }
+}

@@ -1,8 +1,10 @@
 # Phase 6 SEO release — 5 December 2026
 
+**Current Phase 6.1 result: independently verified Seobility 90% (63% → 80% → 90%).** Active frontend `c2753c2`, backend unchanged at `f2c5382`. See [complete before/after evidence](04-SEOBILITY-BEFORE-AFTER.md). Earlier checkpoint entries below retain the historical sequence; their quota/AWAITING notes are superseded by this current result.
+
 ## External score
 
-Seobility baseline **63/100**, supplied by the owner (metadata 92, page quality 48, structure 58, links 0, server 91, external factors 3). New score: **AWAITING VERIFICATION**. The exact Standard checker displayed its daily free-query limit. The owner authorized continuing without it, with no purchases or circumvention. Lighthouse is a separate test and does not establish a Seobility score.
+Seobility baseline **63/100**, supplied by the owner (metadata 92, page quality 48, structure 58, links 0, server 91, external factors 3). Subsequent independently captured results: **80/100**, then **90/100** after Phase 6.1. Final categories: metadata 100, page quality 94, structure 95, links 97, server 100, external factors 3. The exact Standard checker was used normally, without purchases or quota circumvention. Lighthouse remains a separate measurement.
 
 ## Reproduced cause and correction
 
@@ -51,3 +53,15 @@ Retained rollback artifacts: `/var/www/youssefyouyou-releases/phase6-before-30d1
 Narrow monitoring follow-up: an untouched future-scheduled DMARC report was incorrectly classified by age alone. The fix exempts only system reports awaiting their first future attempt; customer messages, failed retries and overdue reports still alert. **13 Python tests pass locally and on the server**, prepared R2 unit templates pass `systemd-analyze verify`, monitor returns healthy with zero Laravel jobs/failed jobs. R2 templates remain uninstalled/disabled; no transfer occurred.
 
 Final-release Lighthouse repeat: mobile **95/100/100/100**, desktop **100/100/100/100**. Initial mobile sample was 96; no perfect performance/overall rating is claimed. Full before-and-after external Seobility score remains **63 owner-reported → AWAITING VERIFICATION**, as explicitly authorized during quota exhaustion.
+
+## Phase 6.1 final checkpoint — supersedes prior external-score deferral
+
+Production frontend **c2753c23e254e355b8839900b50ee276ae3b6878**, build **ykDgXMBO6g_c0l4NfxW0Z**; backend last changed at **f2c5382369bcd16c172b702f52c0abaeda563121**. Git synchronization at 586dae5 was documentation-only over the f2c5382 artifact; this distinction is reconciled in the detailed before/after report.
+
+Seobility **90%** is independently captured, not inferred: 896 words, 22 paragraphs, 27 headings, HTTP 200, about 0.37 s. H1/body consistency, image treatment, Apple icon, repeated emphasis, homepage parameters and external links pass. Remaining warnings concern heading proportion, intentional/contextual repeated anchors, plain-sharing detection and backlink authority. No meaningful headings or functional navigation were removed to force a number.
+
+Full production crawl **146 pages / 143 internal destinations** passes, with correct canonical/hreflang/language/H1 checks. All 114 image elements have alt attributes; deliberate empty alts remain on 21 aria-hidden duplicate project thumbnails. Portrait, original logos and authentic screenshots remain unchanged. Four focused production browser tests pass, including no-JS content and clean/legacy inquiry compatibility. Candidate regression coverage includes admin/CRM and successful inquiry contract fixtures without sending real email.
+
+Schema.org: **0 errors, 0 warnings**. Three-run Lighthouse median: mobile **97/100/100/100**, desktop **100/100/100/100**; all individual performance samples (93/97/99 mobile, 99/100/100 desktop) retained. The prior single lower sample was not hidden. No field-performance or perfect overall website rating is claimed.
+
+The final free Seobility recheck exhausted the normal quota. Latest verified score is **90**, not AWAITING VERIFICATION; any future new score requires another permitted provider check. No mail infrastructure, credentials, R2 activation, reboot, legal/payment status, subscriptions or commercial outreach changed.

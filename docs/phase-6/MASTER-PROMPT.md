@@ -45,7 +45,7 @@ Brevo exposed-key revocation/removal; professional mailbox activation; Laravel p
 
 ## Progress and evidence
 
-- Initial source: clean `main` at `77b23ad`; Phase 6 SEO changes are tracked on `codex/phase-6-seo` pending tested release.
+- Initial source: clean `main` at `77b23ad`; Phase 6 and Phase 6.1 changes have been tested, merged to main and deployed. Current frontend c2753c2, backend f2c5382; details in 04-SEOBILITY-BEFORE-AFTER.md.
 - Root loading-boundary diagnosis reproduced in JavaScript-disabled Chromium: 14 visible words / 0 links before; 799 words / 51 links after. See SEO-REPORT.md for evidence, full-crawl results and release status.
 - Seobility exact URL could not be read with the web retrieval tool. Native browser initialization currently fails before opening a page; independent public HTTP/browser QA alternatives are being investigated without bypassing access challenges.
 - Next.js repository instructions and installed server/client-rendering and metadata guides were read. Web Performance skill is in use for performance preservation.
@@ -68,13 +68,19 @@ Actual before/after Seobility capture; authenticated Search Console access if un
 
 | Workstream | Evidence/status |
 |---|---|
-| SEO / SSR | Initial fix `30d1015` and follow-up `f2c5382` pushed to main and deployed. Production no-JS 799 homepage words / 51 links; 146 sitemap pages / www canonicals and 119 internal destinations verified. SEO-REPORT.md records release evidence. |
-| External checks | Seobility AWAITING VERIFICATION; Schema.org 0 errors/0 warnings; Google Rich Results requires login; Search Console authenticated access unavailable. |
-| Performance / analytics | Production LH mobile 95–96/100/100/100 across two release samples, desktop 100/100/100/100. Consent regression tests pass; existing Cloudflare RUM site enabled and beacon confirmed. No invented field or conversion metrics. |
+| SEO / SSR | Frontend c2753c2 deployed after 30d1015/f2c5382; backend unchanged. Production no-JS 844 homepage words / 55 links; 146 sitemap pages / www canonicals and 143 internal destinations verified. SEO-REPORT.md records release evidence. |
+| External checks | Seobility independently captured **63 owner baseline → 80 → 90%**; no longer awaiting initial verification. Schema.org 0 errors/0 warnings; Google Rich Results requires login; Search Console authenticated access unavailable. |
+| Performance / analytics | Phase 6.1 three-run LH medians mobile **97/100/100/100**, desktop **100/100/100/100**, all individual samples retained. Consent regression tests pass; existing Cloudflare RUM site enabled and beacon confirmed. No invented field or conversion metrics. |
 | Maintenance | Actual read-only audit and tested acceptance runner prepared; no updates/reboot. RifiTV failing worker, TeleNador DNS and legacy Certbot exceptions documented; independent recovery/maintenance approval still required. |
 | Off-site backup | R2 API reports activation required. Proposal and approval-gated encryption/replication code + disabled unit templates prepared; dry run verifies 14 files. No credentials, billing, bucket or transfer created. |
 | DMARC / email | Accepted infrastructure preserved, p=none retained. Narrow monitor false-positive fix tested for untouched future-scheduled DMARC reports; no customer retry suppressed or credentials changed. |
 | Legal / payment | Official-source readiness review and owner checklist prepared; registration/payment verification pending. 24 private branded EN/FR/AR HTML drafts generated; MAD/EUR/USD and privacy/escaping guards tested. Nothing issued or signed. |
 | Acquisition / proof | Existing 100 research records reused honestly as unqualified research; owner-reviewed outreach, discovery, payment verification and testimonial permission workflows prepared. No outreach or fabricated sale. |
 
-Remaining mandatory evidence/gates: independent Seobility after quota reset; authenticated GSC/Google test access; R2 activation/budget/transfer approval and actual isolated off-site restoration; owner recovery-console/window approval and existing maintenance exceptions; real legal/payment facts and document review. No overall 9.5+/10 or commercial-readiness completion claim is justified while these remain unresolved.
+Remaining evidence/gates: future permitted Seobility recomputation after quota reset (latest actual score 90, warnings documented); authenticated GSC/Google test access; R2 activation/budget/transfer approval and actual isolated off-site restoration; owner recovery-console/window approval and existing maintenance exceptions; real legal/payment facts and document review. No overall 9.5+/10 or commercial-readiness completion claim is justified while these remain unresolved.
+
+## Phase 6.1 scope and completion evidence
+
+Owner's final Seobility brief was read completely. Preserve the approved H1/portrait/brand/animations/screenshots, fix legitimate image/heading/link/icon/emphasis/content issues, add useful tracking-free references/sharing, preserve forms/CRM and legacy parameter compatibility, test the existing 146-page sitemap, deploy to main and document actual scores/revisions. No mail reopening, purchases, unrelated application changes or approval-gated operations.
+
+Implemented and deployed c2753c2; checker recheck reports 90 (metadata 100, quality 94, structure 95, links 97, server 100, external 3). Original logo/source photos and backend unchanged. Meaningful headings, intentional brand/CTA repetition and lightweight sharing are preserved where checker heuristics still warn. Detailed evidence, remaining warnings and permission-based backlink plan: 04-SEOBILITY-BEFORE-AFTER.md.

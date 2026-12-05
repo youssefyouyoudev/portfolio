@@ -1,5 +1,7 @@
 # Measurement and indexing verification
 
+**Current Phase 6.1 update:** independently verified Seobility **90%** (63 → 80 → 90), frontend c2753c2, backend unchanged f2c5382. Three-run Lighthouse medians **97/100/100/100 mobile**, **100/100/100/100 desktop**; all samples retained. Current production crawl: 146 pages / 143 internal destinations, no canonical/hreflang/H1/language findings. Schema.org zero errors/warnings. See 04-SEOBILITY-BEFORE-AFTER.md. Older checkpoint statements below are historical; their Seobility AWAITING state is superseded. Search Console and Google Rich Results access limitations remain.
+
 5 December 2026, production application release `30d1015`, follow-up canonical normalization prepared.
 
 - Exact Seobility Standard checker: **AWAITING VERIFICATION**, free daily quota exhausted. Baseline owner-reported 63/100. No retry bypass, paid subscription or substitute score.
