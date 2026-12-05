@@ -1,0 +1,81 @@
+[
+  {
+    "slug": "erplus",
+    "classification": "live_product",
+    "approved_screenshots": 7,
+    "missing_content": [],
+    "missing_files": [],
+    "related_services": [
+      "saas-development",
+      "custom-software-development",
+      "ai-automation"
+    ]
+  },
+  {
+    "slug": "ayakantana",
+    "classification": "delivered_client",
+    "approved_screenshots": 3,
+    "missing_content": [],
+    "missing_files": [],
+    "related_services": [
+      "business-website-development",
+      "api-development"
+    ]
+  },
+  {
+    "slug": "youssef-control",
+    "classification": "internal",
+    "approved_screenshots": 3,
+    "missing_content": [],
+    "missing_files": [],
+    "related_services": [
+      "custom-software-development",
+      "api-development",
+      "maintenance-support"
+    ]
+  },
+  {
+    "slug": "invoix",
+    "classification": "live_product",
+    "approved_screenshots": 4,
+    "missing_content": [],
+    "missing_files": [],
+    "related_services": [
+      "custom-software-development",
+      "api-development"
+    ]
+  },
+  {
+    "slug": "rifimedia",
+    "classification": "live_product",
+    "approved_screenshots": 3,
+    "missing_content": [],
+    "missing_files": [],
+    "related_services": [
+      "business-website-development",
+      "api-development"
+    ]
+  },
+  {
+    "slug": "rifitv",
+    "classification": "live_product",
+    "approved_screenshots": 1,
+    "missing_content": [],
+    "missing_files": [],
+    "related_services": [
+      "api-development",
+      "custom-software-development"
+    ]
+  },
+  {
+    "slug": "telenador",
+    "classification": "prototype",
+    "approved_screenshots": 4,
+    "missing_content": [],
+    "missing_files": [],
+    "related_services": [
+      "business-website-development",
+      "custom-software-development"
+    ]
+  }
+]

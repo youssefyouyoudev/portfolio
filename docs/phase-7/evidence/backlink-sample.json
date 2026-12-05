@@ -1,0 +1,97 @@
+[
+  {
+    "source_url": "https://erplus.ma/",
+    "verified_at": "2026-12-05T14:17:41.346722+00:00",
+    "relevance": "Actual engineering project or owner professional repository",
+    "status": "no_anchor_found_in_sampled_page",
+    "destinations": [],
+    "http_status": 200,
+    "final_url": "https://erplus.ma/"
+  },
+  {
+    "source_url": "https://invoix.ma/",
+    "verified_at": "2026-12-05T14:17:41.347884+00:00",
+    "relevance": "Actual engineering project or owner professional repository",
+    "status": "no_anchor_found_in_sampled_page",
+    "destinations": [],
+    "http_status": 200,
+    "final_url": "https://invoix.ma/"
+  },
+  {
+    "source_url": "https://ayakantana.com/",
+    "verified_at": "2026-12-05T14:17:41.348548+00:00",
+    "relevance": "Actual engineering project or owner professional repository",
+    "status": "no_anchor_found_in_sampled_page",
+    "destinations": [],
+    "http_status": 200,
+    "final_url": "https://ayakantana.com/"
+  },
+  {
+    "source_url": "https://telenador.ma/",
+    "verified_at": "2026-12-05T14:17:41.804399+00:00",
+    "relevance": "Actual engineering project or owner professional repository",
+    "status": "not_verified",
+    "destinations": [],
+    "error": "URLError: <urlopen error [Errno 11001] getaddrinfo failed>"
+  },
+  {
+    "source_url": "https://rifimedia.com/",
+    "verified_at": "2026-12-05T14:17:41.873512+00:00",
+    "relevance": "Actual engineering project or owner professional repository",
+    "status": "no_anchor_found_in_sampled_page",
+    "destinations": [],
+    "http_status": 200,
+    "final_url": "https://rifimedia.com/"
+  },
+  {
+    "source_url": "https://rifitv.com/",
+    "verified_at": "2026-12-05T14:17:42.329294+00:00",
+    "relevance": "Actual engineering project or owner professional repository",
+    "status": "no_anchor_found_in_sampled_page",
+    "destinations": [],
+    "http_status": 200,
+    "final_url": "https://rifitv.com/"
+  },
+  {
+    "source_url": "https://github.com/youssefyouyoudev",
+    "verified_at": "2026-12-05T14:17:42.756931+00:00",
+    "relevance": "Actual engineering project or owner professional repository",
+    "status": "verified_public_anchor",
+    "destinations": [
+      {
+        "url": "https://www.Youssefyouyou.com",
+        "anchor": "https://www.Youssefyouyou.com",
+        "rel": [
+          "nofollow",
+          "me"
+        ]
+      },
+      {
+        "url": "https://youssefyouyou.com",
+        "anchor": "https://youssefyouyou.com",
+        "rel": [
+          "nofollow"
+        ]
+      }
+    ],
+    "http_status": 200,
+    "final_url": "https://github.com/youssefyouyoudev"
+  },
+  {
+    "source_url": "https://github.com/youssefyouyoudev/portfolio",
+    "verified_at": "2026-12-05T14:17:42.943241+00:00",
+    "relevance": "Actual engineering project or owner professional repository",
+    "status": "verified_public_anchor",
+    "destinations": [
+      {
+        "url": "https://www.youssefyouyou.com/",
+        "anchor": "YoussefYouyou — Software & AI Consultancy",
+        "rel": [
+          "nofollow"
+        ]
+      }
+    ],
+    "http_status": 200,
+    "final_url": "https://github.com/youssefyouyoudev/portfolio"
+  }
+]

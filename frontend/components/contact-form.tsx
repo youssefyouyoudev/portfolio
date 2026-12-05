@@ -1,7 +1,8 @@
 "use client";
 import {professionalContact} from "@/lib/professional-contact";
 import {inquiryTypes as types,inquiryTypeLabels as labels} from "@/lib/inquiry-types";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import servicePackages from "@/content/service-packages.json";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Send } from "lucide-react";
 import { Locale, localePath } from "@/lib/consultancy";
@@ -18,6 +19,9 @@ export function ContactForm({ locale = "en", kind = "project", service = "", est
   const started = useRef(false);
   const requestKey = useRef<string | null>(null);
   const [market] = useMarket();
+  const [packageId,setPackageId]=useState("");
+  useEffect(()=>{const id=new URLSearchParams(window.location.search).get("package");setPackageId(servicePackages.packages.some(p=>p.id===id)?id!:"");},[]);
+  const requestedPackage=servicePackages.packages.find(p=>p.id===packageId);
   const [step,setStep] = useState(0), [status,setStatus] = useState("idle"), [error,setError] = useState(""), [fieldErrors,setFieldErrors] = useState<Record<string,string[]>>({});
   const [values,setValues] = useState<Record<string,FormDataEntryValue>>({ project_type:service || (kind === "automation" ? "Automation" : kind === "agency" ? "Agency partnership" : "Other"), budget_range:"Not sure yet", preferred_language:locale });
   function save() { const next={...values,...(formRef.current?Object.fromEntries(new FormData(formRef.current).entries()):{})}; setValues(next); return next; }
@@ -31,7 +35,7 @@ export function ContactForm({ locale = "en", kind = "project", service = "", est
     for (const key of ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"]) attribution[key] = (params.get(key) ?? "").slice(0,160);
     try {
       requestKey.current ??= crypto.randomUUID();
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "https://api.youssefyouyou.com"}/api/contact`, { method:"POST", headers:{"Content-Type":"application/json",Accept:"application/json","Accept-Language":locale,"Idempotency-Key":requestKey.current}, body:JSON.stringify({...submission,inquiry_kind:kind,market,privacy_acknowledged:true,attribution,estimate_summary:estimate || null}) });
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "https://api.youssefyouyou.com"}/api/contact`, { method:"POST", headers:{"Content-Type":"application/json",Accept:"application/json","Accept-Language":locale,"Idempotency-Key":requestKey.current}, body:JSON.stringify({...submission,inquiry_kind:kind,market,privacy_acknowledged:true,attribution,estimate_summary:[requestedPackage?`Requested package: ${requestedPackage.id} - ${requestedPackage.locales[locale].name}`:"",estimate||""].filter(Boolean).join("\n") || null}) });
       if(!response.ok) {
         const data = await response.json().catch(()=>({}));
         if(data.errors) { setFieldErrors(data.errors); const names=Object.keys(data.errors); const first=names.some(x=>["project_type","message","website_url"].includes(x))?0:names.some(x=>["budget_range","timeline","country_city"].includes(x))?1:2; setStep(first); }
@@ -56,6 +60,7 @@ export function ContactForm({ locale = "en", kind = "project", service = "", est
   </form>;
   return <form ref={formRef} className="yy-form yy-panel" onSubmit={submit} onInput={()=>{if(status==="error")requestKey.current=null;}}><p><small>{t.required}</small></p><ol className="yy-form-progress">{t.steps.map((s,i)=><li key={s} aria-current={step===i?"step":undefined}>{i+1}. {s}</li>)}</ol>{noScriptFallback}<h2 ref={heading} tabIndex={-1} style={{fontSize:24,margin:0}}>{t.steps[step]}</h2>{error && <p className="yy-error" role="alert">{error}</p>}
     <div className="yy-honeypot" aria-hidden="true"><label>Leave empty<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
+    {requestedPackage&&<p className="yy-caption" data-requested-package={requestedPackage.id}>{servicePackages.labels[locale].quote}: {requestedPackage.locales[locale].name}</p>}
     {step===0 && <fieldset key="project" className="yy-stack"><label>{t.service} *<select className="yy-field" name="project_type" defaultValue={String(values.project_type)} required>{types.map((type,i)=><option key={type} value={type}>{labels[locale][i]}</option>)}</select></label><label>{t.description} *<textarea className="yy-field" name="message" required minLength={20} maxLength={3000} rows={5} defaultValue={String(values.message??"")} aria-invalid={!!fieldErrors.message}/><small>{locale === "fr" ? "20 à 3 000 caractères" : locale === "ar" ? "من 20 إلى 3000 حرف" : "20–3,000 characters"}</small></label>{field("website_url",t.url,"url",false,500)}</fieldset>}
     {step===1 && <fieldset key="scope" className="yy-stack"><label>{t.budget} *<select name="budget_range" className="yy-field" defaultValue={String(values.budget_range)}>{["Not sure yet","Small project","Medium project","Large project"].map((b,i)=><option key={b} value={b}>{i===0?t.optional:locale === "ar" ? ["","مشروع صغير","مشروع متوسط","مشروع كبير"][i] : locale === "fr" ? ["","Petit projet","Projet intermédiaire","Projet important"][i] : b}</option>)}</select></label><label>{t.timeline}<select name="timeline" className="yy-field" defaultValue={String(values.timeline??"Not sure yet")}>{["Not sure yet","As soon as practical","Within 1–3 months","Flexible"].map((v,i)=><option key={v} value={v}>{t.timelines[i]}</option>)}</select></label>{field("country_city",t.country)}{kind === "automation" && <>{field("current_tools",locale === "ar" ? "الأدوات الحالية" : locale === "fr" ? "Outils actuels" : "Current tools")}{field("business_goal",locale === "ar" ? "النتيجة المطلوبة" : locale === "fr" ? "Résultat souhaité" : "Desired outcome")}</>}</fieldset>}
     {step===2 && <fieldset key="contact" className="yy-stack">{field("name",t.name,"text",true,120)}{field("email",t.email,"email",true)}<div className="yy-two-columns">{field("company",t.company)}{field("phone",t.phone,"tel",false,40)}</div><label>{t.method}<select name="preferred_contact_method" className="yy-field" defaultValue={String(values.preferred_contact_method??"Email")}>{["Email","Google Meet","Phone call if needed"].map((v,i)=><option value={v} key={v}>{t.methods[i]}</option>)}</select></label><label>{t.language}<select className="yy-field" name="preferred_language" defaultValue={String(values.preferred_language)}><option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option></select></label><label className="yy-consent"><input type="checkbox" required name="privacy_acknowledged" defaultChecked={values.privacy_acknowledged === "on"}/><span>{t.privacy} <Link className="yy-text-link" href={localePath(locale,"/privacy-policy")}>{locale === "ar" ? "الخصوصية" : locale === "fr" ? "Confidentialité" : "Privacy notice"}</Link></span></label></fieldset>}

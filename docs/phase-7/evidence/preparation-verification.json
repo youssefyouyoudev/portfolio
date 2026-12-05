@@ -1,0 +1,28 @@
+{
+  "records": 100,
+  "distinct_domains": 100,
+  "top_review_opportunities": 20,
+  "multilingual_message_drafts": 300,
+  "personalized_proposal_drafts": 60,
+  "with_published_email": 67,
+  "with_phone": 79,
+  "with_city_source": 77,
+  "sales_qualified": 0,
+  "outreach_sent": 0,
+  "accepted_projects": 0,
+  "verified_payments": 0,
+  "excluded_original_records": 1,
+  "current_city_unverified": 23,
+  "paddle_sandbox": {
+    "existing_products_listed": 3,
+    "non_creating_previews": [
+      "USD",
+      "EUR"
+    ],
+    "transactions_created": 0,
+    "existing_resources_modified": false,
+    "provider_checkout_lifecycle_verified": false
+  },
+  "local_browser_tests_passed": 25,
+  "private_workflow_tests_passed": 7
+}

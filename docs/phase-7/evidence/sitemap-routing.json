@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-12-05T14:32:35.426514+00:00",
+  "results": [
+    {
+      "requested": "http://youssefyouyou.com/sitemap.xml",
+      "redirects": [
+        {
+          "from": "http://youssefyouyou.com/sitemap.xml",
+          "status": 308,
+          "to": "https://www.youssefyouyou.com/sitemap.xml"
+        }
+      ],
+      "final_url": "https://www.youssefyouyou.com/sitemap.xml",
+      "status": 200,
+      "sitemap_urls": 148,
+      "all_canonical_www": true
+    },
+    {
+      "requested": "https://youssefyouyou.com/sitemap.xml",
+      "redirects": [
+        {
+          "from": "https://youssefyouyou.com/sitemap.xml",
+          "status": 308,
+          "to": "https://www.youssefyouyou.com/sitemap.xml"
+        }
+      ],
+      "final_url": "https://www.youssefyouyou.com/sitemap.xml",
+      "status": 200,
+      "sitemap_urls": 148,
+      "all_canonical_www": true
+    },
+    {
+      "requested": "https://www.youssefyouyou.com/sitemap.xml",
+      "redirects": [],
+      "final_url": "https://www.youssefyouyou.com/sitemap.xml",
+      "status": 200,
+      "sitemap_urls": 148,
+      "all_canonical_www": true
+    }
+  ]
+}
