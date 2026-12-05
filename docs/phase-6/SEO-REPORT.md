@@ -1,3 +1,5 @@
+> Current application: **6e435ea**, build **iMQoc1cfLPJ0YIGD9maes**. Independent consultancy positioning supersedes previous CV terminology. [Verified profile release](06-INDEPENDENT-CONSULTANCY-POSITIONING.md); historical revision/score checkpoints below remain historical.
+
 > Current contact application release: **683217a**, build **9yyi8YIYWpGYh_wOEr-g9**. Prior release measurements below are historical; the current Seobility recheck is awaiting the normal quota reset. See the final contact-release verification at the end.
 
 # Phase 6 SEO release — 5 December 2026
@@ -74,3 +76,8 @@ The final free Seobility recheck exhausted the normal quota. Latest verified sco
 Application **683217a**, build **9yyi8YIYWpGYh_wOEr-g9**, is deployed and pushed to main. The official profiles, owner-confirmed WhatsApp, telephone, canonical entity data, CV and localized signatures now use one contact source. Local browser regression **19/19**, PHP **2 tests / 34 assertions**, production browser **7/7**, crawl **146 pages / 143 internal destinations**, Schema.org **0 errors / 0 warnings**. Current Lighthouse performance samples: mobile **94/96/97** (median96), desktop **99/100/100** (median100); other categories100 throughout. Current release Seobility: **AWAITING VERIFICATION** (normal free quota exhausted); previous measured release c2753c2 remains90.
 
 The initial profile API500 caused by owner-only directory traversal permissions was corrected and public/origin API200 verified. A read-only PHP-worker-user deployment gate prevents recurrence; environment-file permissions remain600. Full evidence, contact verification limits, private draft locations and rollback: [official contact release report](05-OFFICIAL-PROFILES-AND-CONTACT.md). Sanitized metrics: [verification JSON](evidence/official-contact-verification.json). Earlier checkpoints above describe their own historical revisions. Existing owner-gated maintenance, R2, indexing, legal/payment and outreach requirements remain unchanged.
+
+
+## Owner clarification: independent consultancy
+
+The website advertises independent software/AI services, paying client projects and business partnerships, with no full-time job availability. Three two-page EN/FR/AR consultancy profiles replace the traditional CV; legacy routes and PDF links remain compatible. Services, collaboration models, professional experience, delivery methodology, approved languages and contact information are localized. No unverified auto-entrepreneur status, education, personal address, photograph or recruitment objective appears in the PDFs. Full implementation, live verification, actual Lighthouse measurements, checksum evidence and rollback are recorded in [the positioning report](06-INDEPENDENT-CONSULTANCY-POSITIONING.md). Existing email, CRM, branding and authentic project evidence are preserved. Current Seobility recheck remains awaiting the normal quota reset; no score invented.

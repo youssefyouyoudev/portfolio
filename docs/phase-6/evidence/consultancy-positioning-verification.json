@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-05",
+  "application_commit": "6e435eac967d5a329f2e5ecc6868f7a9ab3a4885",
+  "build_id": "iMQoc1cfLPJ0YIGD9maes",
+  "production_browser_passed": 10,
+  "crawl_http200_pages": 148,
+  "validated_internal_destinations": 146,
+  "recruitment_wording_findings": 0,
+  "schema_org": {"homepage": {"errors": 0, "warnings": 0}, "profile": {"errors": 0, "warnings": 0}},
+  "public_pdf_checksum_matches": 4,
+  "lighthouse": {
+    "home": {
+      "mobile": [
+        {
+          "performance": 97,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 93,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        }
+      ],
+      "desktop": [
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        }
+      ]
+    },
+    "profile": {
+      "mobile": [
+        {
+          "performance": 98,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        }
+      ],
+      "desktop": [
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        }
+      ]
+    }
+  },
+  "seobility_current_release": "AWAITING VERIFICATION: normal quota reset",
+  "previous_seobility": {
+    "score": 90,
+    "application": "c2753c2"
+  }
+}
