@@ -1,3 +1,5 @@
+> Current contact application release: **683217a**, build **9yyi8YIYWpGYh_wOEr-g9**. Prior release measurements below are historical; the current Seobility recheck is awaiting the normal quota reset. See the final contact-release verification at the end.
+
 # Phase 6 release and readiness status — 5 December 2026
 
 Frontend **c2753c23e254e355b8839900b50ee276ae3b6878** is pushed to GitHub main and deployed, build **ykDgXMBO6g_c0l4NfxW0Z**. Backend remains **f2c5382369bcd16c172b702f52c0abaeda563121**. The earlier synchronized 586dae5 was documentation over the f2c5382 application. This report distinguishes completed implementation from external checks and owner-gated operations; it does not certify perfection or an independently verified 9.5/10 rating.
@@ -32,3 +34,10 @@ Frontend **c2753c23e254e355b8839900b50ee276ae3b6878** is pushed to GitHub main a
 - Original encrypted recovery copy remains `C:/Users/youssef/.codex/private-mail/phase-6-recovery/`; existing local backup timer untouched.
 - Retained portfolio rollback builds: `/var/www/youssefyouyou-releases/phase6-before-30d1015.next` and `phase6-before-f2c5382.next`. Use matching source and reload only portfolio PM2; no live database migrations occurred.
 - Phase 6.1 rollback artifact: `/var/www/youssefyouyou-releases/phase61-before-c2753c2.next`, previous f2c5382 application / 586dae5 synchronized source. Actual Seobility screenshots are retained in `docs/phase-6/evidence/`; detailed raw audits remain private.
+
+
+## Official contact release verification - 5 December 2026
+
+Application **683217a**, build **9yyi8YIYWpGYh_wOEr-g9**, is deployed and pushed to main. The official profiles, owner-confirmed WhatsApp, telephone, canonical entity data, CV and localized signatures now use one contact source. Local browser regression **19/19**, PHP **2 tests / 34 assertions**, production browser **7/7**, crawl **146 pages / 143 internal destinations**, Schema.org **0 errors / 0 warnings**. Current Lighthouse performance samples: mobile **94/96/97** (median96), desktop **99/100/100** (median100); other categories100 throughout. Current release Seobility: **AWAITING VERIFICATION** (normal free quota exhausted); previous measured release c2753c2 remains90.
+
+The initial profile API500 caused by owner-only directory traversal permissions was corrected and public/origin API200 verified. A read-only PHP-worker-user deployment gate prevents recurrence; environment-file permissions remain600. Full evidence, contact verification limits, private draft locations and rollback: [official contact release report](05-OFFICIAL-PROFILES-AND-CONTACT.md). Sanitized metrics: [verification JSON](evidence/official-contact-verification.json). Earlier checkpoints above describe their own historical revisions. Existing owner-gated maintenance, R2, indexing, legal/payment and outreach requirements remain unchanged.

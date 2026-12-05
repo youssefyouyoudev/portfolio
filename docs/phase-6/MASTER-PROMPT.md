@@ -1,3 +1,5 @@
+> Current contact application release: **683217a**, build **9yyi8YIYWpGYh_wOEr-g9**. Prior release measurements below are historical; the current Seobility recheck is awaiting the normal quota reset. See the final contact-release verification at the end.
+
 # Phase 6 master mission
 
 Owner-authorized consolidation, 4 December 2026. This document is the single source of truth for remaining requirements, progress, evidence and blockers. Starting deployment: `77b23ad`. The earlier Phase 6 prompt existed in ChatGPT and was not saved locally; this consolidation follows the owner's latest instructions, not a recovered original.
@@ -84,3 +86,10 @@ Remaining evidence/gates: future permitted Seobility recomputation after quota r
 Owner's final Seobility brief was read completely. Preserve the approved H1/portrait/brand/animations/screenshots, fix legitimate image/heading/link/icon/emphasis/content issues, add useful tracking-free references/sharing, preserve forms/CRM and legacy parameter compatibility, test the existing 146-page sitemap, deploy to main and document actual scores/revisions. No mail reopening, purchases, unrelated application changes or approval-gated operations.
 
 Implemented and deployed c2753c2; checker recheck reports 90 (metadata 100, quality 94, structure 95, links 97, server 100, external 3). Original logo/source photos and backend unchanged. Meaningful headings, intentional brand/CTA repetition and lightweight sharing are preserved where checker heuristics still warn. Detailed evidence, remaining warnings and permission-based backlink plan: 04-SEOBILITY-BEFORE-AFTER.md.
+
+
+## Official contact release verification - 5 December 2026
+
+Application **683217a**, build **9yyi8YIYWpGYh_wOEr-g9**, is deployed and pushed to main. The official profiles, owner-confirmed WhatsApp, telephone, canonical entity data, CV and localized signatures now use one contact source. Local browser regression **19/19**, PHP **2 tests / 34 assertions**, production browser **7/7**, crawl **146 pages / 143 internal destinations**, Schema.org **0 errors / 0 warnings**. Current Lighthouse performance samples: mobile **94/96/97** (median96), desktop **99/100/100** (median100); other categories100 throughout. Current release Seobility: **AWAITING VERIFICATION** (normal free quota exhausted); previous measured release c2753c2 remains90.
+
+The initial profile API500 caused by owner-only directory traversal permissions was corrected and public/origin API200 verified. A read-only PHP-worker-user deployment gate prevents recurrence; environment-file permissions remain600. Full evidence, contact verification limits, private draft locations and rollback: [official contact release report](05-OFFICIAL-PROFILES-AND-CONTACT.md). Sanitized metrics: [verification JSON](evidence/official-contact-verification.json). Earlier checkpoints above describe their own historical revisions. Existing owner-gated maintenance, R2, indexing, legal/payment and outreach requirements remain unchanged.

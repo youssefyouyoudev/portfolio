@@ -52,4 +52,33 @@ Platform character limits/account eligibility must be checked in the owner's act
 
 ## Verification and release
 
-Candidate build, regression, production crawl, schema validation, Lighthouse samples and exact revisions will be recorded below after release. Latest independently verified Seobility score before this integration is **90%** on c2753c2; the normal daily quota was exhausted. Do not present the previous score as a new measurement of this release or infer a new score from local checks.
+Release evidence is recorded below. Latest independently verified Seobility score before this integration is **90%** on c2753c2; the normal daily quota was exhausted. Do not present the previous score as a new measurement of this release or infer a new score from local checks.
+
+
+## Official contact release verification - 5 December 2026
+
+Application **683217a59183614cc03fb27da0ead5be6b0f632c** is pushed to main and deployed for frontend and Laravel presentation/profile changes. Active Next build: **9yyi8YIYWpGYh_wOEr-g9**. Subsequent documentation/deployment-gate commits do not require a rebuild. Approved brand, portrait and project image assets are unchanged.
+
+- Local regression: **19/19 browser tests**; Laravel **2 tests / 34 assertions**. Production contact/consent/SSR regression: **7/7**. No customer email, WhatsApp message or commercial outreach sent by these tests.
+- Production crawl: **146 HTTP 200 pages**, one H1 and canonical per page, expected languages; **143 internal destinations** and reciprocal hreflang validated. Schema.org: **0 errors / 0 warnings**.
+- Public profile API: **200** with canonical website, telephone and official profiles. Native CV download: **404 before -> 200 after**; two pages visually inspected, clickable contacts verified. PDF SHA-256: `8d3433da83284abbedcddf425e19fd74e0bb4acce96f43847a17c5a278c233ce`.
+- Mobile Lighthouse performance samples: 94, 96, 97; median 96. Accessibility, best practices and SEO: 100/100/100 median.
+- Desktop Lighthouse performance samples: 99, 100, 100; median 100. Accessibility, best practices and SEO: 100/100/100 median.
+
+Latest independently measured Seobility remains **90/100 on c2753c2**, preceded by 63 and 80. The new contact release is **AWAITING VERIFICATION** because the normal free quota is exhausted. Lighthouse is not substituted for Seobility. No purchase, account bypass or invented overall quality rating.
+
+### Deployment permissions finding and recovery
+
+The initial public profile API check returned 500: the existing `frontend/content` directory was owner-only (700), preventing PHP from reading the new shared public contact JSON. Corrected only this directory to **710, youssef:www-data**, giving the PHP group traversal without directory listing; public JSON remains 644 and `frontend/.env.local` remains **600**. Origin and public API returned 200 after correction. No credential permissions were broadened.
+
+Before declaring future deployments healthy, verify the shared file and all three confirmation renderings as the actual PHP worker user:
+
+```sh
+sudo -n -u www-data php8.3 backend/deployment/verify-professional-contact.php
+```
+
+The gate is read-only: synthetic unsaved model, no database writes, queue dispatch or email sending. If a fresh checkout restores owner-only directory access, establish the documented narrowly scoped group traversal before this gate. Do not make environment files group/world-readable.
+
+Rollback artifact: `/var/www/youssefyouyou-releases/official-contact-before-683217a.next`; use matching previous source c373fea (previous frontend application c2753c2), retain existing chunks and reload only `youssef-frontend`. No migrations occurred. Reverting source must include the matching backend profile/signature presentation. Existing SMTP credentials, email transport, DNS and DMARC monitoring policy were not changed.
+
+Raw audit captures remain ignored under `docs/phase-6/private/official-social/`; sanitized measurements are in `evidence/official-contact-verification.json`. External bios/profile README are drafts only. Existing Search Console, legal/payment verification, R2 approval and controlled maintenance gates remain unchanged; see FINAL-STATUS.md. This release does not certify those unrelated gates complete.

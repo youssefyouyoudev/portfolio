@@ -1,0 +1,60 @@
+{
+  "application_commit": "683217a59183614cc03fb27da0ead5be6b0f632c",
+  "build_id": "9yyi8YIYWpGYh_wOEr-g9",
+  "date": "2026-12-05",
+  "browser_local_passed": 19,
+  "browser_production_passed": 7,
+  "php_tests": 2,
+  "php_assertions": 34,
+  "crawl_pages_200": 146,
+  "internal_destinations_valid": 143,
+  "schema_errors": 0,
+  "schema_warnings": 0,
+  "cv_before_status": 404,
+  "cv_after_status": 200,
+  "lighthouse": {
+    "mobile": [
+      {
+        "performance": 94,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      {
+        "performance": 96,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      }
+    ],
+    "desktop": [
+      {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      }
+    ]
+  },
+  "seobility_previous_release_score": 90,
+  "seobility_current_release": "AWAITING VERIFICATION: normal free quota exhausted",
+  "whatsapp": "owner-confirmed active and approved; no message sent"
+}

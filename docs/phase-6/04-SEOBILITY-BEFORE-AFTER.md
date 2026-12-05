@@ -1,3 +1,5 @@
+> Current contact application release: **683217a**, build **9yyi8YIYWpGYh_wOEr-g9**. Prior release measurements below are historical; the current Seobility recheck is awaiting the normal quota reset. See the final contact-release verification at the end.
+
 # Phase 6.1 — Seobility before and after
 
 ## Verified starting point — 5 December 2026
@@ -64,3 +66,10 @@ Further Seobility recomputation must wait for the normal quota reset. No 100% co
 ## External authority — separate workstream
 
 The supplied/captured checker reports one referring domain and one backlink (external factors 3%). No technical patch can truthfully manufacture authority. Prepare owner-reviewed improvements to the existing real GitHub/LinkedIn profiles, useful technical articles that link naturally to relevant demonstrations, meaningful open-source issues/PRs with attributable work, and client-approved project credits/reference links. Prioritize the authorized delivered AyaKantana case only with agreement on the exact credit placement; do not edit client sites or publish endorsements automatically. Record source/permission/date/destination and genuine relevance; no purchased links, fake accounts, directory spam, incentivized positive testimonials or fabricated contributions. These actions remain drafts until owner approval wherever external publication is involved.
+
+
+## Official contact release verification - 5 December 2026
+
+Application **683217a**, build **9yyi8YIYWpGYh_wOEr-g9**, is deployed and pushed to main. The official profiles, owner-confirmed WhatsApp, telephone, canonical entity data, CV and localized signatures now use one contact source. Local browser regression **19/19**, PHP **2 tests / 34 assertions**, production browser **7/7**, crawl **146 pages / 143 internal destinations**, Schema.org **0 errors / 0 warnings**. Current Lighthouse performance samples: mobile **94/96/97** (median96), desktop **99/100/100** (median100); other categories100 throughout. Current release Seobility: **AWAITING VERIFICATION** (normal free quota exhausted); previous measured release c2753c2 remains90.
+
+The initial profile API500 caused by owner-only directory traversal permissions was corrected and public/origin API200 verified. A read-only PHP-worker-user deployment gate prevents recurrence; environment-file permissions remain600. Full evidence, contact verification limits, private draft locations and rollback: [official contact release report](05-OFFICIAL-PROFILES-AND-CONTACT.md). Sanitized metrics: [verification JSON](evidence/official-contact-verification.json). Earlier checkpoints above describe their own historical revisions. Existing owner-gated maintenance, R2, indexing, legal/payment and outreach requirements remain unchanged.

@@ -1,3 +1,5 @@
+> Current contact application release: **683217a**, build **9yyi8YIYWpGYh_wOEr-g9**. Prior release measurements below are historical; the current Seobility recheck is awaiting the normal quota reset. See the final contact-release verification at the end.
+
 # Measurement and indexing verification
 
 **Current Phase 6.1 update:** independently verified Seobility **90%** (63 → 80 → 90), frontend c2753c2, backend unchanged f2c5382. Three-run Lighthouse medians **97/100/100/100 mobile**, **100/100/100/100 desktop**; all samples retained. Current production crawl: 146 pages / 143 internal destinations, no canonical/hreflang/H1/language findings. Schema.org zero errors/warnings. See 04-SEOBILITY-BEFORE-AFTER.md. Older checkpoint statements below are historical; their Seobility AWAITING state is superseded. Search Console and Google Rich Results access limitations remain.
@@ -15,3 +17,10 @@
 Next owner-access checks: inspect the existing Search Console property, compare canonical selection and rendered HTML for home/service/case/locale URLs, submit the canonical sitemap once if necessary, inspect coverage/exclusions, then monitor real impressions/clicks over time. Review actual Cloudflare Core Web Vitals and consented GA conversion events excluding owner QA traffic. Published customer data, legal identity and consent obligations must remain under the privacy/legal readiness review.
 
 Final application release `f2c5382`, fresh repeat at 00:50–00:51 UTC: **mobile 95/100/100/100; desktop 100/100/100/100**. Mobile LCP 2.4 s and TBT 200 ms. The initial and follow-up mobile samples span 95–96; these are individual lab runs, not a statistical field percentile. Final production crawl verifies all 146 canonical hosts as www and all 119 internal destinations without findings.
+
+
+## Official contact release verification - 5 December 2026
+
+Application **683217a**, build **9yyi8YIYWpGYh_wOEr-g9**, is deployed and pushed to main. The official profiles, owner-confirmed WhatsApp, telephone, canonical entity data, CV and localized signatures now use one contact source. Local browser regression **19/19**, PHP **2 tests / 34 assertions**, production browser **7/7**, crawl **146 pages / 143 internal destinations**, Schema.org **0 errors / 0 warnings**. Current Lighthouse performance samples: mobile **94/96/97** (median96), desktop **99/100/100** (median100); other categories100 throughout. Current release Seobility: **AWAITING VERIFICATION** (normal free quota exhausted); previous measured release c2753c2 remains90.
+
+The initial profile API500 caused by owner-only directory traversal permissions was corrected and public/origin API200 verified. A read-only PHP-worker-user deployment gate prevents recurrence; environment-file permissions remain600. Full evidence, contact verification limits, private draft locations and rollback: [official contact release report](05-OFFICIAL-PROFILES-AND-CONTACT.md). Sanitized metrics: [verification JSON](evidence/official-contact-verification.json). Earlier checkpoints above describe their own historical revisions. Existing owner-gated maintenance, R2, indexing, legal/payment and outreach requirements remain unchanged.
