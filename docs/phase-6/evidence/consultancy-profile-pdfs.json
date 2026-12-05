@@ -1,0 +1,26 @@
+[
+  {
+    "locale": "en",
+    "pages": 2,
+    "uri_links": 13,
+    "qr": "https://www.youssefyouyou.com/",
+    "bytes": 119791,
+    "sha256": "96eaf0173b52f803e4b412cf79f880a68478f42b7d6e60c8d9e3e2cb4dc7205b"
+  },
+  {
+    "locale": "fr",
+    "pages": 2,
+    "uri_links": 13,
+    "qr": "https://www.youssefyouyou.com/",
+    "bytes": 121921,
+    "sha256": "30ec83cd771b61396b2627bdafecedcb1de268605b9ed25e3a7c1569f80b3cad"
+  },
+  {
+    "locale": "ar",
+    "pages": 2,
+    "uri_links": 13,
+    "qr": "https://www.youssefyouyou.com/",
+    "bytes": 146682,
+    "sha256": "c76356c141d6f7f72fdc02587d56c82d8ff06061ff6f1a8d70bbfaf68aac7a07"
+  }
+]

@@ -228,7 +228,7 @@ const baseServicePages: ServicePage[] = [
     details: [
       "Business websites and landing pages with SEO-ready metadata and responsive layouts.",
       "Custom Laravel/React web applications for internal operations and client workflows.",
-      "Contact flows, CV/download tracking, admin tools and dashboard modules.",
+      "Contact flows, professional profile/download tracking, admin tools and dashboard modules.",
       "Deployment support with Nginx, SSL, environment configuration and production builds.",
     ],
     process: ["Clarify goals, audience and required pages.", "Plan the content structure, stack and delivery scope.", "Build responsive pages and business workflows.", "Launch with metadata, sitemap, robots and deployment checks."],

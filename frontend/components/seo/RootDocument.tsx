@@ -91,7 +91,7 @@ export function RootDocument({
             "@type": "Person",
             "@id": `${siteUrl}/#person`,
             name: professionalContact.person,
-            jobTitle: "Full-Stack Developer",
+            jobTitle: "Independent Software & AI Consultant",
             email: profile.email,
             url: siteUrl,
             address: { "@type": "PostalAddress", addressLocality: "Nador", addressCountry: "MA" },

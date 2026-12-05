@@ -1,14 +1,14 @@
 import officialContact from "@/content/professional-contact.json";
 export const profile = {
   name: officialContact.person,
-  title: "Full-Stack Developer",
+  title: "Independent Software & AI Consultant",
   heroPromise:
     "I build Laravel and React business systems: dashboards, APIs, SaaS foundations and practical workflow automation.",
   positioning:
-    "Full-Stack Laravel, React & Next.js Developer | APIs | Dashboards | SaaS | Business Automation",
+    "Independent Software & AI Consultant | Full-Stack Software Engineer | SaaS Developer | Business Automation Specialist",
   location: "Nador, Morocco",
   availability:
-    "Available for freelance, remote and business web projects in Morocco and internationally",
+    "Independent technology services for Moroccan and international businesses, agencies and long-term project partners",
   description:
     "Based in Nador and available across Morocco or remotely, I turn practical business workflows into maintainable Laravel, React and Next.js systems.",
   email: officialContact.email,

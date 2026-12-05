@@ -3,7 +3,7 @@ import contact from "../content/professional-contact.json";
 
 test("CV download remains a real PDF link without JavaScript",async({browser,baseURL})=>{
  const context=await browser.newContext({javaScriptEnabled:false,baseURL});const page=await context.newPage();await page.goto('/cv-download');
- const link=page.getByRole('link',{name:'Download PDF',exact:true});await expect(link).toHaveAttribute('href','/cv/youssef-youyou-cv.pdf');
+ const link=page.getByRole('link',{name:'Download Professional Profile (PDF)',exact:true});await expect(link).toHaveAttribute('href','/cv/youssef-youyou-professional-profile-en.pdf');
  const response=await context.request.get('/cv/youssef-youyou-cv.pdf');expect(response.status()).toBe(200);expect(response.headers()['content-type']).toContain('application/pdf');expect((await response.body()).subarray(0,4).toString()).toBe('%PDF');await context.close();
 });
 
@@ -18,7 +18,7 @@ test("official contact anchors and entity identities are available without JavaS
   const nodes=await page.locator('script[type="application/ld+json"]').evaluateAll(scripts=>scripts.flatMap(s=>{const data=JSON.parse(s.textContent??"null");return Array.isArray(data)?data:[data];}));
   for(const type of ["Person","Organization"]){const entity=nodes.find(n=>n["@type"]===type);expect(entity.sameAs).toEqual(contact.profiles.map(p=>p.url));expect(entity.telephone).toBe(contact.telephone);expect(entity["@id"]).toBe(contact.website+"#"+(type==="Person"?"person":"business"));}
  }}
- await page.goto("/cv");for(const profile of contact.profiles)await expect(page.locator(`a[data-contact-channel="${profile.id}"]`)).toBeVisible();
+ await page.goto("/cv");for(const profile of contact.profiles)await expect(page.locator(`a[data-contact-channel="${profile.id}"]`).first()).toBeVisible();
  await context.close();
 });
 

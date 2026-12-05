@@ -32,7 +32,8 @@ class ProfessionalContactTest extends TestCase
     {
         $source = json_decode(file_get_contents(base_path('../frontend/content/professional-contact.json')), true);
         $response = $this->getJson('/api/profile')->assertOk();
-        $response->assertJsonPath('email', $source['email'])
+        $response->assertJsonPath('title', 'Independent Software & AI Consultant')
+            ->assertJsonPath('email', $source['email'])
             ->assertJsonPath('telephone', $source['telephone'])
             ->assertJsonPath('website', $source['website'])
             ->assertJsonPath('whatsapp', $source['whatsapp']['url'])

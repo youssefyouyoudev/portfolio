@@ -137,7 +137,7 @@ export function Hero() {
               Démarrer mon projet <Sparkles size={17} />
             </GradientButton>
             <GradientButton href="/cv-download" variant="link" className="w-full sm:w-auto">
-              <Download size={17} /> CV
+              <Download size={17} /> Professional Profile
             </GradientButton>
             <GradientButton href="/pricing" variant="link" className="w-full sm:w-auto">
               Voir les tarifs <ArrowUpRight size={17} />

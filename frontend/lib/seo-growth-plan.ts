@@ -30,6 +30,6 @@ export const growthTasks: GrowthTask[] = [
   { title: "Publish deployment and Vite production articles", priority: "High", pageAffected: "/blog", status: "In progress", dueWeek: 5, expectedResult: "Technical authority for real production problems." },
   { title: "Publish dashboard, SaaS and API architecture articles", priority: "High", pageAffected: "/blog", status: "In progress", dueWeek: 6, expectedResult: "Better topical authority for Laravel/React business platforms." },
   { title: "Add GitHub, LinkedIn and directory backlink actions", priority: "Medium", pageAffected: "Off-site", status: "Planned", dueWeek: 6, expectedResult: "More trust signals and referral traffic." },
-  { title: "Improve CTA tracking and hiring funnel", priority: "High", pageAffected: "/work-with-me and /hire-laravel-react-developer", status: "In progress", dueWeek: 7, expectedResult: "More qualified inquiries from clients, recruiters and agencies." },
+  { title: "Improve CTA tracking and project inquiry funnel", priority: "High", pageAffected: "/work-with-me and /hire-laravel-react-developer", status: "In progress", dueWeek: 7, expectedResult: "More qualified inquiries from clients and agency partners." },
   { title: "Review Search Console queries and refresh pages", priority: "High", pageAffected: "Top indexed pages", status: "Planned", dueWeek: 8, expectedResult: "Page improvements based on real impressions and queries." },
 ];

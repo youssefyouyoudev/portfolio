@@ -232,7 +232,7 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
         <SectionTitle
           eyebrow="Real Stats"
           title="Credible proof, realistic positioning"
-          text="No exaggerated numbers. Just the practical signals recruiters and clients need: real project history, dashboard/API focus, deployment exposure and business-process experience."
+          text="No exaggerated numbers. Just the practical signals clients and business partners need: real project history, dashboard/API focus, deployment exposure and business-process experience."
         />
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {stats.map((stat, index) => (
@@ -257,7 +257,7 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
               <div className="mb-5 flex items-center justify-between gap-4">
                 <div>
                   <h3 className="text-xl font-bold text-slate-950 dark:text-white">Skill focus distribution</h3>
-                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Practical strengths based on CV/project experience.</p>
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Practical strengths based on professional project experience.</p>
                 </div>
                 <Sparkles className="hidden text-[#C69540] sm:block" />
               </div>
@@ -476,7 +476,7 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
               {[
                 ["Next.js Frontend", "SEO pages, fast UI, contact form and motion layer.", Code2],
                 ["Laravel REST API", "Resources, Form Requests, rate limits and clean endpoints.", Server],
-                ["MySQL Database", "Projects, skills, posts, messages and CV download events.", Database],
+                ["MySQL Database", "Projects, skills, posts, messages and professional profile download events.", Database],
                 ["Content Admin", "Editable portfolio content, messages, settings and dashboard widgets.", LayoutDashboard],
               ].map(([title, text, Icon], index) => {
                 const CardIcon = Icon as typeof LayoutDashboard;
@@ -499,7 +499,7 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
                 ["Projects API", "Case study content and stack data."],
                 ["Contact API", "Validated project inquiries with rate limits."],
                 ["Content Dashboard", "Editable portfolio content and message review workflow."],
-                ["CV Download Tracking", "Download events prepared for admin reporting."],
+                ["Profile Download Tracking", "Download events prepared for admin reporting."],
               ].map(([title, text]) => (
                 <div
                   key={title}
@@ -665,8 +665,8 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
               <Link href="/blog" className="hover:text-[#024B33] dark:hover:text-emerald-200">Blog/Technical Notes</Link>
               <a href="/contact" className="hover:text-[#024B33] dark:hover:text-emerald-200">Contact</a>
               <a href="/work-with-me" className="hover:text-[#024B33] dark:hover:text-emerald-200">Work With Me</a>
-              <a href="/hire-laravel-react-developer" className="hover:text-[#024B33] dark:hover:text-emerald-200">Hire Me</a>
-              <a href="/cv" className="hover:text-[#024B33] dark:hover:text-emerald-200">CV</a>
+              <a href="/hire-laravel-react-developer" className="hover:text-[#024B33] dark:hover:text-emerald-200">Start a Project</a>
+              <a href="/cv" className="hover:text-[#024B33] dark:hover:text-emerald-200">Professional Profile</a>
               <a href="/nador-full-stack-developer" className="hover:text-[#024B33] dark:hover:text-emerald-200">Full-Stack Developer in Nador</a>
               <a href="/morocco-full-stack-developer" className="hover:text-[#024B33] dark:hover:text-emerald-200">Full-Stack Developer Morocco</a>
               <a href={profile.github} className="hover:text-[#024B33] dark:hover:text-emerald-200">GitHub</a>
@@ -688,8 +688,8 @@ export default function PortfolioShell({ content }: PortfolioShellProps) {
           <div>
             <h3 className="font-bold text-slate-950 dark:text-white">Actions</h3>
             <div className="mt-4 grid gap-3 text-sm text-slate-600 dark:text-slate-400">
-              <a href="/cv-download" className="inline-flex items-center gap-2 hover:text-[#024B33] dark:hover:text-emerald-200"><Download size={15} /> Download CV</a>
-              <a href="/hire-laravel-react-developer" className="inline-flex items-center gap-2 hover:text-[#024B33] dark:hover:text-emerald-200"><BadgeCheck size={15} /> Hire Me</a>
+              <a href="/cv-download" className="inline-flex items-center gap-2 hover:text-[#024B33] dark:hover:text-emerald-200"><Download size={15} /> Download Professional Profile</a>
+              <a href="/hire-laravel-react-developer" className="inline-flex items-center gap-2 hover:text-[#024B33] dark:hover:text-emerald-200"><BadgeCheck size={15} /> Start a Project</a>
               <a href="#contact" className="inline-flex items-center gap-2 hover:text-[#024B33] dark:hover:text-emerald-200"><Send size={15} /> Contact</a>
               <a href="#" className="hover:text-[#024B33] dark:hover:text-emerald-200">Back to top</a>
             </div>

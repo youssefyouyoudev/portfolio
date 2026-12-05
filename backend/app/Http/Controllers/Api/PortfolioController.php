@@ -37,10 +37,10 @@ class PortfolioController extends Controller
     {
         return response()->json(array_merge([
             'name' => 'Youssef Youyou',
-            'title' => 'Full-Stack Web Developer',
-            'positioning' => 'Full-Stack Developer from Nador, Morocco | Laravel, React & Next.js Developer | SaaS, Dashboard & Business Automation Developer',
+            'title' => 'Independent Software & AI Consultant',
+            'positioning' => 'Independent Software & AI Consultant | Full-Stack Software Engineer | SaaS Developer | Business Automation Specialist',
             'location' => 'Nador, Morocco',
-            'availability' => 'Available for freelance, remote and business web projects in Morocco and internationally.',
+            'availability' => 'Independent technology services for Moroccan and international businesses, agency subcontracting and long-term technical partnerships.',
             'summary' => 'I build production-ready Laravel APIs, React/Next.js interfaces, SaaS platforms, admin dashboards, business automation tools, and SEO-friendly websites for businesses in Morocco and worldwide.',
         ], ProfessionalContact::profileFields()));
     }

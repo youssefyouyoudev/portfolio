@@ -161,7 +161,7 @@ export async function getHomeContent() {
   const apiBlogPosts = collection(blogPayload).map(normalizeBlogPost);
 
   return {
-    profile: {...fallbackProfile,...profile,email:professionalContact.email,website:professionalContact.website,telephone:professionalContact.telephone,github:professionalContact.profiles.find(p=>p.id==="github")!.url,linkedin:professionalContact.profiles.find(p=>p.id==="linkedin")!.url},
+    profile: {...fallbackProfile,...profile,title:fallbackProfile.title,positioning:fallbackProfile.positioning,availability:fallbackProfile.availability,email:professionalContact.email,website:professionalContact.website,telephone:professionalContact.telephone,github:professionalContact.profiles.find(p=>p.id==="github")!.url,linkedin:professionalContact.profiles.find(p=>p.id==="linkedin")!.url},
     projects: apiProjects.length ? apiProjects : getDisplayProjects(fallbackProjects),
     services: apiServices.length ? apiServices : fallbackServices,
     skills: normalizeSkills(skillsPayload) ?? fallbackSkills,

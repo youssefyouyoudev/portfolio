@@ -34,7 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/services/developpement-saas-nador`, lastModified: contentLastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/hire-laravel-react-developer`, lastModified: contentLastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteUrl}/local-web-developer-morocco`, lastModified: contentLastModified, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${siteUrl}/cv`, lastModified: contentLastModified, changeFrequency: "monthly", priority: 0.6 },
+    ...(["en","fr","ar"] as const).map(locale=>({url:`${siteUrl}${localePath(locale,"/cv")}`,lastModified:contentLastModified,changeFrequency:"monthly" as const,priority:0.6,alternates:{languages:{en:`${siteUrl}/cv`,fr:`${siteUrl}/fr/cv`,ar:`${siteUrl}/ar/cv`}}})),
   ];
 
   const pages: MetadataRoute.Sitemap = [
