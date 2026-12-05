@@ -1,6 +1,8 @@
 # Youssef Youyou Portfolio
 
-Production-minded full-stack portfolio for `youssefyouyou.com`.
+Production-minded full-stack portfolio for [YoussefYouyou — Software & AI Consultancy](https://www.youssefyouyou.com/).
+
+Professional contact and profile details are maintained in `frontend/content/professional-contact.json` and used by the website, public profile API and document generators.
 
 - `backend`: Laravel API CMS, MySQL schema, Sanctum admin auth, Resources, Form Requests, seed data, media uploads, contact messages and CV download tracking.
 - `frontend`: Next.js 16, TypeScript, Tailwind CSS 4, Framer Motion, SEO routes, responsive portfolio UI and a hidden `/admin` CMS dashboard.

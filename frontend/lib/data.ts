@@ -1,5 +1,6 @@
+import officialContact from "@/content/professional-contact.json";
 export const profile = {
-  name: "Youssef Youyou",
+  name: officialContact.person,
   title: "Full-Stack Developer",
   heroPromise:
     "I build Laravel and React business systems: dashboards, APIs, SaaS foundations and practical workflow automation.",
@@ -10,10 +11,11 @@ export const profile = {
     "Available for freelance, remote and business web projects in Morocco and internationally",
   description:
     "Based in Nador and available across Morocco or remotely, I turn practical business workflows into maintainable Laravel, React and Next.js systems.",
-  email: "contact@youssefyouyou.com",
-  website: "https://www.youssefyouyou.com",
-  github: "https://github.com/youssefyouyoudev",
-  linkedin: "https://linkedin.com/in/youssefyouyoudev",
+  email: officialContact.email,
+  website: officialContact.website.replace(/\/$/, ""),
+  telephone: officialContact.telephone,
+  github: officialContact.profiles.find(p=>p.id==="github")!.url,
+  linkedin: officialContact.profiles.find(p=>p.id==="linkedin")!.url,
 };
 
 export const stackBadges = ["Laravel", "React", "Next.js", "MySQL", "APIs", "Nginx", "SEO"];

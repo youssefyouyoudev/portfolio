@@ -117,3 +117,9 @@ body::before,body::after { display:none; }
 .yy-site[lang=ar] .yy-problem-label { font-family:inherit; letter-spacing:0; }
 .yy-profile-links,.yy-share-links { display:flex; flex-wrap:wrap; gap:16px; align-items:center; font-size:13px; }
 .yy-profile-links a,.yy-share-links a { color:var(--yy-primary); text-decoration:underline; text-underline-offset:3px; }
+
+.yy-contact-channels { display:flex; flex-wrap:wrap; gap:10px 18px; padding-block:18px; font-size:13px; line-height:1.5; }
+.yy-contact-channels a { display:inline-flex; align-items:center; gap:7px; min-height:32px; color:var(--yy-primary); text-decoration:underline; text-underline-offset:3px; }
+.yy-contact-channels svg { flex-shrink:0; }
+.yy-footer-top { padding-bottom:10px; }
+@media(max-width:760px) { .yy-mobile-links { max-height:calc(100dvh - 90px); overflow-y:auto; }.yy-contact-channels { gap:8px 14px; }.yy-contact-channels a { overflow-wrap:anywhere; } }

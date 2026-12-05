@@ -3,17 +3,23 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { analyticsEvents, trackEvent, configureGoogleAnalytics, analyticsLocationAllowed } from "@/lib/analytics";
+import {professionalContact} from "@/lib/professional-contact";
 
 function eventForLink(link: HTMLAnchorElement) {
+  const channel=link.dataset.contactChannel;
+  if(channel&&["email","telephone","whatsapp","linkedin","github","instagram","tiktok"].includes(channel))return channel==="telephone"?"telephone_clicked":`${channel}_clicked`;
+  const official=professionalContact.profiles.find(profile=>link.href.replace(/\/$/,"")===profile.url.replace(/\/$/,""));
+  if(official)return `${official.id}_clicked`;
   const href = link.getAttribute("href") ?? "";
   const label = (link.textContent ?? "").trim().toLowerCase();
 
   if (/wa\.me|whatsapp/i.test(href) || label.includes("whatsapp")) return analyticsEvents.whatsappClick;
   if (href.startsWith("mailto:")) return analyticsEvents.emailClick;
+  if (href.startsWith("tel:")) return "telephone_clicked";
   if (/\/cv-download|\.pdf(?:$|\?)/i.test(href) || label.includes("download cv")) return analyticsEvents.cvDownload;
   if (/\/projects(?:\/|$)|#projects/.test(href)) return analyticsEvents.projectClick;
   if (/\/free-website-audit(?:$|\?)/.test(href)) return "website_review_clicked";
-  if (/\/hire-|\/work-with-me|\/start-project(?:$|\?)|#contact|\/contact(?:$|\?)/.test(href)) return analyticsEvents.hireCtaClick;
+  if (/\/hire-|\/work-with-me|\/start-project(?:\/|$|\?)|#contact|\/contact(?:$|\?)/.test(href)) return analyticsEvents.hireCtaClick;
   if (/calendly|calendar|booking|book-a-call/i.test(href + label)) return analyticsEvents.bookingCallClick;
   return null;
 }
@@ -49,7 +55,7 @@ export function AnalyticsEvents() {
 
       trackEvent(eventName, {
         // Never transmit mailto addresses, query strings or free-form text.
-        destination: link.protocol === "mailto:" ? "email" : /wa\.me|whatsapp/i.test(link.href) ? "whatsapp" : link.origin!==window.location.origin ? "external" : new URL(link.href).pathname,
+        destination: link.protocol === "mailto:" ? "email" : link.protocol === "tel:" ? "telephone" : /wa\.me|whatsapp/i.test(link.href) ? "whatsapp" : link.origin!==window.location.origin ? "external" : new URL(link.href).pathname,
       });
     };
 

@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { profile } from "@/lib/data";
 import { siteUrl } from "@/lib/site";
+import {professionalContact,officialSameAs} from "@/lib/professional-contact";
 import "@/app/globals.css";
 import "@/app/consultancy.css";
 
@@ -89,12 +90,13 @@ export function RootDocument({
             "@context": "https://schema.org",
             "@type": "Person",
             "@id": `${siteUrl}/#person`,
-            name: "Youssef Youyou",
+            name: professionalContact.person,
             jobTitle: "Full-Stack Developer",
             email: profile.email,
             url: siteUrl,
             address: { "@type": "PostalAddress", addressLocality: "Nador", addressCountry: "MA" },
-            sameAs: [profile.github, profile.linkedin].filter(Boolean),
+            telephone: professionalContact.telephone,
+            sameAs: officialSameAs,
             knowsLanguage: ["English", "French", "Arabic"],
             knowsAbout: ["Laravel development", "React development", "Next.js development", "SaaS development", "Admin dashboard development", "Business automation", "Business website development", "API development", "Server deployment and technical SEO"],
           },
@@ -102,16 +104,17 @@ export function RootDocument({
             "@context": "https://schema.org",
             "@type": "Organization",
             "@id": `${siteUrl}/#business`,
-            name: "YoussefYouyou Software Consultancy",
+            name: `${professionalContact.brand} Software Consultancy`,
             url: siteUrl,
             logo: `${siteUrl}/brand/yy-email-mark.png`,
             image: `${siteUrl}/brand/founder.webp`,
             email: profile.email,
             description: "Independent software and AI consultancy based in Nador, Morocco, working with Moroccan and international clients.",
-            contactPoint: { "@type": "ContactPoint", contactType: "Project inquiries", email: profile.email, availableLanguage: ["en", "fr", "ar"] },
+            telephone: professionalContact.telephone,
+            contactPoint: { "@type": "ContactPoint", contactType: "Project inquiries", email: profile.email, telephone:professionalContact.telephone, availableLanguage: ["en", "fr", "ar"] },
             founder: { "@id": `${siteUrl}/#person` },
             areaServed: ["Morocco", "Nador", "Marrakech", "Casablanca", "Rabat", "Tangier", "Oujda", "Fez", "Agadir"],
-            sameAs: [profile.github, profile.linkedin].filter(Boolean),
+            sameAs: officialSameAs,
           },
           {
             "@context": "https://schema.org",

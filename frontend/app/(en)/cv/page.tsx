@@ -1,13 +1,14 @@
+import {ContactChannels} from "@/components/consultancy/ContactChannels";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Download, GitBranch, Network } from "lucide-react";
+import { ArrowLeft, ArrowRight, Download } from "lucide-react";
 import { profile, projects, skills, experiences } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "CV | Youssef Youyou Laravel, React & Next.js Developer",
-  description: "CV summary for Youssef Youyou, a Senior Full-Stack Web Developer from Nador, Morocco focused on Laravel, React, Next.js, dashboards, SaaS and automation.",
+  description: "CV summary for Youssef Youyou, a Full-Stack Web Developer from Nador, Morocco focused on Laravel, React, Next.js, dashboards, SaaS and automation.",
   alternates: { canonical: "/cv" },
-  openGraph: { title: "CV | Youssef Youyou", description: "Senior Full-Stack Web Developer from Nador, Morocco.", url: "/cv", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Youssef Youyou CV page" }] },
+  openGraph: { title: "CV | Youssef Youyou", description: "Full-Stack Web Developer from Nador, Morocco.", url: "/cv", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Youssef Youyou CV page" }] },
   twitter: { card: "summary_large_image", title: "CV | Youssef Youyou", description: "Laravel, React and Next.js full-stack developer CV." },
 };
 
@@ -26,16 +27,11 @@ export default function CvPage() {
           <p className="mt-4 text-2xl font-bold text-emerald-700 dark:text-emerald-200">{profile.title} from {profile.location}</p>
           <p className="mt-6 max-w-4xl text-lg leading-8 text-slate-700 dark:text-slate-300">{profile.description}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/cv-download" className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-300 px-5 py-3 text-sm font-black text-white shadow-lg shadow-emerald-500/20">
+            <Link href="/cv-download" className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-300 px-5 py-3 text-sm font-black text-slate-950 shadow-lg shadow-emerald-500/20">
               <Download size={17} /> Download CV
             </Link>
-            <a href={profile.github} className="inline-flex items-center justify-center gap-2 rounded-full border border-emerald-200/80 bg-white/75 px-5 py-3 text-sm font-bold text-slate-800 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-100">
-              <GitBranch size={17} /> GitHub
-            </a>
-            <a href={profile.linkedin} className="inline-flex items-center justify-center gap-2 rounded-full border border-emerald-200/80 bg-white/75 px-5 py-3 text-sm font-bold text-slate-800 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-100">
-              <Network size={17} /> LinkedIn
-            </a>
           </div>
+          <ContactChannels/>
         </section>
 
         <section className="mt-8 grid gap-6 lg:grid-cols-2">

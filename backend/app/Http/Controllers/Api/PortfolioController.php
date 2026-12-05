@@ -26,6 +26,7 @@ use App\Models\Setting;
 use App\Models\Skill;
 use App\Models\Stat;
 use App\Models\Testimonial;
+use App\Support\ProfessionalContact;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -34,18 +35,14 @@ class PortfolioController extends Controller
 {
     public function profile(): JsonResponse
     {
-        return response()->json([
+        return response()->json(array_merge([
             'name' => 'Youssef Youyou',
             'title' => 'Full-Stack Web Developer',
             'positioning' => 'Full-Stack Developer from Nador, Morocco | Laravel, React & Next.js Developer | SaaS, Dashboard & Business Automation Developer',
             'location' => 'Nador, Morocco',
             'availability' => 'Available for freelance, remote and business web projects in Morocco and internationally.',
-            'email' => 'contact@youssefyouyou.com',
-            'website' => 'https://youssefyouyou.com',
-            'github' => 'https://github.com/youssefyouyoudev',
-            'linkedin' => 'https://linkedin.com/in/youssefyouyoudev',
             'summary' => 'I build production-ready Laravel APIs, React/Next.js interfaces, SaaS platforms, admin dashboards, business automation tools, and SEO-friendly websites for businesses in Morocco and worldwide.',
-        ]);
+        ], ProfessionalContact::profileFields()));
     }
 
     public function settings(): JsonResponse

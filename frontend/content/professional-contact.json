@@ -1,0 +1,24 @@
+{
+  "brand": "YoussefYouyou",
+  "person": "Youssef Youyou",
+  "website": "https://www.youssefyouyou.com/",
+  "email": "contact@youssefyouyou.com",
+  "telephone": "+212610090070",
+  "telephoneDisplay": "+212 610 090 070",
+  "profiles": [
+    { "id": "linkedin", "name": "LinkedIn", "url": "https://www.linkedin.com/in/youssefyouyoudev/" },
+    { "id": "instagram", "name": "Instagram", "url": "https://www.instagram.com/youssefyouyou.dev" },
+    { "id": "github", "name": "GitHub", "url": "https://github.com/youssefyouyoudev" },
+    { "id": "tiktok", "name": "TikTok", "url": "https://www.tiktok.com/@youssefyouyou.dev" }
+  ],
+  "whatsapp": {
+    "enabled": true,
+    "url": "https://wa.me/212610090070",
+    "verification": "Owner confirmed active and approved for business inquiries on 2026-12-05; public click-to-chat resolves the correct number. No test message was sent.",
+    "messages": {
+      "en": "Hello Youssef, I would like to discuss a software or website project for my business.",
+      "fr": "Bonjour Youssef, je souhaite discuter d’un projet de logiciel ou de site web pour mon entreprise.",
+      "ar": "مرحبًا يوسف، أود مناقشة مشروع برنامج أو موقع إلكتروني لأعمالي."
+    }
+  }
+}

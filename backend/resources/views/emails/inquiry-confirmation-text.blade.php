@@ -10,8 +10,7 @@
 
 {{ $copy['reply'] }}
 
-Youssef
-{{ $contact }}
+@include('emails.professional-signature-text')
 {{ $site.$localePrefix }}
 
 {{ $copy['privacy'] }}

@@ -1,4 +1,5 @@
 import {test,expect} from "@playwright/test";
+import contact from "../content/professional-contact.json";
 test("homepage retains its message with semantic decoration and a real Apple icon",async({page,request})=>{
  await page.goto("/");await expect(page.locator("h1")).toHaveText("Software that moves your business forward.");
  expect(await page.locator("h1").count()).toBe(1);
@@ -14,7 +15,7 @@ test("homepage retains its message with semantic decoration and a real Apple ico
  }
  for(const image of await page.locator("img").all()){expect(await image.getAttribute("alt")).not.toBeNull();expect(await image.getAttribute("alt")).not.toBe("");}
  const icon=page.locator('head link[rel="apple-touch-icon"]');await expect(icon).toHaveAttribute("sizes","180x180");const response=await request.get((await icon.getAttribute("href"))!);expect(response.status()).toBe(200);expect(response.headers()["content-type"]).toContain("image/png");const png=await response.body();expect(png.readUInt32BE(16)).toBe(180);expect(png.readUInt32BE(20)).toBe(180);
- const links=await page.locator('a[href*="?"]').evaluateAll(nodes=>nodes.map(n=>(n as HTMLAnchorElement).getAttribute("href")));expect(links.every(h=>h?.startsWith("mailto:")||h?.startsWith("https://www.linkedin.com/"))).toBeTruthy();
+ const links=await page.locator('a[href*="?"]').evaluateAll(nodes=>nodes.map(n=>(n as HTMLAnchorElement).getAttribute("href")));expect(links.every(h=>h?.startsWith("mailto:")||h?.startsWith("https://www.linkedin.com/")||h?.startsWith(contact.whatsapp.url+"?text="))).toBeTruthy();
 });
 test("clean inquiry states preserve service/currency and old query URLs remain compatible",async({page})=>{
  for(const prefix of ["","/fr","/ar"]){
