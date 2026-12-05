@@ -1,0 +1,31 @@
+# Phase 6 release and readiness status — 5 December 2026
+
+Application **f2c5382369bcd16c172b702f52c0abaeda563121** is pushed to GitHub main and deployed. This report distinguishes completed implementation from external checks and owner-gated operations; it does not certify perfection or an independently verified 9.5/10 rating.
+
+## Completed and verified
+
+- Fixed no-JavaScript rendering: homepage 14 → 799 visible words, 0 → 51 visible links; preserved approved images, branding, animation and existing functionality.
+- Production crawl: 146 successful sitemap pages, correct language/direction, one visible H1/canonical each, all canonical hosts www; 119 internal destinations and reciprocal hreflang pass.
+- Build/TypeScript pass; 12 broader regression tests plus two new Phase 6 browser checks pass. All 13 operational Python tests pass locally and on server. No public image asset changed.
+- Final Lighthouse: mobile 95/100/100/100, desktop 100/100/100/100. External Schema.org: zero errors/warnings. See SEO-REPORT.md and MEASUREMENT-AND-INDEXING.md.
+- Existing Cloudflare RUM configuration and production beacon verified; consent/PII protections tested. No field traffic, conversion or revenue claim fabricated.
+- Ubuntu read-only audit and maintenance/recovery plan prepared; acceptance runner tested. Existing mail monitor false-positive corrected, healthy with zero Laravel jobs/failed jobs. Accepted email infrastructure and DMARC p=none preserved.
+- R2 account activation requirement confirmed; costed EU/private proposal, approval-gated AES-256 replication code, disabled timer/alert templates, integrity tests and actual 14-file dry run prepared. No R2 activation, credentials or transfer.
+- Private owner-only commercial folder contains 24 branded EN/FR/AR HTML drafts and unverified legal/payment config. MAD/EUR/USD, output privacy, input escaping, draft-only safeguards and three-language layout tested. Existing acquisition research and authentic permission workflows prepared without outreach.
+
+## Explicit remaining blockers
+
+1. **Seobility external score:** quota exhausted, new score AWAITING VERIFICATION; owner authorized deferral. Google Rich Results requires login; Search Console ownership/indexing not verified from this session.
+2. **R2:** owner approval for activation/billing terms, EU bucket, storage budget and transfer; applicable CNDP review; bucket-scoped credentials; actual encrypted upload/readback and isolated off-site restoration. Code/templates are prepared, not a verified live backup service.
+3. **Ubuntu:** no approved reboot or disruptive update. Physical/independent recovery, firmware power recovery and date/window approval remain required. Existing exceptions: TeleNador/blog DNS, RifiTV queue exit-1 loop and legacy blog/invoix Certbot renewals. Expanded runner: 28/31 checks pass; no false all-green claim.
+4. **Commercial:** registration validation, CDI compatibility review, verified tax/invoicing details and owner-controlled payment account remain unconfirmed. Drafts cannot be issued or signed; professional legal/accounting review required. CRM payment workflow is prepared as a private review ledger, not a deployed accounting/payment processor.
+5. **Acquisition:** 100 existing research records are not 100 qualified opportunities. Concrete recipients/messages/channels require owner approval before external outreach. No sale or payment is claimed. Student Transportation source remains unavailable; no invented case-study evidence.
+
+## Evidence and recovery locations
+
+- Public sanitized findings: SEO-REPORT.md, MEASUREMENT-AND-INDEXING.md, UBUNTU-MAINTENANCE-PLAN.md, R2-BACKUP-PROPOSAL.md, LEGAL-PAYMENT-READINESS.md, ACQUISITION-AND-TESTIMONIAL-WORKFLOW.md.
+- Ignored raw browser/crawl/Lighthouse/validator captures: `docs/phase-6/private/` on the owner PC.
+- Protected server audit/acceptance captures: `/home/youssef/portfolio-phase6-private/`.
+- Owner-only draft/config previews: `C:/Users/youssef/.codex/private-commercial/phase-6/`. No private customer/bank/identity information committed.
+- Original encrypted recovery copy remains `C:/Users/youssef/.codex/private-mail/phase-6-recovery/`; existing local backup timer untouched.
+- Retained portfolio rollback builds: `/var/www/youssefyouyou-releases/phase6-before-30d1015.next` and `phase6-before-f2c5382.next`. Use matching source and reload only portfolio PM2; no live database migrations occurred.

@@ -41,3 +41,13 @@ Production commit, deployment and public after-checks are recorded below when co
 Fresh production Lighthouse: mobile **96/100/100/100**, desktop **100/100/100/100** (performance/accessibility/best practices/SEO). Schema.org validator reports **0 errors, 0 warnings**. Google Rich Results Test requires login and did not complete. Search Console remains unverified. See MEASUREMENT-AND-INDEXING.md.
 
 Follow-up host validation found eight canonical references to the redirecting apex, despite correct paths. Shared canonical base normalization now enforces www for this domain, and expanded browser tests cover dynamic inquiries and legacy cases. This follow-up requires its own rebuilt production artifact; it must not be described as deployed until verified below.
+
+## Verified follow-up release
+
+**`f2c5382369bcd16c172b702f52c0abaeda563121`** pushed to main and deployed from a verified bundle after an isolated server build and canonical checks on port 3137. Public after-crawl: **146 HTTP-200 pages, 146 www canonicals, correct languages, one visible H1 per page**. All **119 internal destinations** pass; reciprocal hreflang validation has zero findings. Expanded Phase 6 production browser suite: **2 passed**. Frontend/API origin checks both 200. No approved public image asset changed (`git diff 77b23ad..HEAD -- frontend/public` empty).
+
+Retained rollback artifacts: `/var/www/youssefyouyou-releases/phase6-before-30d1015.next` (pre-Phase6) and `/var/www/youssefyouyou-releases/phase6-before-f2c5382.next` (initial SEO release), with corresponding source commits. Preserve old chunks across activation for already-open browsers. No database migration or email credential change in these releases.
+
+Narrow monitoring follow-up: an untouched future-scheduled DMARC report was incorrectly classified by age alone. The fix exempts only system reports awaiting their first future attempt; customer messages, failed retries and overdue reports still alert. **13 Python tests pass locally and on the server**, prepared R2 unit templates pass `systemd-analyze verify`, monitor returns healthy with zero Laravel jobs/failed jobs. R2 templates remain uninstalled/disabled; no transfer occurred.
+
+Final-release Lighthouse repeat: mobile **95/100/100/100**, desktop **100/100/100/100**. Initial mobile sample was 96; no perfect performance/overall rating is claimed. Full before-and-after external Seobility score remains **63 owner-reported → AWAITING VERIFICATION**, as explicitly authorized during quota exhaustion.

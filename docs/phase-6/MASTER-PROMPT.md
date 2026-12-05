@@ -68,13 +68,13 @@ Actual before/after Seobility capture; authenticated Search Console access if un
 
 | Workstream | Evidence/status |
 |---|---|
-| SEO / SSR | Initial fix `30d1015` pushed to main and deployed. Production no-JS 799 homepage words / 51 links; 146 sitemap pages. Follow-up www canonical normalization prepared and tested. SEO-REPORT.md records release evidence. |
+| SEO / SSR | Initial fix `30d1015` and follow-up `f2c5382` pushed to main and deployed. Production no-JS 799 homepage words / 51 links; 146 sitemap pages / www canonicals and 119 internal destinations verified. SEO-REPORT.md records release evidence. |
 | External checks | Seobility AWAITING VERIFICATION; Schema.org 0 errors/0 warnings; Google Rich Results requires login; Search Console authenticated access unavailable. |
-| Performance / analytics | Production LH mobile 96/100/100/100, desktop 100/100/100/100. Consent regression tests pass; existing Cloudflare RUM site enabled and beacon confirmed. No invented field or conversion metrics. |
+| Performance / analytics | Production LH mobile 95–96/100/100/100 across two release samples, desktop 100/100/100/100. Consent regression tests pass; existing Cloudflare RUM site enabled and beacon confirmed. No invented field or conversion metrics. |
 | Maintenance | Actual read-only audit and tested acceptance runner prepared; no updates/reboot. RifiTV failing worker, TeleNador DNS and legacy Certbot exceptions documented; independent recovery/maintenance approval still required. |
 | Off-site backup | R2 API reports activation required. Proposal and approval-gated encryption/replication code + disabled unit templates prepared; dry run verifies 14 files. No credentials, billing, bucket or transfer created. |
 | DMARC / email | Accepted infrastructure preserved, p=none retained. Narrow monitor false-positive fix tested for untouched future-scheduled DMARC reports; no customer retry suppressed or credentials changed. |
 | Legal / payment | Official-source readiness review and owner checklist prepared; registration/payment verification pending. 24 private branded EN/FR/AR HTML drafts generated; MAD/EUR/USD and privacy/escaping guards tested. Nothing issued or signed. |
 | Acquisition / proof | Existing 100 research records reused honestly as unqualified research; owner-reviewed outreach, discovery, payment verification and testimonial permission workflows prepared. No outreach or fabricated sale. |
 
-Remaining mandatory evidence/gates: final follow-up deployment/public canonical check; independent Seobility after quota reset; authenticated GSC/Google test access; R2 activation/budget/transfer approval and actual isolated off-site restoration; owner recovery-console/window approval; real legal/payment facts and document review. No overall 9.5+/10 or commercial-readiness completion claim is justified while these remain unresolved.
+Remaining mandatory evidence/gates: independent Seobility after quota reset; authenticated GSC/Google test access; R2 activation/budget/transfer approval and actual isolated off-site restoration; owner recovery-console/window approval and existing maintenance exceptions; real legal/payment facts and document review. No overall 9.5+/10 or commercial-readiness completion claim is justified while these remain unresolved.

@@ -20,6 +20,8 @@ Two audit failures: (1) mail-health falsely flagged an untouched future-schedule
 
 Read-only baseline acceptance runner executed 27 checks and correctly returned nonzero: **telenador.ma does not resolve from the server**, and **rifitv-queue is repeatedly exiting with status 1** (610,714 accumulated restarts, Restart=always). This is not a harmless clean worker recycle. No RifiTV application/configuration or DNS was changed. Treat these as pre-existing service exceptions requiring investigation before any reboot acceptance. The runner was expanded to include additional discovered API/blog/FreeOpenAI hosts; their final baseline must be reviewed too. Physical-console and firmware power recovery remain untested.
 
+Expanded runner actually executed **31 checks: 28 passed, 3 exceptions** — TeleNador DNS, blog.youssefyouyou.com DNS and the failing RifiTV worker. Portfolio/ERPlus and the other tested HTTPS hosts, portfolio API, database ping, Nginx configuration, mail TLS and required remaining services passed. These are read-only baseline checks, not an actual reboot or fresh email receipt test. Certbot legacy renewals remain separately documented failures. Unit-template verification and 13 Python tests passed on the production host; no R2 timer installed or enabled.
+
 ## Recovery gate
 
 Tailscale SSH currently works. LAN address was observed, but independent LAN login, physical attendance, BIOS/UEFI power-on-after-loss and a hardware/hypervisor console are **UNVERIFIED**. Tailscale and Cloudflare Tunnel depend on this server and are not independent recovery consoles. Owner must confirm physical/recovery-console availability and firmware settings before approving reboot. Keep an SSH session open, but do not rely on it surviving reboot.
