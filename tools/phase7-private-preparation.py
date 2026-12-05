@@ -38,7 +38,9 @@ Aucun transfert avant validation séparée des instructions. Capture d’écran,
 وثائق التحويل الدولي وإثبات إرجاع العائدات وسعر الصرف: [تأكيد البنك مطلوب]
 لا تحويل قبل التحقق والموافقة المنفصلة على التعليمات. لقطة شاشة أو إعادة توجيه أو إيصال مسودة لا تثبت استلام مبلغ فعلي.
 '''}
-for locale,text in bank.items():(base/f'bank-instructions-{locale}.txt').write_text(text,encoding='utf-8')
+for locale,text in bank.items():
+ target=base/f'bank-instructions-{locale}.txt'
+ if not target.exists():target.write_text(text,encoding='utf-8')
 s=importlib.util.spec_from_file_location('commercial_drafts',root/'tools/commercial-drafts.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
 draft_dir=base/'document-drafts'
 if not draft_dir.exists():m.generate({'customer':'[OWNER TO VERIFY]','project':'Phase7 project-specific review','scope':'Deliverables, exclusions, acceptance, milestones, support and capacity must be confirmed against the selected package. DRAFT ONLY.','currency':'MAD','proposed_amount':'0'},draft_dir)

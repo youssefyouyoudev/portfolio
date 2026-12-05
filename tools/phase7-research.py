@@ -9,6 +9,7 @@ def public_page(url):
  with urllib.request.urlopen(req,timeout=18) as r:
   data=r.read(1500000);return r.status,r.geturl(),data
 def research(row,out):
+ if not re.fullmatch(r'[A-Za-z0-9_-]{1,64}',row['id']):raise ValueError('Safe research identifier required')
  result=dict(row);result['rechecked_at']=datetime.datetime.now(datetime.timezone.utc).isoformat();result['pages']=[]
  emails={};phones={};cities=[];texts=[]
  urls=list(dict.fromkeys([row['evidence_url'],row['contact_channel']]))[:2]

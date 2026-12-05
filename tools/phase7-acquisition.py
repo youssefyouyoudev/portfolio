@@ -1,10 +1,11 @@
 """Turn verified public research into private, unsent opportunity/proposal preparation."""
-import argparse,datetime,html,json,pathlib,sqlite3,urllib.parse,uuid
+import argparse,datetime,html,json,pathlib,sqlite3,urllib.parse,uuid,re
 REPO=pathlib.Path(__file__).resolve().parents[1]
 def prepare(folder):
  folder=folder.resolve()
  if folder==REPO or REPO in folder.parents:raise ValueError('Private acquisition output must remain outside Git')
  rows=json.loads((folder/'prospects-rechecked.json').read_text(encoding='utf-8'))
+ if any(not re.fullmatch(r'[A-Za-z0-9_-]{1,64}',r['id']) for r in rows):raise ValueError('Safe research identifiers required')
  for r in rows:
   if r['id']=='YY4-004':r.update(industry='Travel / excursions',hypothesis='Explore excursion inquiry assignment and follow-up; existing tools and pain are unconfirmed.',scope='One excursion inquiry/status workflow; exclude booking engine, payments and availability synchronization.')
   if r['id']=='YY4-009':r.update(industry='Creative / digital agency',offer='Agency delivery support',hypothesis='Explore a scoped development subcontract after confirming agency interest; no equipment-rental workflow assumed.',scope='One agreed web feature or delivery milestone; exclude full-time employment and undefined end-client commitments.')
