@@ -26,6 +26,7 @@ const geistMono = Geist_Mono({
 
 export const documentMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  icons: { apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] },
   title: {
     default: "YoussefYouyou | Independent Software & AI Consultancy",
     // Individual routes provide already-branded absolute titles where needed.

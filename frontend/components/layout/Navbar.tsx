@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -9,7 +8,7 @@ import { usePathname } from "next/navigation";
 import type { CommercialCopy } from "@/lib/commercial-copy";
 import { MarketPicker } from "@/components/consultancy/Market";
 export function Brand() {
-  return <span className="yy-brand"><span className="yy-symbol"><Image src="/brand/yy-light.webp" alt="" fill sizes="64px" className="yy-logo-light"/><Image src="/brand/yy-dark.webp" alt="" fill sizes="64px" className="yy-logo-dark"/></span><span><strong>YoussefYouyou</strong><small>SOFTWARE CONSULTANCY</small></span></span>;
+  return <span className="yy-brand"><span className="yy-symbol" aria-hidden="true"/><span><span className="yy-wordmark">YoussefYouyou</span><small>SOFTWARE CONSULTANCY</small></span></span>;
 }
 export function Navbar({ locale = "en", content }: { locale?: Locale; content?: CommercialCopy }) {
   const t = content ?? copy[locale];
