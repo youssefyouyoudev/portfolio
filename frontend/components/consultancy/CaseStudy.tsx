@@ -11,7 +11,8 @@ import {siteUrl} from "@/lib/site";
 export async function caseMetadata(slug:string,locale:Locale):Promise<Metadata>{
  const p=(await getCommercialCases()).find(p=>p.slug===slug);if(!p)return {title:"Case study",robots:{index:false}};
  const t=p.locales[locale],url=localePath(locale,`/projects/${p.slug}`),image=p.gallery[0];
- return {title:`${p.title} — ${t.headline} | YoussefYouyou`,description:t.summary,alternates:{canonical:url,languages:{en:`/projects/${p.slug}`,fr:`/fr/projects/${p.slug}`,ar:`/ar/projects/${p.slug}`,"x-default":`/projects/${p.slug}`}},openGraph:{title:`${p.title} — ${t.headline}`,description:t.summary,url,type:"article",locale:locale==="ar"?"ar_MA":locale==="fr"?"fr_MA":"en_US",images:image?[{url:image.src,width:image.width,height:image.height,alt:image.alt[locale]}]:undefined}};
+ const title=`${p.title} — ${["Case Study","Étude de cas","دراسة حالة"][localeIndex(locale)]}`;
+ return {title:`${title} | YoussefYouyou`,description:t.summary,alternates:{canonical:url,languages:{en:`/projects/${p.slug}`,fr:`/fr/projects/${p.slug}`,ar:`/ar/projects/${p.slug}`,"x-default":`/projects/${p.slug}`}},openGraph:{title,description:t.summary,url,type:"article",locale:locale==="ar"?"ar_MA":locale==="fr"?"fr_MA":"en_US",images:image?[{url:image.src,width:image.width,height:image.height,alt:image.alt[locale]}]:undefined},twitter:{card:"summary_large_image",title,description:t.summary,images:image?[image.src]:undefined}};
 }
 export function CaseStudy({project:p,locale="en"}:{project:CommercialCase;locale?:Locale}){
  const i=localeIndex(locale),t=p.locales[locale],tr=(s:readonly string[])=>s[i],cover=p.gallery[0];

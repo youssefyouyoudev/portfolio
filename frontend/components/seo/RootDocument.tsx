@@ -7,8 +7,8 @@ import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { profile } from "@/lib/data";
 import { siteUrl } from "@/lib/site";
-import "./globals.css";
-import "./consultancy.css";
+import "@/app/globals.css";
+import "@/app/consultancy.css";
 
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 const heading = Manrope({ variable: "--font-heading", subsets: ["latin"], display: "swap" });
@@ -24,7 +24,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
+export const documentMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: "YoussefYouyou | Independent Software & AI Consultancy",
@@ -38,48 +38,20 @@ export const metadata: Metadata = {
   creator: "Youssef Youyou",
   publisher: "Youssef Youyou",
   category: "technology",
-  keywords: [
-    "Youssef Youyou",
-    "Laravel developer Morocco",
-    "React developer Morocco",
-    "Next.js developer Morocco",
-    "Full-stack developer Morocco",
-    "Senior full-stack developer",
-    "Senior web developer Morocco",
-    "Dashboard developer",
-    "API integration developer",
-    "SaaS developer Morocco",
-    "Business website developer",
-    "Senior web developer Marrakech",
-    "Laravel React portfolio",
-    "B2B web developer",
-    "B2C web developer",
-    "admin dashboard developer",
-    "API integration developer",
-    "Nador developer",
-    "Marrakech developer",
-    "web developer in Nador",
-    "Laravel developer Nador",
-    "freelance web developer Nador",
-    "website development Nador",
-    "business automation Nador",
-    "remote Laravel developer",
-    "React dashboard developer",
-  ],
   alternates: { canonical: siteUrl },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    title: "Full-Stack Developer in Morocco | Laravel, React & Next.js",
+    title: "Software & AI Consultancy in Morocco | YoussefYouyou",
     description:
       "Youssef Youyou builds Laravel, React and Next.js business systems: APIs, dashboards, SaaS foundations and workflow automation for Morocco and remote clients.",
-    siteName: "Youssef Youyou Portfolio",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Youssef Youyou senior full stack developer portfolio" }],
+    siteName: "YoussefYouyou",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "YoussefYouyou software consultancy" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Full-Stack Developer in Morocco | Laravel, React & Next.js",
+    title: "Software & AI Consultancy in Morocco | YoussefYouyou",
     description:
       "Youssef Youyou builds Laravel, React and Next.js business systems: APIs, dashboards, SaaS foundations and workflow automation for Morocco and remote clients.",
     images: ["/opengraph-image"],
@@ -98,14 +70,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
+export function RootDocument({
+  children, locale = "en", enhancements = true,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode; locale?: "en" | "fr" | "ar"; enhancements?: boolean;
 }>) {
   return (
     <html
-      lang="en"
+      lang={locale}
+      dir={locale === "ar" ? "rtl" : "ltr"}
       className={`${geistSans.variable} ${geistMono.variable} ${heading.variable} ${arabic.variable} h-full antialiased`}
       suppressHydrationWarning
     >
@@ -126,10 +99,15 @@ export default function RootLayout({
           },
           {
             "@context": "https://schema.org",
-            "@type": "ProfessionalService",
+            "@type": "Organization",
             "@id": `${siteUrl}/#business`,
-            name: "Youssef Youyou",
+            name: "YoussefYouyou Software Consultancy",
             url: siteUrl,
+            logo: `${siteUrl}/brand/yy-email-mark.png`,
+            image: `${siteUrl}/brand/founder.webp`,
+            email: profile.email,
+            description: "Independent software and AI consultancy based in Nador, Morocco, working with Moroccan and international clients.",
+            contactPoint: { "@type": "ContactPoint", contactType: "Project inquiries", email: profile.email, availableLanguage: ["en", "fr", "ar"] },
             founder: { "@id": `${siteUrl}/#person` },
             areaServed: ["Morocco", "Nador", "Marrakech", "Casablanca", "Rabat", "Tangier", "Oujda", "Fez", "Agadir"],
             sameAs: [profile.github, profile.linkedin].filter(Boolean),
@@ -138,7 +116,7 @@ export default function RootLayout({
             "@context": "https://schema.org",
             "@type": "WebSite",
             "@id": `${siteUrl}/#website`,
-            name: "Youssef Youyou",
+            name: "YoussefYouyou",
             url: siteUrl,
             inLanguage: ["en", "fr", "ar"],
             publisher: { "@id": `${siteUrl}/#person` },
@@ -146,10 +124,10 @@ export default function RootLayout({
         ]} />
         <ThemeProvider>
           {children}
-          <LazyChat />
+          {enhancements && <LazyChat />}
         </ThemeProvider>
-        <AnalyticsEvents />
-        <ConsentAnalytics />
+        {enhancements && <AnalyticsEvents />}
+        {enhancements && <ConsentAnalytics />}
       </body>
     </html>
   );

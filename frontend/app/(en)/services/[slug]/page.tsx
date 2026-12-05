@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, BadgeCheck, HelpCircle, Layers, Rocket, Wrench }
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { getRelatedProjects, getServicePage, servicePageSlugs, servicePages } from "@/lib/service-content";
-import { brandedTitle } from "@/lib/site";
+import { brandedTitle, legacyLanguages } from "@/lib/site";
 
 type ServicePageProps = {
   params: Promise<{ slug: string }>;
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   return {
     title: { absolute: brandedTitle(service?.title ?? "Service") },
     description: service?.metaDescription,
-    alternates: { canonical: service ? `/services/${service.slug}` : "/services" },
+    alternates: { canonical: service ? `/services/${service.slug}` : "/services", languages: service ? legacyLanguages(`/services/${service.slug}`) : undefined },
     openGraph: service
       ? {
           title: brandedTitle(service.title),

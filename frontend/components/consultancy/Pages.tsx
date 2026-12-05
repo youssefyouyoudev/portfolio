@@ -35,7 +35,8 @@ function titleFor(path:string,locale:Locale) {
 }
 export function commerceMetadata(path:string,locale:Locale):Metadata {
   const title=path==="projects/telenador" ? ["TeleNador editorial platform","TeleNador : plateforme éditoriale","TeleNador : منصة تحرير"][localeIndex(locale)] : path==="projects/erplus" ? ["ERPlus ERP case study","Étude de cas ERP ERPlus","دراسة حالة ERP ERPlus"][localeIndex(locale)] : titleFor(path,locale) ?? "YoussefYouyou";
-  return {title:`${title} | YoussefYouyou`,description:commercialDescription(path,locale),alternates:{canonical:localePath(locale,`/${path}`),languages:{en:`/${path}`,fr:`/fr/${path}`,ar:`/ar/${path}`,"x-default":`/${path}`}},openGraph:{title,description:commercialDescription(path,locale),locale:locale==="ar"?"ar_MA":locale==="fr"?"fr_MA":"en_US"},...(["terms-and-conditions"].includes(path)?{robots:{index:false,follow:true}}:{})};
+  const route=path?`/${path}`:"",url=localePath(locale,route),description=commercialDescription(path,locale);
+  return {title:`${title} | YoussefYouyou`,description,alternates:{canonical:url,languages:{en:localePath("en",route),fr:localePath("fr",route),ar:localePath("ar",route),"x-default":localePath("en",route)}},openGraph:{title,description,url,images:[{url:`${siteUrl}/opengraph-image`,width:1200,height:630,alt:"YoussefYouyou software consultancy"}],locale:locale==="ar"?"ar_MA":locale==="fr"?"fr_MA":"en_US"},twitter:{card:"summary_large_image",title,description,images:[`${siteUrl}/opengraph-image`]},...(["terms-and-conditions"].includes(path)?{robots:{index:false,follow:true}}:{})};
 }
 export async function CommercePage({path,locale="en",service:requestedService=""}:{path:string;locale?:Locale;service?:string}) {
   const t=copy[locale], i=localeIndex(locale), tr=(text:readonly string[])=>localized(locale,text);

@@ -1,6 +1,6 @@
 export const locales = ["en", "fr", "ar"] as const;
 export type Locale = (typeof locales)[number];
-export const localePath = (locale: Locale, path = "") => `${locale === "en" ? "" : `/${locale}`}${path || "/"}`;
+export const localePath = (locale: Locale, path = "") => `${locale === "en" ? "" : `/${locale}`}${!path || path === "/" ? locale === "en" ? "/" : "" : path}`;
 export const languages = { en: "English", fr: "Français", ar: "العربية" };
 export const commercialServices = [
   { slug: "business-website-development", title: ["Business Websites & E-commerce", "Sites web & e-commerce", "المواقع والتجارة الإلكترونية"], problem: ["Turn an unclear online presence into a useful sales channel.", "Transformez votre présence en ligne en un véritable canal commercial.", "حوّل حضورك الرقمي إلى قناة فعالة للتواصل والبيع."], deliverables: ["Responsive website, product catalogue, inquiry or checkout flow and SEO foundations.", "Site responsive, catalogue, parcours de contact ou commande et bases SEO.", "موقع متجاوب، كتالوج، مسار استفسار أو طلب وأساسيات تحسين البحث."], audience: "Service businesses, professional firms and retailers", related: "ayakantana", type: "B2B website" },

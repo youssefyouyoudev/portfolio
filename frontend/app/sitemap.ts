@@ -4,10 +4,10 @@ import { getCommercialCases, reviewedCaseSlugs } from "@/lib/commercial-cases";
 import { authorityPageSlugs } from "@/lib/authority-content";
 import { locationPageSlugs } from "@/lib/location-content";
 import { servicePageSlugs } from "@/lib/service-content";
-import { siteUrl } from "@/lib/site";
+import { siteUrl, legacyLanguages } from "@/lib/site";
 import { commercialServices, localePath } from "@/lib/consultancy";
 
-const contentLastModified = new Date("2026-07-09T00:00:00.000Z");
+const contentLastModified = new Date("2026-12-04T00:00:00.000Z");
 
 function availableDate(item: unknown) {
   if (!item || typeof item !== "object") return contentLastModified;
@@ -37,7 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/cv`, lastModified: contentLastModified, changeFrequency: "monthly", priority: 0.6 },
   ];
 
-  return [
+  const pages: MetadataRoute.Sitemap = [
     ...staticPages,
     ...(["en","fr","ar"] as const).flatMap(locale=>["/services/maintenance-support"].map(path=>({url:siteUrl+localePath(locale,path),lastModified:new Date("2026-12-04T00:00:00.000Z"),changeFrequency:"monthly" as const,priority:0.7}))),
     ...["solutions","start-project","free-website-audit","for-agencies","morocco","international","how-we-work","faq","project-estimate"].map(path=>({url:`${siteUrl}/${path}`,lastModified:new Date("2026-12-03"),priority:0.7})),
@@ -77,4 +77,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     })),
   ];
+  const unique=[...new Map(pages.map(page=>[page.url,page])).values()];
+  const available=new Set(unique.map(page=>page.url));
+  return unique.map(page=>{
+    const legacy=legacyLanguages(new URL(page.url).pathname);
+    if(legacy)return {...page,alternates:{languages:Object.fromEntries(Object.entries(legacy).map(([language,path])=>[language,siteUrl+path]))}};
+    const path=new URL(page.url).pathname.replace(/^\/(fr|ar)(?=\/|$)/,"").replace(/\/$/,"");
+    const languages=Object.fromEntries((["en","fr","ar"] as const).map(locale=>[locale,siteUrl+localePath(locale,path)]).filter(([,url])=>available.has(url)||url===siteUrl+"/"&&available.has(siteUrl)));
+    return Object.keys(languages).length>1?{...page,alternates:{languages}}:page;
+  });
 }

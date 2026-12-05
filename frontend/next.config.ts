@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  experimental: { cpus: 2 },
+  // Deliver complete HTML/head to every client, including visitors without JavaScript.
+  htmlLimitedBots: /.*/,
+  poweredByHeader: false,
+  experimental: { cpus: 2, globalNotFound: true },
   turbopack: { root: process.cwd() },
   async headers() {
     return [{ source: "/:path*", headers: [
