@@ -63,6 +63,7 @@ class Workflow:
   # Deposit/final draft documents are views of one contract amount, not additional revenue.
   return {'currency':row['currency'],'proposed_scope_minor':row['proposed_minor'],'unverified_payment_reviews_minor':reviews,'verified_received_minor':None,'outstanding_minor':None,'status':'PENDING OWNER VERIFICATION; no payment or receipt certified'}
 def turnover(receipts,year,complete=False):
+ if year!=2026:raise ValueError('Review the applicable fiscal-year rules before using these CGI2026 thresholds')
  total=0;clients={};missing=[]
  for row in receipts:
   if not row.get('verified') or not row.get('settled_at','').startswith(str(year)+'-'):continue

@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-05",
+  "application_commit": "81ffa05a6b00af7c77f1fee4d51d8abf4a571b28",
+  "build_id": "irgEuu_hGM0mpDhOwdlVb",
+  "lighthouse_final": [
+    {
+      "file": "lighthouse-home-desktop-1.json",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      }
+    },
+    {
+      "file": "lighthouse-home-desktop-2.json",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      }
+    },
+    {
+      "file": "lighthouse-home-desktop-3.json",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      }
+    },
+    {
+      "file": "lighthouse-home-mobile-1.json",
+      "scores": {
+        "performance": 94,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      }
+    },
+    {
+      "file": "lighthouse-home-mobile-2.json",
+      "scores": {
+        "performance": 95,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      }
+    },
+    {
+      "file": "lighthouse-home-mobile-3.json",
+      "scores": {
+        "performance": 94,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      }
+    },
+    {
+      "file": "lighthouse-pricing-desktop-1.json",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      }
+    },
+    {
+      "file": "lighthouse-pricing-mobile-1.json",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      }
+    }
+  ],
+  "homepage_mobile_prior_median": 97,
+  "homepage_mobile_final_median": 94,
+  "fresh_seobility": "AWAITING VERIFICATION",
+  "legal_payment_activation": "PENDING OWNER VERIFICATION",
+  "api_http_status": 200
+}

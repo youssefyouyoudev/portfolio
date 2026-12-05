@@ -11,7 +11,7 @@ Baseline 98d25db. Technical quality is accepted; the implementation is limited t
 | Legal readiness | Official-source review and protected detailed checklist; unverified designation withheld | Owner's registration/CDI/tax/CNSS/CNDP/bank evidence next week; no filing or signature |
 | Invoicing/payment | Private draft-only SQLite workflow; MAD/EUR/USD exact values; bank drafts;24 commercial HTML drafts; tested turnover/sandbox guards; read-only Invoix evaluation | No issue/charge/payment activation; full isolated test-card/provider-webhook lifecycle and approved account/product/terms before future go-live |
 | First customers |100 distinct rechecked potential companies,67 with public email links/text,79 with phone links,77 with city evidence;20 prioritized;300 unsent message drafts and 60 proposal drafts |23 city fields unresolved, remaining email availability/recipient suitability, actual need/budget/authority/timing/consent and owner approval. No 100 sales-qualified-lead claim |
-| Quality | Build/TypeScript 208 pages;25 browser tests pass;7 private workflow tests pass | Final production revision/crawl/performance appended below after release |
+| Quality | Build/TypeScript 208 pages;25 browser tests pass;8 private workflow tests pass | Final production revision/crawl/performance appended below after release |
 
 ## Payment proof and protection
 
@@ -31,3 +31,15 @@ Only sanitized evidence counts, public case screenshots/links, source references
 Commercial credibility 9.5+/10 and external authority 8+/10 are owner objectives. The current preparation does not establish those ratings or fully operational legal/payment readiness. The sampled verified referring domain is github.com, owner-controlled; this is not a full independent backlink count or an authority improvement score. Seobility's last measured 90/100 belongs to an earlier release; the normal daily quota was exhausted and no Phase 7 score is invented. Owner-reported GSC growth has an unspecified comparison window and is not attributed to this release.
 
 Detailed execution/owner actions: [01](01-COMMERCIAL-CREDIBILITY.md), [02](02-SERVICE-PACKAGES.md), [03](03-EXTERNAL-AUTHORITY.md), [04](04-BACKLINK-TRACKER.md), [05](05-LEGAL-READINESS.md), [06](06-INVOICING-AND-PAYMENTS.md), [07](07-CLIENT-ACQUISITION.md), [08](08-OWNER-ACTIONS.md).
+
+## Verified production release
+
+Application commit: 81ffa05a6b00af7c77f1fee4d51d8abf4a571b28; active Next.js build: irgEuu_hGM0mpDhOwdlVb. The subsequent report/tool synchronization does not replace this application build. Production PM2 application is running; public API returns HTTP 200; frontend environment remains mode 600. Existing mail rendering gate passed for all three languages without sending email.
+
+Verification: 25 local browser tests; 13 initial production checks; 5 targeted production checks after the client-bundle correction; 8 private commercial-workflow tests. Full release crawl found 148 HTTP-200 pages and 146 internal destinations, with no reported canonical, heading, language, hreflang or broken-link issues. Existing photographs, PDFs, logos, backend application/configuration and ERPlus services were not changed.
+
+Lighthouse 13.7 production samples, same audit settings: initial release homepage mobile 91/90/93 (median 91), desktop 100/100/100; pricing mobile 98, desktop 100. Removing the unnecessary complete multilingual package catalog from the inquiry client improved final homepage mobile to 94/95/94 (median 94), desktop 100/100/100; pricing mobile 99, desktop 100. Accessibility, best practices and SEO scored 100 in all eight final audits. Prior homepage mobile median was 97: this release does not claim full performance parity or a perfect score. All samples are retained locally; normal lab variation and remaining script cost should be monitored.
+
+Rollback builds are retained at /var/www/youssefyouyou-releases/phase7-before-722be14.next and /var/www/youssefyouyou-releases/phase7-before-81ffa05.next, with matching Git source history. Restore the matching source/build and reload only youssef-frontend; no database migration was introduced. No server reboot, paid resource, external profile publication, commercial outreach or payment activation occurred.
+
+External verification remains explicitly incomplete: fresh Seobility score awaits its normal free-quota reset; authenticated Search Console reports/actions require a functioning access tool. Legal and collection-account activation remain PENDING OWNER VERIFICATION for 7-13 December. Prepared prospects and proposals require human review and explicit outreach approval.

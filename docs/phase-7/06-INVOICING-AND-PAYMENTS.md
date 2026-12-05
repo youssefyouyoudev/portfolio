@@ -31,7 +31,7 @@ Local synthetic sandbox-event tests verify HMAC raw-body signatures, freshness, 
 
 ## Turnover monitoring
 
-The tool monitors known verified collectedMAD equivalents for a selected year. Annual-service review thresholds 70/85/95/100% of 200000 MAD; separate same-client review at 80000 MAD. Foreign receipts require bank-supported MAD amount/FX evidence; unconverted receipts make the data incomplete. Unknown/incomplete records never become a reassuring zero-turnover declaration. It does not calculate tax liability. Proposed warnings require the owner's actual complete records and adviser-confirmed applicability; no live tax monitoring claim is made from synthetic tests.
+The tool monitors known verified collectedMAD equivalents for a selected year. Annual-service review thresholds 70/85/95/100% of 200000 MAD; separate same-client review at 80000 MAD. Foreign receipts require bank-supported MAD amount/FX evidence; unconverted receipts make the data incomplete. Unknown/incomplete records never become a reassuring zero-turnover declaration. It does not calculate tax liability. The supplied rule set is explicitly limited to fiscal2026; another year is rejected until its applicable rules are reviewed. Proposed warnings require the owner's actual complete records and adviser-confirmed applicability; no live tax monitoring claim is made from synthetic tests.
 
 ## Invoix evaluation - prepare adapter, do not connect live
 
