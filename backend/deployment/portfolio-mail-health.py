@@ -46,6 +46,19 @@ def jmap(calls):
 def timestamp(value):
     return dt.datetime.fromisoformat(value.replace('Z','+00:00')).timestamp()
 
+def queued_message_overdue(message, now):
+    recipients=list(message.get('recipients',{}).values())
+    # Stalwart batches aggregate DMARC reports for a future first attempt.
+    # Only exempt untouched system reports; customer mail and failed retries retain alerts.
+    if message.get('flags',{}).get('report') and recipients and all(
+        recipient.get('retryCount') == 0
+        and recipient.get('status',{}).get('@type') == 'Scheduled'
+        and recipient.get('retryDue') and timestamp(recipient['retryDue']) > now
+        for recipient in recipients
+    ):
+        return False
+    return now-timestamp(message['createdAt']) > 300
+
 def atomic(path, value):
     tmp = path.with_suffix('.tmp')
     tmp.write_text(json.dumps(value, indent=2)); tmp.chmod(0o600); tmp.replace(path)
@@ -93,7 +106,7 @@ def check():
         if d['tasks']['ids']: calls.append(['x:Task/get',{'ids':d['tasks']['ids']},'tasks'])
         details=jmap(calls) if calls else {}
         for x in details.get('messages',{}).get('list',[]):
-            if now-timestamp(x['createdAt'])>300: issue('Stalwart queue has a message older than five minutes'); break
+            if queued_message_overdue(x,now): issue('Stalwart queue has an overdue message older than five minutes'); break
         tasks=details.get('tasks',{}).get('list',[])
         acme=[x for x in tasks if x.get('@type')=='AcmeRenewal' and x.get('domainId')=='b']
         out['mail_acme_scheduled']=bool(acme); out['mail_acme_due']=[x.get('due') for x in acme]

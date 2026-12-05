@@ -1,0 +1,11 @@
+[Unit]
+Description=Prepared daily off-site replication — do not enable before approval
+
+[Timer]
+OnCalendar=*-*-* 04:30:00 UTC
+RandomizedDelaySec=300
+Persistent=true
+Unit=portfolio-r2-backup.service
+
+[Install]
+WantedBy=timers.target

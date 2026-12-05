@@ -33,3 +33,11 @@ Separate static root layouts set genuine HTML language/direction for English, Fr
 ## Release gates and remaining verification
 
 Production commit, deployment and public after-checks are recorded below when completed. Google Rich Results, Schema.org external validation, Search Console indexing and fresh Lighthouse mobile/desktop results remain unverified at this entry. Build emits a metadataBase fallback warning for framework-generated metadata routes; tested public page social metadata uses the correct production host. Do not treat a clean local audit as proof of external indexing or a 9.5/10 rating.
+
+## Production evidence — initial release
+
+`30d10153155f0488c5f3fbe762522cb879e2bf60` pushed to main and deployed from a verified Git bundle. Server candidate build passed separately on port 3137; old static chunks and the complete prior `.next` artifact were retained. Only portfolio PM2 application reloaded; API returned 200. Public no-JS measurements match the candidate. Production full crawl: 146 HTTP-200 pages; 119 internal destinations pass with the identified audit user agent. Default Python user-agent requests were rejected by edge filtering; these were not broken website links.
+
+Fresh production Lighthouse: mobile **96/100/100/100**, desktop **100/100/100/100** (performance/accessibility/best practices/SEO). Schema.org validator reports **0 errors, 0 warnings**. Google Rich Results Test requires login and did not complete. Search Console remains unverified. See MEASUREMENT-AND-INDEXING.md.
+
+Follow-up host validation found eight canonical references to the redirecting apex, despite correct paths. Shared canonical base normalization now enforces www for this domain, and expanded browser tests cover dynamic inquiries and legacy cases. This follow-up requires its own rebuilt production artifact; it must not be described as deployed until verified below.

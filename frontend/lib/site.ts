@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { profile } from "@/lib/data";
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? profile.website).replace(/\/$/, "");
+const configuredSiteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? profile.website);
+// The apex permanently redirects to www; metadata must never advertise the redirecting host.
+if (configuredSiteUrl.hostname === "youssefyouyou.com") configuredSiteUrl.hostname = "www.youssefyouyou.com";
+export const siteUrl = configuredSiteUrl.toString().replace(/\/$/, "");
 export const defaultOgImage = "/opengraph-image";
 
 export function legacyLanguages(path: string) {

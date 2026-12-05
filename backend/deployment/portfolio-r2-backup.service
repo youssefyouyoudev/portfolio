@@ -1,0 +1,15 @@
+[Unit]
+Description=Approval-gated encrypted portfolio R2 replication
+After=network-online.target portfolio-mail-backup.service
+Wants=network-online.target
+ConditionPathExists=/etc/youssefyouyou/r2-backup-approval.json
+OnFailure=portfolio-r2-backup-alert.service
+
+[Service]
+Type=oneshot
+User=root
+UMask=0077
+ExecStart=/usr/bin/flock -n /run/portfolio-r2-backup.lock /usr/bin/python3 /usr/local/lib/portfolio-r2-backup/portfolio-r2-backup.py --execute
+TimeoutStartSec=30min
+PrivateTmp=true
+NoNewPrivileges=true

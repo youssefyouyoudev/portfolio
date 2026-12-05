@@ -16,4 +16,15 @@ class WorkerRecoveryTests(unittest.TestCase):
  def test_clean_restart_that_stays_down_still_fails(self):
   with patch.object(health,'run',side_effect=[result('activating',3),result('ActiveState=activating\nSubState=auto-restart\nExecMainStatus=0'),result('failed',3)]),patch.object(health.time,'sleep'):
    self.assertNotEqual(health.service_status('portfolio_worker',[]).returncode,0)
+class ScheduledReportTests(unittest.TestCase):
+ def message(self,report=True,retries=0,due='2026-12-05T02:00:00Z'):
+  return {'createdAt':'2026-12-05T00:00:00Z','flags':{'report':report},'recipients':{'recipient@example.test':{'retryCount':retries,'retryDue':due,'status':{'@type':'Scheduled'}}}}
+ def test_future_initial_system_report_is_not_stuck(self):
+  self.assertFalse(health.queued_message_overdue(self.message(),health.timestamp('2026-12-05T01:00:00Z')))
+ def test_customer_message_is_not_exempt(self):
+  self.assertTrue(health.queued_message_overdue(self.message(report=False),health.timestamp('2026-12-05T01:00:00Z')))
+ def test_failed_report_retry_is_not_exempt(self):
+  self.assertTrue(health.queued_message_overdue(self.message(retries=1),health.timestamp('2026-12-05T01:00:00Z')))
+ def test_report_past_scheduled_attempt_alerts(self):
+  self.assertTrue(health.queued_message_overdue(self.message(),health.timestamp('2026-12-05T03:00:00Z')))
 if __name__=='__main__':unittest.main()

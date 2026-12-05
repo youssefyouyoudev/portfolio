@@ -16,11 +16,11 @@ test("public content and contact fallback work with JavaScript disabled",async({
 });
 
 test("raw public HTML exposes headings and absolute metadata without a script reveal",async({request})=>{
- for(const path of ["/","/fr","/ar","/services","/projects/erplus"]){
+ for(const path of ["/","/fr","/ar","/services","/projects/erplus","/start-project","/fr/start-project","/projects/digital-archiving-system"]){
   const response=await request.get(path);const html=await response.text();
   expect(response.status()).toBe(200);expect(html).toContain("<h1");
   expect(html).not.toMatch(/<div hidden[^>]*id="S:0"/);
   expect(html).not.toMatch(/(?:property="og:[^"]+"|name="twitter:[^"]+")[^>]*content="http:\/\/localhost/);
-  expect(html).toContain('rel="canonical"');expect(response.headers()["x-powered-by"]).toBeUndefined();
+  expect(html).toMatch(/rel="canonical" href="https:\/\/www\.youssefyouyou\.com(?:\/|"|\?)/);expect(response.headers()["x-powered-by"]).toBeUndefined();
  }
 });

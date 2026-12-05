@@ -1,0 +1,10 @@
+[Unit]
+Description=Notify owner of off-site replication failure
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/usr/local/lib/portfolio-mail-health
+ExecStart=/usr/bin/python3 -c "import importlib.util; s=importlib.util.spec_from_file_location('health','portfolio-mail-health.py'); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); m.notify(['Encrypted off-site replication failed; inspect portfolio-r2-backup.service. Local backups are preserved.'])"
+UMask=0077
+NoNewPrivileges=true
