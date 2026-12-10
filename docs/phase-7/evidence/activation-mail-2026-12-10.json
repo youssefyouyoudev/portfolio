@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-10",
+  "fresh_inbound_imap_matches": 1,
+  "imap_authentication": "OK",
+  "smtp_tls_verified": true,
+  "imap_tls_verified": true,
+  "gmail": {
+    "inbox": true,
+    "category": "Promotions",
+    "spf": "pass",
+    "dkim": "pass",
+    "dkim_domain": "youssefyouyou.com",
+    "dkim_selector": "brevo1",
+    "dmarc": "pass",
+    "dmarc_policy": "none",
+    "received_at": "2026-12-10T12:06:07Z",
+    "private_evidence": "docs/phase-7/private/activation-2026-12-10/gmail-receipt.json"
+  },
+  "laravel_jobs": 0,
+  "laravel_failed_jobs": 0,
+  "stalwart_queue": 0,
+  "current_health_issues": [],
+  "tls_days_remaining": 62,
+  "brevo_remaining_credits": 286,
+  "brevo_observation": "2026-12-10 approximately 12:09 UTC",
+  "brevo_daily_allowance": 300,
+  "no_credentials_changed": true
+}

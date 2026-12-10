@@ -1,5 +1,17 @@
 # Phase 7 execution report - 5 December 2026
 
+## Current checkpoint — 10 December 2026
+
+Final commercial-activation verification is recorded in [09-FINAL-ACTIVATION.md](09-FINAL-ACTIVATION.md), with [directory status](10-DIRECTORY-ACTIVATION.md) and the [final owner legal/payment checklist](11-LEGAL-PAYMENT-APPROVAL.md). This checkpoint supersedes older access/status statements below; historical measurements retain their original dates.
+
+- Production source `08c33d1` and application build from `81ffa05` match the actual running architecture. No production rebuild/redeploy was performed; owner changes/services were preserved.
+- Search Console access is **resolved**, with verified siteOwner permission. The latest final 28-day window has 6 clicks / 890 impressions, versus 6 / 488 previously. Seven valid canonical pages were verified indexed; projects/contact remain unknown to Google despite live 200/indexable responses. Full exclusion totals and canonical sitemap submission still require dashboard access.
+- Fresh Seobility attempt returned the explicit daily-free-quota limit. New score remains **AWAITING VERIFICATION**.
+- Fresh professional inbound receipt and actual Gmail outbound INBOX receipt passed, with SPF/DKIM/DMARC pass. Current local mail health and queues are healthy; no credentials/policy changes.
+- Existing GitHub profile README identity/contact/canonical links were corrected and independently verified at commit `1777efc`. Other new directories remain unsubmitted pending editor access or truthful eligibility fields.
+- All 20 priority prospects have fresh readable public evidence. Sixty multilingual drafts are retained for review; 20 private research dossiers now support append-only reply/meeting/quotation/contract/payment-evidence tracking. Three new ledger tests and eight existing workflow tests pass. No outreach, live payment or binding commercial document was issued.
+- Legal/payment activation remains **PENDING OWNER VERIFICATION**. Reports and private deliverables are saved before the requested local Windows shutdown. Ubuntu stays running.
+
 Baseline 98d25db. Technical quality is accepted; the implementation is limited to service-scope clarity and existing CRM quotation context. No major redesign. Legal/payment activation is **PENDING OWNER VERIFICATION** for 7-13 December 2026.
 
 | Workstream | Completed independent work | Remaining verification/approval |
