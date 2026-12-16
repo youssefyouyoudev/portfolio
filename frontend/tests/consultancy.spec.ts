@@ -9,10 +9,11 @@ test.beforeEach(async({page})=>{
   await page.route("**/api/chatbot/**",route=>route.fulfill({status:200,contentType:"application/json",body:'{"enabled":false}'}));
 });
 test("approved hero, main CTAs and honest proof",async({page})=>{
-  await page.goto("/");await expect(page.getByRole("heading",{level:1})).toContainText("Software that moves");
-  await expect(page.locator(".yy-hero-photo:visible img")).toHaveAttribute("src",/founder.webp/);
-  await expect.poll(()=>page.locator(".yy-hero-photo:visible img").evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-  await expect(page.getByRole("link",{name:"Discuss your project"}).first()).toHaveAttribute("href","/start-project");
+  await page.goto("/");await expect(page.getByRole("heading",{level:1})).toContainText("Complex problems. Exceptional software.");
+  await expect(page.locator(".signature canvas")).toBeAttached();
+  await expect(page.locator(".signature img")).toHaveCount(0);
+  await expect(page.locator(".yy-founder-image img")).toHaveAttribute("src",/founder-original.png/);
+  await expect(page.getByRole("link",{name:"Start a project"}).first()).toHaveAttribute("href","/start-project");
   await expect(page.locator("main")).not.toContainText(/30\+|10\+ happy|100% satisfaction|Hire Me/);
   expect(await page.locator(".yy-work-card").count()).toBeGreaterThanOrEqual(3);
 });
@@ -21,7 +22,7 @@ test("responsive layouts preserve the hero without horizontal overflow",async({p
     await page.setViewportSize({width,height:1000});await page.goto("/");
     await expect(page.getByRole("heading",{level:1})).toBeVisible();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${width}px horizontal overflow`).toBeTruthy();
-    const hero=await page.locator(".yy-hero-photo:visible").boundingBox();expect(hero?.height).toBeGreaterThan(200);
+    const hero=await page.locator(".scenery:visible").boundingBox();expect(hero?.height).toBeGreaterThan(200);
   }
 });
 test("desktop and mobile theme screenshots and persistence",async({page})=>{
@@ -40,7 +41,7 @@ test("mobile navigation opens, closes with Escape and restores focus",async({pag
   await page.setViewportSize({width:390,height:844});await page.goto("/");const button=page.locator(".yy-menu-toggle");await button.click();await expect(button).toHaveAttribute("aria-expanded","true");await page.keyboard.press("Escape");await expect(button).toHaveAttribute("aria-expanded","false");await expect(button).toBeFocused();
 });
 test("French and Arabic homepages and contact flows are localized",async({page})=>{
-  for(const [locale,heading,dir]of [["fr","Des logiciels","ltr"],["ar","برمجيات","rtl"]]){
+  for(const [locale,heading,dir]of [["fr","Problèmes complexes.","ltr"],["ar","برمجيات","rtl"]]){
     await page.goto(`/${locale}`);await expect(page.getByRole("heading",{level:1})).toContainText(heading);await expect(page.locator("html")).toHaveAttribute("lang",locale);await expect(page.locator(".yy-site:visible")).toHaveAttribute("dir",dir);await page.screenshot({path:`${shots}/${locale}-homepage.png`,fullPage:true});
     await page.goto(`/${locale}/start-project`);const form=page.locator("form:visible");await expect(form).toHaveCount(1);await expect(form.locator('textarea[name="message"]')).toBeVisible();
   }

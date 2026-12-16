@@ -5,3 +5,5 @@ Baseline 182057e51bc2634d9d6fdded36636f04686cd2ca on clean main. Branch codex/re
 2. Hero, Sculpture, ribbon, Navbar, ThemeToggle and icons implemented. Playwright Chromium 1440 dark WebGL inspected, smoothed folds and aligned shelf, captured transparent still. Next replace legacy sections.
 
 3. Home, Workstation, Lab, Process, Frame and Atlas SVG added. Existing reviewed gallery and CMS visibility used. Next unify public templates and test.
+
+4. Shared Frame now wraps English articles, locations, authority, roadmap and legacy services. Updated 404, errors, About and inquiry. Next production build succeeded (208 pages, metadataBase warning). Initial lint caught a JSX issue, an effect and CommonJS scripts. Fixed JSX and URL subscription, scoped require rule to CJS. Browser detected 320px footer overflow. Next correct and validate.

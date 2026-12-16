@@ -1,6 +1,6 @@
 import {inquiryPath} from "@/lib/inquiry-types";
 import Link from "next/link";
-import { Locale, localeIndex, localePath } from "@/lib/consultancy";
+import { Locale, localeIndex } from "@/lib/consultancy";
 
 export function Maintenance({locale}:{locale:Locale}) {
  const i=localeIndex(locale),tr=(s:readonly string[])=>s[i];
