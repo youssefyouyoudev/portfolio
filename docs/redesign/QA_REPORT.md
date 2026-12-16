@@ -16,7 +16,7 @@ Local Windows production build, Chromium via Playwright, 16 December 2026. This 
 |10|Every public page|NOT VERIFIED|Templates covered. Individual visual inspection of every dynamic URL and CMS variant remains open.|
 |11|English, French, Arabic|PASS|Localized home, inquiry and case samples, Arabic RTL and alternate navigation checked.|
 |12|Accessible interaction|NOT VERIFIED|Keyboard, axe and Lighthouse evidence below. Full manual WCAG 2.2 AA and assistive technology review pending.|
-|13|Inquiry and CRM|NOT VERIFIED|Client payload, privacy acknowledgement, server failure recovery and admin fixture exercised. Real persistence, Filament and email delivery intentionally untested.|
+|13|Inquiry and CRM|PARTIAL|Real Laravel persistence, frontend CRM, Filament login and local SMTP delivery passed. Filament has no inquiry resource. See the Laravel verification below.|
 |14|SEO architecture|PASS|All 200 generated public HTML files outside admin and internal error pages included H1, title, description, absolute HTTPS canonical and OG image, and JSON-LD. Sample alternates, robots directives and redirects tested. Next emitted a metadataBase warning. No localhost OG URLs in that scan.|
 |15|Homepage performance target|PASS|See measurements below. Field INP NOT VERIFIED.|
 |16|Build, lint and tests|PASS|Production build, lint and 31 selected browser tests. The entire historical suite was not run.|
@@ -36,10 +36,30 @@ Run in frontend with COMMERCIAL_CATALOG_SOURCE=reviewed and NEXT_PUBLIC_API_URL=
 - PASS all 148 unique paths from local sitemap.xml returned 200 without redirects. robots.txt and opengraph-image returned 200. This verifies preview availability only.
 - Fixed observed regressions in narrow footer wrapping, light theme fallback transparency, hero entrance contrast and duplicate inquiry copy. The form now appears ahead of contact links on narrow screens.
 - At 390 px, the new automation inquiry test checked that missing privacy acknowledgement blocked submission. A mocked 503 followed by 201 preserved the full payload and idempotency key, including the brief, tools, service, EUR market and attribution.
-- No live inquiries, database changes or real email sends. The reviewed preview API is intentionally offline. Authentication, live data and real email delivery remain owner-approved staging checks.
+- The earlier frontend suite used an offline API and fixtures. The subsequent local integration check below used Laravel and a dedicated test database.
 
 - Optimized inquiry pages now pre-render in all three languages, with service slugs selected on the server. Legacy service query values use the client-side allowlist after hydration, like the existing package selector. The no-script email option remains. Home links no longer prefetch the homepage artwork on other routes.
 - Reviewed 1440 px light and 390 px dark screenshots against the checked-in references. Mean absolute RGB differences were 1.69 and 3.21 on a 255-point scale, including WebP compression. Pointer movement changed the 1440 px WebGL canvas and forced context loss returned the still to full opacity.
+
+## Laravel inquiry verification · 16 December 2026
+
+**The mobile inquiry, CRM and local SMTP delivery passed. Filament sign-in passed. The installed Filament panel has no inquiry resource.**
+
+Playwright Chromium 159 opened the production frontend on 127.0.0.1:3144. Laravel ran on 127.0.0.1:3199 with a temporary app key, a migrated SQLite database copied into a separate file for each scenario, a synthetic administrator, database queue and local SMTP listener on 127.0.0.1:10258. The browser allowed only these local web origins. No API mocks or mail fakes were used in the two end-to-end scenarios. The SMTP sink captured messages for example.test recipients and did not relay them.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Mobile submission | PASS | At 390 × 864, completed all three steps at `/start-project/automation?market=EUR&utm_source=localqa`. No lead before consent. After consent, POST `/api/contact` returned 201 and the success state appeared. |
+| Persistence and replay | PASS | Identical replay returned 201. Changed brief under the same key returned 409. SQLite held one new lead and one mail job. Verified message, email, Automation, tools, EUR, source, consent timestamp and both hashes. IP and user agent were empty. |
+| CRM administration | PASS | Signed in through the frontend admin form, opened `/admin/leads`, selected the lead and saved a private note, activity and status change. PATCH returned 200. Reload and independent SQLite inspection confirmed the note and qualified status. Activity history attributed the change from new to qualified to the test admin. |
+| Filament access | PASS | The backend `/admin` redirected the guest to login. Administrator credentials opened the Filament 3.3.60 dashboard. |
+| Filament inquiry view | UNAVAILABLE | Registered panel routes were `/admin`, `/admin/login` and `/admin/logout`. No inquiry list, record view or lead widget was present. The owner email points to the separate frontend CRM. |
+| Mail delivery | PASS locally | The Laravel mail worker delivered exactly one owner alert and one requester confirmation for YY-000001. Parsed both HTML and plain text. Verified recipients, Reply-To headers and reference. The alert included the brief and CRM link. The confirmation included the privacy link and inline PNG, with no brief or admin link. Both SMTP acceptance events persisted. No jobs remained pending or failed. |
+| Partial delivery recovery | PASS locally | The sink accepted the owner message and returned SMTP 451 for the requester. The lead remained saved. The CRM retry delivered only the missing confirmation. The original queued retry ran after backoff without duplicates. Final totals were one lead, two accepted messages and zero pending or failed jobs. |
+
+The separate Laravel feature suites `ConsultancyInquiryTest.php` and `InquiryMailTest.php` passed 34 tests with 245 assertions on in-memory SQLite. They include localized templates, authorization, validation, dispatch failures and replay coverage.
+
+This check establishes delivery to a local SMTP sink. External inbox placement, production provider configuration and production data were outside scope. No deployment or external mail.
 
 ## Lighthouse 13.8.0 · homepage and inquiry PASS
 
