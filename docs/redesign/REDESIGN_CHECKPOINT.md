@@ -7,3 +7,5 @@ Baseline 182057e51bc2634d9d6fdded36636f04686cd2ca on clean main. Branch codex/re
 3. Home, Workstation, Lab, Process, Frame and Atlas SVG added. Existing reviewed gallery and CMS visibility used. Next unify public templates and test.
 
 4. Shared Frame now wraps English articles, locations, authority, roadmap and legacy services. Updated 404, errors, About and inquiry. Next production build succeeded (208 pages, metadataBase warning). Initial lint caught a JSX issue, an effect and CommonJS scripts. Fixed JSX and URL subscription, scoped require rule to CJS. Browser detected 320px footer overflow. Next correct and validate.
+
+5. Fixed footer wrapping, captured WebGL RGBA directly, deferred renderer until pointer, touch or scroll. Locale switch follows hreflang. Added tests/renaissance.spec.ts. Lint exit 0, build completed. Static HTML audit found no localhost OG images. Next run Lighthouse and regression tests at 127.0.0.1:3142.
