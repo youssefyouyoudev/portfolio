@@ -4,3 +4,6 @@
 - dark and light 768/1536 WebP scenery plates were generated with the built-in image tool using the approved art direction. Fictional architectural scenery, no third-party photography or remote asset service. atlas.svg is original procedural artwork.
 - ERPlus and project imagery come through the existing publication-approved gallery in lib/commercial-cases.ts. The reviewed seed is content/case-studies.json. Captures illustrate the product and demo data, not commercial outcomes. No rights to redistribute those assets separately are assumed.
 - Fontsource Instrument Serif, Manrope Variable and IBM Plex Sans Arabic are self-hosted. Each package ships the SIL Open Font License in LICENSE. Three.js including its example utilities is MIT. Lucide React icons are ISC with attribution terms in the package. Preserve dependency license notices when distributing.
+
+## Rendering optimizations
+Ten new lossless WebP textures in frontend/public/brand are generated from the original CSS lighting formulas. Run `node scripts/build-renaissance-layers.mjs` from frontend to reproduce edge and top fades, shelf shadow, both studio lighting washes, form and page-header lighting. Combined size is 15,950 bytes. The original architecture plates, founder, product screenshots, geometry and materials were left intact. The orbit and glint are inline SVG in Sculpture.tsx.

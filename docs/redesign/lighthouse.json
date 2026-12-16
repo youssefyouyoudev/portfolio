@@ -1,54 +1,308 @@
 [
   {
-    "page": "http://127.0.0.1:3143/projects",
+    "page": "http://127.0.0.1:3144/",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 99,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 1761.2939000000001,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 120.00000000000045,
+    "speed-index": 1362.834306001475,
+    "first-contentful-paint": 1086.2939,
+    "bytes": 509665,
+    "stage": "scene optimization"
+  },
+  {
+    "page": "http://127.0.0.1:3144/",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 96,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 1747.9164,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 208.04179999999997,
+    "speed-index": 1341.850983999415,
+    "first-contentful-paint": 1072.9164,
+    "bytes": 509665,
+    "stage": "scene optimization"
+  },
+  {
+    "page": "http://127.0.0.1:3144/",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 97,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 1748.6297,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 173.18515000000002,
+    "speed-index": 1271.4203250484236,
+    "first-contentful-paint": 1073.6297,
+    "bytes": 509666,
+    "stage": "scene optimization"
+  },
+  {
+    "page": "http://127.0.0.1:3144/",
     "version": "13.8.0",
     "profile": "desktop",
+    "browser": "HeadlessChrome/159.0.0.0",
     "score": {
       "performance": 100,
       "accessibility": 100,
       "seo": 100
     },
-    "largest-contentful-paint": 370.9544,
+    "largest-contentful-paint": 647.2319,
     "cumulative-layout-shift": 0,
-    "total-blocking-time": 26
+    "total-blocking-time": 50.88405,
+    "speed-index": 682.788923665686,
+    "first-contentful-paint": 307.2319,
+    "bytes": 618219,
+    "stage": "scene optimization"
   },
   {
     "page": "http://127.0.0.1:3144/",
     "version": "13.8.0",
     "profile": "desktop",
+    "browser": "HeadlessChrome/159.0.0.0",
     "score": {
-      "performance": 72,
+      "performance": 100,
       "accessibility": 100,
       "seo": 100
     },
-    "largest-contentful-paint": 656.8769,
+    "largest-contentful-paint": 648.489,
     "cumulative-layout-shift": 0,
-    "total-blocking-time": 780.5615500000001
+    "total-blocking-time": 10.000000000000057,
+    "speed-index": 712.5503431618731,
+    "first-contentful-paint": 308.489,
+    "bytes": 618220,
+    "stage": "scene optimization"
+  },
+  {
+    "page": "http://127.0.0.1:3144/",
+    "version": "13.8.0",
+    "profile": "desktop",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 100,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 645.5558000000001,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 26,
+    "speed-index": 646.2459253320553,
+    "first-contentful-paint": 305.5558,
+    "bytes": 618220,
+    "stage": "scene optimization"
   },
   {
     "page": "http://127.0.0.1:3144/",
     "version": "13.8.0",
     "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
     "score": {
-      "performance": 72,
+      "performance": 98,
       "accessibility": 100,
       "seo": 100
     },
-    "largest-contentful-paint": 1778.6420000000003,
+    "largest-contentful-paint": 1758.4544,
     "cumulative-layout-shift": 0,
-    "total-blocking-time": 1662.6789999999999
+    "total-blocking-time": 166.5,
+    "speed-index": 1844.466128648387,
+    "first-contentful-paint": 1083.4544,
+    "bytes": 502044,
+    "stage": "final build"
+  },
+  {
+    "page": "http://127.0.0.1:3144/",
+    "version": "13.8.0",
+    "profile": "desktop",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 99,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 644.9925000000002,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 111.00000000000017,
+    "speed-index": 694.1534886707491,
+    "first-contentful-paint": 304.9925,
+    "bytes": 610655,
+    "stage": "final build"
+  },
+  {
+    "page": "http://127.0.0.1:3144/projects",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 97,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 1226.2509,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 194.00000000000023,
+    "speed-index": 1292.7547276044847,
+    "first-contentful-paint": 926.2509,
+    "bytes": 435853,
+    "stage": "final build"
+  },
+  {
+    "page": "http://127.0.0.1:3144/projects",
+    "version": "13.8.0",
+    "profile": "desktop",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 100,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 327.2529,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 20.499999999999943,
+    "speed-index": 417.4010236988396,
+    "first-contentful-paint": 267.2529,
+    "bytes": 495605,
+    "stage": "final build"
   },
   {
     "page": "http://127.0.0.1:3144/start-project",
     "version": "13.8.0",
     "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 90,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 924.1914999999999,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 422,
+    "speed-index": 1109.210460000071,
+    "first-contentful-paint": 924.1914999999999,
+    "bytes": 303099,
+    "stage": "final build"
+  },
+  {
+    "page": "http://127.0.0.1:3144/start-project",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
     "score": {
       "performance": 89,
       "accessibility": 100,
       "seo": 100
     },
-    "largest-contentful-paint": 630.15825,
+    "largest-contentful-paint": 940.4443000000001,
     "cumulative-layout-shift": 0,
-    "total-blocking-time": 451.420875
+    "total-blocking-time": 437,
+    "speed-index": 1163.4777999974797,
+    "first-contentful-paint": 940.4443000000001,
+    "bytes": 303099,
+    "stage": "final build"
+  },
+  {
+    "page": "http://127.0.0.1:3144/start-project",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 94,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 927.3040000000001,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 278,
+    "speed-index": 940.2316420004502,
+    "first-contentful-paint": 927.3040000000001,
+    "bytes": 303099,
+    "stage": "final build"
+  },
+  {
+    "page": "http://127.0.0.1:3144/start-project",
+    "version": "13.8.0",
+    "profile": "desktop",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 100,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 265.9412,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 37,
+    "speed-index": 466.0453249164928,
+    "first-contentful-paint": 265.9412,
+    "bytes": 353873,
+    "stage": "final build"
+  },
+  {
+    "page": "http://127.0.0.1:3144/",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/158.0.0.0",
+    "score": {
+      "performance": 99,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 1751.7804,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 72.5,
+    "speed-index": 1076.7804,
+    "first-contentful-paint": 1076.7804,
+    "bytes": 502044,
+    "stage": "final build"
+  },
+  {
+    "page": "http://127.0.0.1:3144/",
+    "version": "13.8.0",
+    "profile": "desktop",
+    "browser": "HeadlessChrome/158.0.0.0",
+    "score": {
+      "performance": 100,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 645.9302,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "speed-index": 445.6768419171219,
+    "first-contentful-paint": 305.9302,
+    "bytes": 610655,
+    "stage": "final build"
+  },
+  {
+    "page": "http://127.0.0.1:3144/start-project",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/158.0.0.0",
+    "score": {
+      "performance": 99,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 925.0382,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 141,
+    "speed-index": 1018.2130679984086,
+    "first-contentful-paint": 925.0382,
+    "bytes": 303099,
+    "stage": "final build"
   }
 ]

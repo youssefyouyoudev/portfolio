@@ -62,3 +62,66 @@ test("Locale selector uses published alternates", async ({ page }) => {
   await expect(page).toHaveURL(/ar\/projects\/erplus/);
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
 });
+
+test("First paint fetches just the active dark scene and theme switching loads daylight", async ({
+  page,
+}) => {
+  const scenes = new Set<string>();
+  page.on("response", (response) => {
+    const path = new URL(response.url()).pathname;
+    if (/^\/brand\/(dark|light)(768|1536)\.webp$/.test(path) && response.ok())
+      scenes.add(path);
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator(".still")).toHaveCSS("opacity", "1");
+  expect([...scenes]).toEqual(["/brand/dark768.webp"]);
+  await page.locator(".yy-theme-toggle").click();
+  await expect.poll(() => scenes.has("/brand/light768.webp")).toBe(true);
+  await expect
+    .poll(() =>
+      page
+        .locator(".scenery")
+        .evaluate((el) => getComputedStyle(el, "::before").opacity),
+    )
+    .toBe("1");
+  expect(scenes.size).toBe(2);
+});
+
+test("Legacy inquiry choices preserve localized payloads without contacting the CRM", async ({
+  page,
+}) => {
+  const bodies: Record<string, unknown>[] = [];
+  await page.route("**/api/contact", (route) => {
+    bodies.push(route.request().postDataJSON());
+    return route.fulfill({ status: 201, json: { message: "Local fixture" } });
+  });
+  for (const locale of ["en", "fr", "ar"]) {
+    const prefix = locale === "en" ? "" : "/" + locale;
+    await page.goto(prefix + "/start-project?service=Automation&market=EUR");
+    const form = page.locator(".yy-form");
+    await expect(form.locator("[name=project_type]")).toHaveValue("Automation");
+    await form
+      .locator("[name=message]")
+      .fill("Automate a recurring weekly inventory report.");
+    for (let i = 0; i < 2; i++)
+      await form.locator("button[type=submit]").click();
+    await form.locator("[name=name]").fill("Test fixture");
+    await form.locator("[name=email]").fill("fixture@example.com");
+    await form.locator("[name=privacy_acknowledged]").check();
+    await form.locator("button[type=submit]").click();
+    await expect(page.locator(".yy-success")).toBeVisible();
+    expect(bodies.at(-1)).toMatchObject({
+      project_type: "Automation",
+      inquiry_kind: "automation",
+      market: "EUR",
+      preferred_language: locale,
+      privacy_acknowledged: true,
+    });
+  }
+  expect(bodies).toHaveLength(3);
+  await page.goto("/start-project?service=unrecognized");
+  await expect(page.locator("[name=project_type]")).toHaveValue("Other");
+  await page.goto("/start-project/website?service=Automation");
+  await expect(page.locator("[name=project_type]")).toHaveValue("B2B website");
+});

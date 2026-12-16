@@ -274,27 +274,43 @@ html.dark .yy-symbol {
   pointer-events: none;
   direction: ltr;
 }
+/* Paint the edge fades with the image. This avoids a full-size mask layer.
+   Keep the outgoing bitmap through its fade, then release it. */
+.scenery {
+  --day: url(/brand/light1536.webp);
+  --night: url(/brand/dark1536.webp);
+  --edge: url(/brand/edge-light.webp);
+  --top: url(/brand/fade-light.webp);
+  --fade-height: 16%;
+}
+.dark .scenery {
+  --edge: url(/brand/edge-dark.webp);
+  --top: url(/brand/fade-dark.webp);
+}
 .scenery:before,
 .scenery:after {
   position: absolute;
   content: "";
   inset: 0;
-  background: center/cover url(/brand/light1536.webp);
-  mask-image:
-    linear-gradient(to right, transparent, #000 42%),
-    linear-gradient(transparent, black 16%);
-  mask-composite: intersect;
-  transition: opacity 0.7s;
-}
-.scenery:after {
-  background-image: url(/brand/dark1536.webp);
+  background:
+    var(--edge) left top / 42% 100% no-repeat,
+    var(--top) left top / 100% var(--fade-height) no-repeat,
+    var(--plate, none) center/cover no-repeat;
   opacity: 0;
+  transition:
+    opacity 0.7s,
+    background-image 0s 0.7s allow-discrete;
+}
+html:not(.dark) .scenery:before {
+  --plate: var(--day);
 }
 .dark .scenery:after {
-  opacity: 1;
+  --plate: var(--night);
 }
-.dark .scenery:before {
-  opacity: 0;
+html:not(.dark) .scenery:before,
+.dark .scenery:after {
+  opacity: 1;
+  transition-delay: 0s;
 }
 [dir="rtl"] .scenery {
   left: 0;
@@ -319,8 +335,7 @@ html.dark .yy-symbol {
   content: "";
   position: absolute;
   inset: 85% 5% 7% 15%;
-  background: radial-gradient(ellipse, #1b0e00ce, transparent 69%);
-  filter: blur(2px);
+  background: url(/brand/shelf-shadow.webp) center / 100% 100% no-repeat;
 }
 .sculpture canvas,
 .still {
@@ -348,39 +363,25 @@ html.dark .yy-symbol {
   left: 15%;
   top: 21%;
   transform: rotate(-32deg);
-  border: 1px solid color-mix(in srgb, var(--yy-gold) 52%, transparent);
-  border-radius: 50%;
-  mask-image: linear-gradient(
-    150deg,
-    transparent 8%,
-    black 40%,
-    black 78%,
-    transparent
-  );
+  color: var(--yy-gold);
 }
-.orbit i {
+.orbit-track {
+  width: 100%;
+  height: 100%;
+  opacity: 0.52;
+}
+.orbit-star {
   position: absolute;
   top: -16px;
   left: 52%;
   width: 25px;
   height: 36px;
   transform: rotate(32deg);
-  background: var(--yy-gold);
-  clip-path: polygon(
-    50% 0,
-    55% 45%,
-    100% 50%,
-    55% 54%,
-    50% 100%,
-    45% 54%,
-    0 50%,
-    45% 45%
-  );
+  fill: currentColor;
 }
 @keyframes enter {
   from {
     transform: translateY(14px);
-
   }
 }
 @media (max-width: 960px) {
@@ -444,13 +445,14 @@ html.dark .yy-symbol {
     width: 110%;
     margin: -2% -5% 0;
   }
-  .scenery:before,
-  .scenery:after {
-    mask-image: linear-gradient(transparent, black 23%);
-    background-image: url(/brand/light768.webp);
+  .scenery {
+    --day: url(/brand/light768.webp);
+    --night: url(/brand/dark768.webp);
+    --fade-height: 23%;
   }
-  .scenery:after {
-    background-image: url(/brand/dark768.webp);
+  .scenery,
+  .dark .scenery {
+    --edge: none;
   }
   .sculpture {
     left: 21%;
@@ -478,15 +480,11 @@ html.dark .yy-symbol {
   border: 1px solid var(--yy-border);
   border-radius: 30px;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 55% 105%, #c7924a42, transparent 55%),
-    linear-gradient(125deg, var(--yy-bg), var(--yy-surface));
+  background: var(--yy-surface) url(/brand/studio-light.webp) center / 100% 100%;
   scroll-margin-top: 100px;
 }
 .dark .flagship {
-  background:
-    radial-gradient(ellipse at 55% 105%, #d49a483d, transparent 55%),
-    linear-gradient(127deg, #091511, #193029 53%, #07120f);
+  background-image: url(/brand/studio-dark.webp);
 }
 .flag-copy h2 {
   font-size: clamp(56px, 6vw, 102px);
@@ -508,7 +506,7 @@ html.dark .yy-symbol {
   margin: auto;
   perspective: 1100px;
   transform: rotate(-2deg);
-  filter: drop-shadow(0 25px 15px #07070455);
+
   transition: transform 0.7s;
 }
 .device:hover {
@@ -523,6 +521,7 @@ html.dark .yy-symbol {
   transform-origin: bottom;
   box-shadow:
     -4px 2px #48423e,
+    0 25px 30px #07070455,
     inset 1px 1px 5px #fff5;
 }
 .lid img {
@@ -555,7 +554,9 @@ html.dark .yy-symbol {
   transform-origin: top;
   transform: rotateY(13deg) skewX(47deg) scaleY(0.64);
   border-radius: 0 0 3% 3%;
-  box-shadow: 0 6px 1px #554f46;
+  box-shadow:
+    0 6px 1px #554f46,
+    0 25px 30px #07070455;
 }
 .keyboard:before,
 .keyboard:after {
@@ -932,7 +933,6 @@ html.dark .yy-symbol {
     @keyframes rise {
       from {
         translate: 0 28px;
-
       }
       to {
         translate: 0;
@@ -948,7 +948,7 @@ html.dark .yy-symbol {
   padding-block: clamp(42px, 5vw, 90px);
   border-bottom: 1px solid var(--yy-border);
   margin-bottom: 36px;
-  background: radial-gradient(ellipse at 85% 100%, #d2af761e, transparent 56%);
+  background: url(/brand/header-lighting.webp) center / 100% 100% no-repeat;
 }
 .yy-page-header h1,
 .editorial h1,
@@ -982,7 +982,10 @@ html.dark .yy-symbol {
 }
 .yy-form.yy-panel {
   padding: clamp(20px, 3.5vw, 58px);
-  background: linear-gradient(150deg, var(--yy-surface), var(--yy-bg));
+  background: var(--yy-surface) url(/brand/form-light.webp) center / 100% 100%;
+}
+.dark .yy-form.yy-panel {
+  background-image: url(/brand/form-dark.webp);
 }
 .yy-form .yy-field {
   font-size: 16px;
@@ -1110,7 +1113,7 @@ html.dark .yy-symbol {
       color 0.35s,
       border-color 0.4s;
   }
-  .orbit i {
+  .orbit-star {
     animation: glint 2.4s ease-in-out 2 alternate;
   }
   @keyframes glint {
@@ -1136,17 +1139,32 @@ html.dark .yy-symbol {
   }
 }
 
-@media (max-width:760px) {
-  .inquiry-layout .yy-form {grid-row:1}
-  .yy-page-header:has(+ .yy-content .inquiry-layout) {padding-block:26px;margin-bottom:18px}
-  .yy-page-header:has(+ .yy-content .inquiry-layout) h1 {font-size:38px;margin:12px 0}
-  .yy-page-header:has(+ .yy-content .inquiry-layout) p:last-child {font-size:14px;line-height:1.6}
+@media (max-width: 760px) {
+  .inquiry-layout .yy-form {
+    grid-row: 1;
+  }
+  .yy-page-header:has(+ .yy-content .inquiry-layout) {
+    padding-block: 26px;
+    margin-bottom: 18px;
+  }
+  .yy-page-header:has(+ .yy-content .inquiry-layout) h1 {
+    font-size: 38px;
+    margin: 12px 0;
+  }
+  .yy-page-header:has(+ .yy-content .inquiry-layout) p:last-child {
+    font-size: 14px;
+    line-height: 1.6;
+  }
 }
-@media(min-width:1701px){
- .scenery {mask-image:linear-gradient(to right,black 92%,transparent)}
- [dir=rtl] .scenery {mask-image:linear-gradient(to left,black 92%,transparent)}
+@media (min-width: 1701px) {
+  .scenery {
+    mask-image: linear-gradient(to right, black 92%, transparent);
+  }
+  [dir="rtl"] .scenery {
+    mask-image: linear-gradient(to left, black 92%, transparent);
+  }
 }
-.signature ~ :is(.yy-founder,.lab,.yy-faq,.yy-work) {
- content-visibility:auto;
- contain-intrinsic-size:auto 640px
+.signature ~ :is(.yy-founder, .lab, .yy-faq, .yy-work) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
 }

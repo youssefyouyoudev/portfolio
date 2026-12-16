@@ -13,7 +13,7 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
     <footer className="yy-footer">
       <div className="yy-container">
         <div className="yy-footer-top">
-          <Link href={localePath(locale)}>
+          <Link href={localePath(locale)} prefetch={false}>
             <Brand />
           </Link>
           <p>{t.footer}</p>
@@ -57,7 +57,7 @@ export async function Frame({
       dir={locale === "ar" ? "rtl" : "ltr"}
     >
       <LocaleDocument locale={locale} />
-      <Navbar locale={locale} content={content} />
+      <Navbar locale={locale} nav={content.nav} />
       <main id="main-content">{children}</main>
       <Footer locale={locale} />
     </div>

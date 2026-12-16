@@ -55,7 +55,11 @@ export function Sculpture() {
     function detach() {
       for (const event of events) window.removeEventListener(event, activate);
     }
-    function activate() {
+    function activate(event: Event) {
+      // A menu or theme change should not compete with WebGL initialization.
+      if (event.type !== "scroll" && event.target instanceof Element) {
+        if (!event.target.closest(".signature") || event.target.closest("a, button")) return;
+      }
       detach();
       void load();
     }
@@ -72,7 +76,32 @@ export function Sculpture() {
   return (
     <div className="scenery" aria-hidden="true">
       <div className="orbit">
-        <i />
+        <svg
+          className="orbit-track"
+          viewBox="0 0 690 226"
+          preserveAspectRatio="none"
+        >
+          <defs>
+            <linearGradient id="orbit-ink" x1="18%" y1="-6%" x2="82%" y2="106%">
+              <stop offset=".08" stopColor="currentColor" stopOpacity="0" />
+              <stop offset=".4" stopColor="currentColor" />
+              <stop offset=".78" stopColor="currentColor" />
+              <stop offset="1" stopColor="currentColor" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <ellipse
+            cx="345"
+            cy="113"
+            rx="344"
+            ry="112"
+            stroke="url(#orbit-ink)"
+            fill="none"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+        <svg className="orbit-star" viewBox="0 0 25 36">
+          <path d="M12.5 0 14 16 25 18 14 19.5 12.5 36 11 19.5 0 18 11 16Z" />
+        </svg>
       </div>
       <div className="sculpture">
         <canvas ref={ref} />

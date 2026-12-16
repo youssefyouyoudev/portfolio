@@ -3,15 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Globe2, ArrowUpRight, Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
-import {
-  copy,
-  languages,
-  Locale,
-  localePath,
-  locales,
-} from "@/lib/consultancy";
+import { languages, Locale, localePath, locales } from "@/lib/consultancy";
 import { usePathname } from "next/navigation";
-import type { CommercialCopy } from "@/lib/commercial-copy";
 import { ContactChannels } from "@/components/consultancy/ContactChannels";
 import { MarketPicker } from "@/components/consultancy/Market";
 export function Brand() {
@@ -27,12 +20,19 @@ export function Brand() {
 }
 export function Navbar({
   locale = "en",
-  content,
+  nav = [
+    "Home",
+    "Services",
+    "Solutions",
+    "Our Work",
+    "Pricing",
+    "About",
+    "Insights",
+  ],
 }: {
   locale?: Locale;
-  content?: CommercialCopy;
+  nav?: readonly string[];
 }) {
-  const t = content ?? copy[locale];
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null),
     drawer = useRef<HTMLElement>(null);
@@ -120,10 +120,10 @@ export function Navbar({
             : "Skip to content"}
       </a>
       <div className="yy-container yy-nav-inner">
-        <Link href={localePath(locale)}>
+        <Link href={localePath(locale)} prefetch={false}>
           <Brand />
         </Link>
-        <nav className="yy-desktop-links" aria-label={t.nav[0]}>
+        <nav className="yy-desktop-links" aria-label={nav[0]}>
           {[3, 1, 2, 6, 5]
             .map((n) => links[n])
             .map((href, i) => (
@@ -216,7 +216,7 @@ export function Navbar({
               href={localePath(locale, href)}
               onClick={() => setOpen(false)}
             >
-              {t.nav[i]}
+              {nav[i]}
             </Link>
           ))}
           <Link
