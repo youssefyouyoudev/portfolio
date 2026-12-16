@@ -44,7 +44,6 @@ export function Workstation({
           {dark && screen(dark)}
         </div>
         <div className="keyboard" />
-        <div className="base" />
       </div>
       <div className="features">
         {tabs.map((item, i) => {

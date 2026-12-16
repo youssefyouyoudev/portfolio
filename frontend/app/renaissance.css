@@ -1,16 +1,13 @@
-@import "@fontsource-variable/manrope";
-@import "@fontsource/instrument-serif/latin-400.css";
-@import "@fontsource/instrument-serif/latin-400-italic.css";
 @import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
 @import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
 @import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
 
 html:root {
-  --font-heading: "Manrope Variable", Arial, sans-serif;
+  --font-heading: var(--manrope), Arial, sans-serif;
   --font-geist-sans: var(--font-heading);
   --font-arabic: "IBM Plex Sans Arabic";
   --font-geist-mono: monospace;
-  --serif: "Instrument Serif", Georgia, serif;
+  --serif: var(--instrument), Georgia, serif;
   --forest: #0d3025;
   --emerald: #176b50;
   --champagne: #d2af76;
@@ -383,7 +380,7 @@ html.dark .yy-symbol {
 @keyframes enter {
   from {
     transform: translateY(14px);
-    opacity: 0.4;
+
   }
 }
 @media (max-width: 960px) {
@@ -935,7 +932,7 @@ html.dark .yy-symbol {
     @keyframes rise {
       from {
         translate: 0 28px;
-        opacity: 0.86;
+
       }
       to {
         translate: 0;
@@ -957,7 +954,7 @@ html.dark .yy-symbol {
 .editorial h1,
 .yy-final h1 {
   font-size: clamp(44px, 5.6vw, 92px);
-  max-width: 23ch;
+  max-width: 14em;
 }
 .yy-page-header p {
   max-width: 66ch;
@@ -1114,7 +1111,7 @@ html.dark .yy-symbol {
       border-color 0.4s;
   }
   .orbit i {
-    animation: glint 5s ease-in-out infinite alternate;
+    animation: glint 2.4s ease-in-out 2 alternate;
   }
   @keyframes glint {
     to {
@@ -1137,4 +1134,19 @@ html.dark .yy-symbol {
   .signature li {
     font-size: 10px;
   }
+}
+
+@media (max-width:760px) {
+  .inquiry-layout .yy-form {grid-row:1}
+  .yy-page-header:has(+ .yy-content .inquiry-layout) {padding-block:26px;margin-bottom:18px}
+  .yy-page-header:has(+ .yy-content .inquiry-layout) h1 {font-size:38px;margin:12px 0}
+  .yy-page-header:has(+ .yy-content .inquiry-layout) p:last-child {font-size:14px;line-height:1.6}
+}
+@media(min-width:1701px){
+ .scenery {mask-image:linear-gradient(to right,black 92%,transparent)}
+ [dir=rtl] .scenery {mask-image:linear-gradient(to left,black 92%,transparent)}
+}
+.signature ~ :is(.yy-founder,.lab,.yy-faq,.yy-work) {
+ content-visibility:auto;
+ contain-intrinsic-size:auto 640px
 }

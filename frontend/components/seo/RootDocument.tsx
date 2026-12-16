@@ -1,3 +1,4 @@
+import localFont from "next/font/local";
 import type { Metadata } from "next";
 
 import { ConsentAnalytics } from "@/components/analytics/ConsentAnalytics";
@@ -12,6 +13,16 @@ import "@/app/globals.css";
 import "@/app/consultancy.css";
 import "@/app/renaissance.css";
 
+const manrope = localFont({
+ src: "../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
+ weight: "200 800",variable:"--manrope"
+});
+const instrument = localFont({
+ src: [
+ {path:"../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2",weight:"400",style:"normal"},
+ {path:"../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2",weight:"400",style:"italic"}
+ ],variable:"--instrument",adjustFontFallback:"Times New Roman"
+});
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 export const documentMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -69,7 +80,7 @@ export function RootDocument({
     <html
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
-      className="h-full antialiased"
+      className={ [manrope.variable,instrument.variable,"h-full antialiased"].join(" ") }
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
