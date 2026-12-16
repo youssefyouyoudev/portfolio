@@ -1,0 +1,27 @@
+@import "@fontsource-variable/manrope";
+@import "@fontsource/instrument-serif/latin-400.css";
+@import "@fontsource/instrument-serif/latin-400-italic.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+
+html:root {
+ --font-heading:"Manrope Variable",Arial,sans-serif;--font-geist-sans:var(--font-heading);--font-arabic:"IBM Plex Sans Arabic";--font-geist-mono:monospace;
+ --serif:"Instrument Serif",Georgia,serif;
+ --forest:#0d3025;--emerald:#176b50;--champagne:#d2af76;--ivory:#f7f3eb;--stone:#a5ada6;--obsidian:#091612;
+ --yy-bg:#fcf8f1;--yy-text:var(--forest);--yy-muted:#38443f;--yy-primary:#08452f;--yy-on-primary:white;--yy-surface:var(--ivory);--yy-elevated:#efe6d6;--yy-border:#d9d1c5;--yy-gold:#995612;
+ --background:var(--yy-bg);--foreground:var(--yy-text);
+}
+html.dark {--yy-bg:#071410;--yy-text:var(--ivory);--yy-muted:#c5cec7;--yy-primary:#f4dfbf;--yy-on-primary:#091612;--yy-surface:#0e201a;--yy-elevated:#19342a;--yy-border:#32463c;--yy-gold:#edc183;}
+html .yy-site {font-family:var(--font-heading)}
+html .yy-site:is([lang=en],[lang=fr]) :is(h1,h2){font-family:var(--serif);font-weight:400;letter-spacing:-.018em;line-height:1.02;text-wrap:balance}
+html .yy-site em{font-style:italic;color:var(--yy-gold)}
+html .yy-site[lang=ar] em{font-style:normal}
+html .yy-container {max-width:1500px;width:89%}
+html .yy-site .yy-button{border-radius:10px;font-weight:700}
+html .yy-site .yy-button-secondary{border-color:currentColor}
+html .yy-site .yy-eyebrow {color:var(--yy-text)!important;font-size:11px;letter-spacing:.14em}
+.yy-eyebrow:before{content:"";display:inline-block;background:var(--yy-gold);width:7px;height:7px;border-radius:50%;margin-inline-end:10px}
+.yy-site[dir=rtl] :is(.yy-eyebrow,small){letter-spacing:normal}
+@media(max-width:760px){html .yy-container{width:90%}}
+@media(prefers-reduced-motion:reduce){html:root{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

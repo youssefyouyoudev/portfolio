@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Manrope, IBM_Plex_Sans_Arabic } from "next/font/google";
+
 import { ConsentAnalytics } from "@/components/analytics/ConsentAnalytics";
 import { AnalyticsEvents } from "@/components/analytics/AnalyticsEvents";
 import { LazyChat } from "@/components/chatbot/LazyChat";
@@ -10,21 +10,9 @@ import { siteUrl } from "@/lib/site";
 import {professionalContact,officialSameAs} from "@/lib/professional-contact";
 import "@/app/globals.css";
 import "@/app/consultancy.css";
+import "@/app/renaissance.css";
 
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
-const heading = Manrope({ variable: "--font-heading", subsets: ["latin"], display: "swap" });
-const arabic = IBM_Plex_Sans_Arabic({ variable: "--font-arabic", subsets: ["arabic"], weight: ["400", "500", "600", "700"], display: "swap" });
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const documentMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   icons: { apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] },
@@ -81,7 +69,7 @@ export function RootDocument({
     <html
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
-      className={`${geistSans.variable} ${geistMono.variable} ${heading.variable} ${arabic.variable} h-full antialiased`}
+      className="h-full antialiased"
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">

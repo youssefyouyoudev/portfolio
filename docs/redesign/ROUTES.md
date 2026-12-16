@@ -1,0 +1,49 @@
+# Public route inventory
+
+- 
+- about/
+- blog/
+- contact/
+- cookies/
+- cv/
+- cv-download/
+- faq/
+- for-agencies/
+- free-website-audit/
+- hire-laravel-react-developer/
+- how-we-work/
+- international/
+- local-web-developer-morocco/
+- morocco/
+- morocco-full-stack-developer/
+- nador-full-stack-developer/
+- pricing/
+- privacy-policy/
+- project-estimate/
+- projects/
+- remote-full-stack-developer/
+- roadmap/
+- services/
+- solutions/
+- start-project/
+- terms-and-conditions/
+- work-with-me/
+- ar/cv/
+- ar/cv-download/
+- ar/web-developer-nador/
+- ar/[[...path]]/
+- fr/cv/
+- fr/cv-download/
+- fr/developpeur-laravel-maroc/
+- fr/developpeur-react-nextjs-maroc/
+- fr/developpeur-web-nador/
+- fr/[[...path]]/
+- blog/[slug]/
+- locations/[slug]/
+- projects/[slug]/
+- services/developpement-saas-nador/
+- services/maintenance-support/
+- services/[slug]/
+- start-project/[service]/
+
+Localized catch-alls share the commercial paths in components/consultancy/Pages.tsx. See app/sitemap.ts for expanded slugs, article and city coverage. Global 404 and metadata endpoints are separate.
