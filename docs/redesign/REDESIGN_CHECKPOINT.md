@@ -11,3 +11,7 @@ Baseline 182057e51bc2634d9d6fdded36636f04686cd2ca on clean main. Branch codex/re
 5. Fixed footer wrapping, captured WebGL RGBA directly, deferred renderer until pointer, touch or scroll. Locale switch follows hreflang. Added tests/renaissance.spec.ts. Lint exit 0, build completed. Static HTML audit found no localhost OG images. Next run Lighthouse and regression tests at 127.0.0.1:3142.
 
 6. Final frontend build and lint passed. 24 regression tests and 4 case-study checks passed on port 3144, 148 sitemap paths returned 200. Reviewed all requested widths, pointer response and context loss. See QA_REPORT.md for the acceptance register and lighthouse.json for misses. Next prepare release gates.
+
+7. Owner review candidate bf1bbdc. RELEASE.md covers backup, promotion and rollback. No backend or deployment diff. See git diff --name-only 182057e..HEAD for the complete manifest. Preview at http://127.0.0.1:3144 uses reviewed data and loopback only. Rebuild and start with the two QA_REPORT environment overrides if the server exits.
+
+Next action: record a Chrome performance trace of a cold homepage navigation and first interaction on representative mobile hardware. Investigate the unattributed blocking task, repeat Lighthouse and verify inquiry delivery in an isolated staging CRM and mail sink. Complete manual accessibility, physical device and remaining CMS visual checks before approval. Do not merge or deploy without owner approval.
