@@ -1,3 +1,3 @@
-import { CommercePage, commerceMetadata } from "@/components/consultancy/Pages";
+import { InquiryPage, commerceMetadata } from "@/components/consultancy/InquiryPage";
 export const metadata = commerceMetadata("for-agencies","en");
-export default function Page() { return <CommercePage path="for-agencies"/>; }
+export default function Page() { return <InquiryPage path="for-agencies"/>; }

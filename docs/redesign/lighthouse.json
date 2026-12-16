@@ -304,5 +304,77 @@
     "first-contentful-paint": 925.0382,
     "bytes": 303099,
     "stage": "final build"
+  },
+  {
+    "page": "http://127.0.0.1:3144/start-project",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 97,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 946.6229000000001,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 189.99999999999932,
+    "speed-index": 1637.6810731506475,
+    "first-contentful-paint": 946.6229000000001,
+    "bytes": 291569,
+    "stage": "mobile inquiry optimization"
+  },
+  {
+    "page": "http://127.0.0.1:3144/start-project",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 97,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 928.0572999999999,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 188.99999999999977,
+    "speed-index": 933.8949180027752,
+    "first-contentful-paint": 928.0572999999999,
+    "bytes": 291569,
+    "stage": "mobile inquiry optimization"
+  },
+  {
+    "page": "http://127.0.0.1:3144/start-project",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 96,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 930.0509999999999,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 240.99999999999955,
+    "speed-index": 1202.0057819061528,
+    "first-contentful-paint": 930.0509999999999,
+    "bytes": 291569,
+    "stage": "mobile inquiry optimization"
+  },
+  {
+    "page": "http://127.0.0.1:3144/start-project",
+    "version": "13.8.0",
+    "profile": "desktop",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 100,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 267.0014,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 20,
+    "speed-index": 373.0180680835954,
+    "first-contentful-paint": 267.0014,
+    "bytes": 353859,
+    "stage": "mobile inquiry optimization"
   }
 ]

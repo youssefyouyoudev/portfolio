@@ -19,7 +19,7 @@ Local Windows production build, Chromium via Playwright, 16 December 2026. This 
 |13|Inquiry and CRM|NOT VERIFIED|Client payload, privacy acknowledgement, server failure recovery and admin fixture exercised. Real persistence, Filament and email delivery intentionally untested.|
 |14|SEO architecture|PASS|All 200 generated public HTML files outside admin and internal error pages included H1, title, description, absolute HTTPS canonical and OG image, and JSON-LD. Sample alternates, robots directives and redirects tested. Next emitted a metadataBase warning. No localhost OG URLs in that scan.|
 |15|Homepage performance target|PASS|See measurements below. Field INP NOT VERIFIED.|
-|16|Build, lint and tests|PASS|Production build, lint and 30 selected browser tests. The entire historical suite was not run.|
+|16|Build, lint and tests|PASS|Production build, lint and 31 selected browser tests. The entire historical suite was not run.|
 |17|Screenshots|PASS|See screenshots directory.|
 |18|Asset inventory|PASS|ASSET_INVENTORY.md|
 |19|Deployment and rollback|PASS|RELEASE.md. No merge or deployment.|
@@ -32,17 +32,18 @@ Run in frontend with COMMERCIAL_CATALOG_SOURCE=reviewed and NEXT_PUBLIC_API_URL=
 - Browser samples at 360, 390, 430, 768, 1024, 1440 and 1920 pixels included both themes and all three languages across the sample. Additional 320 px footer regression corrected. Inspection of the selected work, inquiry and About informed layout adjustments. Full-length captures force below-fold content to render for capture.
 - Decorative 3D starts on hero interaction or scroll. The hero environment is pre-rendered scenery and the model is live WebGL. SSR copy, still, buttons and links remain usable without WebGL. No animation frame rate guarantee on physical devices.
 
-- PASS 26 Playwright tests in consultancy, phase-4, phase-6, phase-6-1 and renaissance specs. Four additional phase-3 tests passed with the filter "all seven|reduced motion|case studies, library|case-study modal". Coverage includes all seven localized project galleries, modal focus restoration, axe, consent, private admin fixtures, alternate routes, no-JS rendering, inquiry retries and demo isolation.
+- PASS 27 Playwright tests in consultancy, phase-4, phase-6, phase-6-1 and renaissance specs. Four additional phase-3 tests passed with the filter "all seven|reduced motion|case studies, library|case-study modal". Coverage includes all seven localized project galleries, modal focus restoration, axe, consent, private admin fixtures, alternate routes, no-JS rendering, inquiry retries and demo isolation.
 - PASS all 148 unique paths from local sitemap.xml returned 200 without redirects. robots.txt and opengraph-image returned 200. This verifies preview availability only.
 - Fixed observed regressions in narrow footer wrapping, light theme fallback transparency, hero entrance contrast and duplicate inquiry copy. The form now appears ahead of contact links on narrow screens.
+- At 390 px, the new automation inquiry test checked that missing privacy acknowledgement blocked submission. A mocked 503 followed by 201 preserved the full payload and idempotency key, including the brief, tools, service, EUR market and attribution.
 - No live inquiries, database changes or real email sends. The reviewed preview API is intentionally offline. Authentication, live data and real email delivery remain owner-approved staging checks.
 
 - Optimized inquiry pages now pre-render in all three languages, with service slugs selected on the server. Legacy service query values use the client-side allowlist after hydration, like the existing package selector. The no-script email option remains. Home links no longer prefetch the homepage artwork on other routes.
 - Reviewed 1440 px light and 390 px dark screenshots against the checked-in references. Mean absolute RGB differences were 1.69 and 3.21 on a 255-point scale, including WebP compression. Pointer movement changed the 1440 px WebGL canvas and forced context loss returned the still to full opacity.
 
-## Lighthouse 13.8.0 · homepage PASS
+## Lighthouse 13.8.0 · homepage and inquiry PASS
 
-### Final build
+### Latest results by route
 
 Lighthouse performance scores from local production builds with the same Chromium 159 binary used in the original review. Each cell represents one navigation unless multiple measurements are listed. Accessibility and SEO scored 100 and CLS was zero in every reported final run.
 
@@ -50,11 +51,25 @@ Lighthouse performance scores from local production builds with the same Chromiu
 |---|---:|---:|---:|---:|
 | Homepage | 98 | 99 | 1.76 s | 0.65 s |
 | Projects | 97 | 100 | 1.23 s | 0.33 s |
-| Start project | 90 median (90, 89, 94) | 100 | 0.93 s median | 0.27 s |
+| Start project | 97 median (97, 97, 96) | 100 | 0.93 s median | 0.27 s |
 
-PASS homepage and gallery. FAIL mobile inquiry in Chromium 159. Its median blocking time was 422 ms. The largest attributed task involved the Next.js bootstrap chunk. The inquiry workflow, validation and consent remain available. A separate cross-check with installed Chrome 158 on this same final build yielded homepage 99 mobile and 100 desktop and inquiry 99 mobile. Chrome cross-checks are not included in Chromium medians.
+### Mobile inquiry follow-up
 
-The final pass disabled speculative homepage prefetch from the logo, pre-rendered the three localized inquiry pages, and kept menu and theme interactions from starting WebGL. A live canvas check verified theme switching without WebGL initialization, pointer activation inside the hero, and fallback on context loss. A prior run had a transient Chrome screenshot error and a timeout during theme switching. All 30 selected tests passed together on the final build.
+PASS for /start-project in Playwright Chromium 159.0.8154.6. Three consecutive fresh processes on the local production build used the default mobile simulation. The desktop check used the desktop preset. Accessibility and SEO scored 100 throughout, with zero layout shift. The homepage and gallery rows retain their earlier measurements.
+
+| Mobile run | Performance | LCP | Total blocking time |
+|---|---:|---:|---:|
+| 1 | 97 | 947 ms | 190 ms |
+| 2 | 97 | 928 ms | 189 ms |
+| 3 | 96 | 930 ms | 241 ms |
+
+The previous mobile median was 90 (90, 89, 94) with 422 ms blocking time. The new median is 97 with 190 ms blocking time. See the mobile inquiry optimization entries in lighthouse.json. Installed Chrome results are excluded.
+
+The English inquiry routes now import a dedicated server component shared with the localized routes. The gallery and pricing chunk left the initial request list. Transfer fell from 303,099 bytes in the previous review to 291,569 bytes. An intermediate test with separate React boundaries hid links without JavaScript. Those boundaries were removed. On phones, offscreen contact and footer content can defer layout and paint. The form, navigation, contact links and footer remain server-rendered. The 390 × 864 light capture matched the reference layout, with mean absolute RGB difference 2.44 out of 255 including WebP compression.
+
+### Earlier homepage and gallery review
+
+The earlier pass disabled speculative homepage prefetch from the logo, pre-rendered the three localized inquiry pages, and kept menu and theme interactions from starting WebGL. A live canvas check verified theme switching without WebGL initialization, pointer activation inside the hero, and fallback on context loss. A prior run had a transient Chrome screenshot error and a timeout during theme switching. All 30 selected tests passed together on that build.
 
 ### Repeated homepage checks after optimizing the scene
 
@@ -69,7 +84,7 @@ The previous single runs recorded 1,663 ms mobile and 781 ms desktop blocking. C
 
 The six runs above preceded the final navigation and inquiry adjustments. Temporary CSS isolation experiments are excluded. See lighthouse.json for the individual scene and final-build measurements. These are local lab results. Public CDN, field INP and physical devices remain NOT VERIFIED.
 
-To reproduce, use the preview variables above with npm run build and npm run start -- -H 127.0.0.1 -p 3144. Set CHROME_PATH to the installed Playwright Chromium binary. Run the following once per profile three times, saving each JSON separately. Add --preset=desktop for the desktop profile.
+To reproduce, use the preview variables above with npm run build and npm run start -- -H 127.0.0.1 -p 3144. Set CHROME_PATH to the installed Playwright Chromium binary. For the inquiry check use /start-project in the command below. Run three mobile navigations and one desktop navigation, saving each JSON separately. Add --preset=desktop for the desktop profile.
 
 ```sh
 lighthouse http://127.0.0.1:3144/ --only-categories=performance,accessibility,seo --chrome-flags="--headless --disable-extensions" --output=json --output-path=./report.json

@@ -125,3 +125,46 @@ test("Legacy inquiry choices preserve localized payloads without contacting the 
   await page.goto("/start-project/website?service=Automation");
   await expect(page.locator("[name=project_type]")).toHaveValue("B2B website");
 });
+
+test("Mobile inquiry keeps the brief and retry key after a temporary CRM error", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 864 });
+  const attempts: { key: string; payload: Record<string, unknown> }[] = [];
+  await page.route("**/api/contact", (route) => {
+    const request = route.request();
+    attempts.push({
+      key: request.headers()["idempotency-key"],
+      payload: request.postDataJSON(),
+    });
+    return route.fulfill({ status: attempts.length === 1 ? 503 : 201, json: {} });
+  });
+  await page.goto("/start-project/automation?market=EUR&utm_source=localqa");
+  const form = page.locator(".yy-form");
+  const submit = form.locator('button[type="submit"]');
+  const brief = "Route incoming requests to the correct operations team.";
+  await form.locator("[name=message]").fill(brief);
+  await submit.click();
+  await form.locator("[name=current_tools]").fill("Spreadsheets");
+  await submit.click();
+  await form.locator("[name=name]").fill("Local QA");
+  await form.locator("[name=email]").fill("fixture@example.com");
+  const consent = form.locator("[name=privacy_acknowledged]");
+  await submit.click();
+  await expect(consent).toBeFocused();
+  expect(attempts).toHaveLength(0);
+  await consent.check();
+  await submit.click();
+  await expect(form.getByRole("alert")).toBeVisible();
+  await submit.click();
+  await expect(page.locator(".yy-success")).toBeVisible();
+  expect(attempts).toHaveLength(2);
+  expect(attempts[0].key).toBeTruthy();
+  expect(attempts[1]).toEqual(attempts[0]);
+  expect(attempts[0].payload).toMatchObject({
+    message: brief,
+    project_type: "Automation",
+    current_tools: "Spreadsheets",
+    market: "EUR",
+    privacy_acknowledged: true,
+    attribution: { utm_source: "localqa" },
+  });
+});

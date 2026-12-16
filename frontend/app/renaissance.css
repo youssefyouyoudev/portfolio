@@ -1168,3 +1168,13 @@ html:not(.dark) .scenery:before,
   content-visibility: auto;
   contain-intrinsic-size: auto 640px;
 }
+
+/* On phones the supporting links follow the form. Keep them in the server
+   HTML while deferring their layout and paint until near the viewport. */
+@media (max-width: 760px) {
+  .inquiry-layout > section,
+  .yy-site:has(.inquiry-layout) .yy-footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 360px;
+  }
+}

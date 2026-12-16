@@ -1,5 +1,5 @@
-import { CommercePage, commerceMetadata } from "@/components/consultancy/Pages";
+import { InquiryPage, commerceMetadata } from "@/components/consultancy/InquiryPage";
 export const metadata=commerceMetadata("start-project","en");
 export default function Page() {
-  return <CommercePage path="start-project" />;
+  return <InquiryPage path="start-project" />;
 }
