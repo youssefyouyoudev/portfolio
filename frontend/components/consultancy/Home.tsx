@@ -114,7 +114,20 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
               <ArrowUpRight size={17} />
             </Link>
           </div>
-          <Workstation gallery={erp.gallery} locale={locale} />
+          {/* Send only the current language and the screens the laptop can display. */}
+          <Workstation
+            gallery={erp.gallery
+              .filter(({ width, height }) => width > height)
+              .map(({ id, src, width, height, alt, label, caption }) => ({
+                id,
+                src,
+                width,
+                height,
+                alt: alt[locale],
+                label: label[locale],
+                caption: caption[locale],
+              }))}
+          />
         </section>
       )}
       <section id="services" className="yy-container expertise">

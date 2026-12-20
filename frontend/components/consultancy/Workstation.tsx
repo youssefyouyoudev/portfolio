@@ -9,28 +9,25 @@ import {
   LayoutDashboard,
 } from "lucide-react";
 import type { CaseImage } from "@/lib/case-types";
-import type { Locale } from "@/lib/consultancy";
-export function Workstation({
-  gallery,
-  locale,
-}: {
-  gallery: CaseImage[];
-  locale: Locale;
-}) {
+type Screen = Pick<CaseImage, "id" | "src" | "width" | "height"> & {
+  alt: string;
+  label: string;
+  caption: string;
+};
+
+export function Workstation({ gallery }: { gallery: Screen[] }) {
   const [selected, choose] = useState("dashboard-light");
-  const tabs = gallery.filter(
-    (i) => i.width > i.height && i.id !== "dashboard-dark",
-  );
+  const tabs = gallery.filter((i) => i.id !== "dashboard-dark");
   const current = tabs.find((i) => i.id === selected) ?? tabs[0];
   if (!current) return null;
   const dark =
     current.id === "dashboard-light" &&
     gallery.find((i) => i.id === "dashboard-dark");
-  const screen = (image: CaseImage) => (
+  const screen = (image: Screen) => (
     <Image
       key={image.id}
       src={image.src}
-      alt={image.alt[locale]}
+      alt={image.alt}
       width={image.width}
       height={image.height}
       sizes="(max-width:900px) 88vw,45vw"
@@ -58,13 +55,13 @@ export function Workstation({
               onClick={() => choose(item.id)}
             >
               <Icon size={20} />
-              {item.label[locale]}
+              {item.label}
             </button>
           );
         })}
       </div>
       <p className="capture-note" aria-live="polite">
-        {current.caption[locale]}
+        {current.caption}
       </p>
     </>
   );
