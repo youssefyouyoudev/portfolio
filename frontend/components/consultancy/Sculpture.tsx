@@ -4,6 +4,7 @@ export function Sculpture() {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current!;
+    canvas.closest(".scenery")?.setAttribute("data-mounted", "");
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const device = navigator as Navigator & {
       deviceMemory?: number;

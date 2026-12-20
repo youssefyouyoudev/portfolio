@@ -297,6 +297,10 @@ html.dark .yy-symbol {
     var(--top) left top / 100% var(--fade-height) no-repeat,
     var(--plate, none) center/cover no-repeat;
   opacity: 0;
+}
+/* Paint the initial active plate immediately. Only theme switches crossfade. */
+.scenery[data-mounted]:before,
+.scenery[data-mounted]:after {
   transition:
     opacity 0.7s,
     background-image 0s 0.7s allow-discrete;
@@ -449,6 +453,12 @@ html:not(.dark) .scenery:before,
     --day: url(/brand/light768.webp);
     --night: url(/brand/dark768.webp);
     --fade-height: 23%;
+    /* Exact 50-byte fade textures, inlined to avoid a second request chain
+       on the mobile LCP background. Source: build-renaissance-layers.mjs. */
+    --top: url("data:image/webp;base64,UklGRioAAABXRUJQVlA4TB4AAAAvAcA/ELkKRPQ/dhGF6H9ALJjMnziNvpj4+c8C5wM=");
+  }
+  .dark .scenery {
+    --top: url("data:image/webp;base64,UklGRioAAABXRUJQVlA4TB4AAAAvAcA/ELkKRPQ/dhHR/4BYMBlE/s59czAQ858NcD4=");
   }
   .scenery,
   .dark .scenery {
