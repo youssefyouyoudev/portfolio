@@ -16,7 +16,7 @@ Local Windows production build, Chromium via Playwright, 16 December 2026. This 
 |10|Every public page|NOT VERIFIED|Templates covered. Individual visual inspection of every dynamic URL and CMS variant remains open.|
 |11|English, French, Arabic|PASS|Localized home, inquiry and case samples, Arabic RTL and alternate navigation checked.|
 |12|Accessible interaction|NOT VERIFIED|Keyboard, axe and Lighthouse evidence below. Full manual WCAG 2.2 AA and assistive technology review pending.|
-|13|Inquiry and CRM|PARTIAL|Real Laravel persistence, frontend CRM, Filament login and local SMTP delivery passed. Filament has no inquiry resource. See the Laravel verification below.|
+|13|Inquiry and CRM|PASS locally|Mobile submission, Laravel persistence, read-only Filament access, CRM edits and SMTP delivery verified together. See the Filament follow-up.|
 |14|SEO architecture|PASS|All 200 generated public HTML files outside admin and internal error pages included H1, title, description, absolute HTTPS canonical and OG image, and JSON-LD. Sample alternates, robots directives and redirects tested. Next emitted a metadataBase warning. No localhost OG URLs in that scan.|
 |15|Homepage performance target|PASS|See measurements below. Field INP NOT VERIFIED.|
 |16|Build, lint and tests|PASS|Production build, lint and 31 selected browser tests. The entire historical suite was not run.|
@@ -41,9 +41,28 @@ Run in frontend with COMMERCIAL_CATALOG_SOURCE=reviewed and NEXT_PUBLIC_API_URL=
 - Optimized inquiry pages now pre-render in all three languages, with service slugs selected on the server. Legacy service query values use the client-side allowlist after hydration, like the existing package selector. The no-script email option remains. Home links no longer prefetch the homepage artwork on other routes.
 - Reviewed 1440 px light and 390 px dark screenshots against the checked-in references. Mean absolute RGB differences were 1.69 and 3.21 on a 255-point scale, including WebP compression. Pointer movement changed the 1440 px WebGL canvas and forced context loss returned the still to full opacity.
 
-## Laravel inquiry verification · 16 December 2026
+## Filament inquiry follow-up
 
-**The mobile inquiry, CRM and local SMTP delivery passed. Filament sign-in passed. The installed Filament panel has no inquiry resource.**
+**PASS locally.** Filament administrators can browse `/admin/inquiries` and open `/admin/inquiries/{record}`. The read-only resource uses the same ContactMessage records as the frontend CRM. The Open CRM pipeline link uses the configured frontend origin and the existing `/admin/leads` destination. The CRM retains its own sign-in, edits, follow-ups and notification retries.
+
+### Integrated browser run
+
+1. Ran the reviewed Next.js build on loopback port 3144, Laravel on 3199 and an SMTP sink on 10258. Used a newly migrated SQLite file, temporary key and synthetic administrator. Playwright allowed only the local web origins.
+2. Submitted the automation form at 390 × 864 with EUR and localqa attribution. No lead appeared before consent. The API returned 201 and the success screen appeared. An identical replay returned 201 and a changed brief with the same key returned 409. One record and one mail job existed.
+3. Ran the database queue worker. The sink captured one owner alert and one requester confirmation for YY-000001. Verified recipients, Reply-To and both HTML and plain text. Only the owner received the brief and CRM link. The requester received the privacy link and inline PNG.
+4. Opened the protected inquiry list as a guest. Filament redirected to login and returned the administrator to the list after sign-in. Opened YY-000001 and verified the brief and notification history.
+5. Verified the resource's CRM link and used its destination after frontend admin login. Changed New to Qualified, saved a private note and activity, and received HTTP 200. Reloaded the Filament detail and verified all three changes. Independent SQLite checks confirmed the saved values. Four activity rows, two captured messages and zero pending or failed jobs remained.
+
+### Regression tests
+
+- PASS Laravel Pest suite, 47 tests and 353 assertions on in-memory SQLite. New tests cover guest and non-admin restrictions, escaped content, hidden replay hash, disabled mutations, unchanged database and queue on view, search, status filtering and soft deletion.
+- PASS Laravel Pint on the resource, pages and new feature tests.
+- PASS all 31 selected Playwright regressions listed above against the existing local production build.
+- External inbox delivery and production infrastructure were outside scope. No migration, dependency or frontend change was required.
+
+## Earlier Laravel inquiry verification · 16 December 2026
+
+**The mobile inquiry, CRM and local SMTP delivery passed. Filament sign-in passed. The inquiry resource was missing in that revision and has since been verified above.**
 
 Playwright Chromium 159 opened the production frontend on 127.0.0.1:3144. Laravel ran on 127.0.0.1:3199 with a temporary app key, a migrated SQLite database copied into a separate file for each scenario, a synthetic administrator, database queue and local SMTP listener on 127.0.0.1:10258. The browser allowed only these local web origins. No API mocks or mail fakes were used in the two end-to-end scenarios. The SMTP sink captured messages for example.test recipients and did not relay them.
 
@@ -53,7 +72,7 @@ Playwright Chromium 159 opened the production frontend on 127.0.0.1:3144. Larave
 | Persistence and replay | PASS | Identical replay returned 201. Changed brief under the same key returned 409. SQLite held one new lead and one mail job. Verified message, email, Automation, tools, EUR, source, consent timestamp and both hashes. IP and user agent were empty. |
 | CRM administration | PASS | Signed in through the frontend admin form, opened `/admin/leads`, selected the lead and saved a private note, activity and status change. PATCH returned 200. Reload and independent SQLite inspection confirmed the note and qualified status. Activity history attributed the change from new to qualified to the test admin. |
 | Filament access | PASS | The backend `/admin` redirected the guest to login. Administrator credentials opened the Filament 3.3.60 dashboard. |
-| Filament inquiry view | UNAVAILABLE | Registered panel routes were `/admin`, `/admin/login` and `/admin/logout`. No inquiry list, record view or lead widget was present. The owner email points to the separate frontend CRM. |
+| Filament inquiry view | Superseded | Registered panel routes were `/admin`, `/admin/login` and `/admin/logout`. No inquiry list, record view or lead widget was present. The owner email points to the separate frontend CRM. |
 | Mail delivery | PASS locally | The Laravel mail worker delivered exactly one owner alert and one requester confirmation for YY-000001. Parsed both HTML and plain text. Verified recipients, Reply-To headers and reference. The alert included the brief and CRM link. The confirmation included the privacy link and inline PNG, with no brief or admin link. Both SMTP acceptance events persisted. No jobs remained pending or failed. |
 | Partial delivery recovery | PASS locally | The sink accepted the owner message and returned SMTP 451 for the requester. The lead remained saved. The CRM retry delivered only the missing confirmation. The original queued retry ran after backoff without duplicates. Final totals were one lead, two accepted messages and zero pending or failed jobs. |
 

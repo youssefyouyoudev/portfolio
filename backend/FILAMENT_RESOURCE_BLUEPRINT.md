@@ -1,6 +1,6 @@
 # Filament Admin Resource Blueprint
 
-Filament could not be installed in this local XAMPP runtime because PHP `ext-intl` is disabled/missing. Enable `extension=intl` in `C:\xampp\php\php.ini` or deploy on Ubuntu with `php-intl`, then run:
+Filament 3 is installed. The existing admin panel discovers InquiryResource under app/Filament/Resources. It provides read-only contact message access at /admin/inquiries and links to the existing CRM for edits. The following commands describe earlier resource proposals.
 
 ```bash
 composer require filament/filament -W
@@ -14,7 +14,6 @@ php artisan make:filament-resource Education
 php artisan make:filament-resource Certification
 php artisan make:filament-resource Language
 php artisan make:filament-resource BlogPost
-php artisan make:filament-resource ContactMessage --view
 php artisan make:filament-resource CvDownload --view
 php artisan make:filament-resource Stat
 php artisan make:filament-resource Setting
@@ -29,7 +28,8 @@ Resources should expose these fields:
 - Experiences: role, company, location, type, date range, repeatable description points, sort order.
 - Education, Certifications, Languages: title/name, metadata, sort order.
 - Blog Posts: title, slug, excerpt, content, tags, metadata, published_at.
-- Contact Messages and CV Downloads: view-only tables with project type, budget/source, IP/user agent and timestamps.
+- Inquiries use the existing ContactMessage model. Keep replay hashes and fingerprint fields out of the panel.
+- CV Downloads remain a separate proposal.
 - Stats: label, value, description, type, payload JSON, sort order.
 - Settings: key, group, public flag and JSON value.
 
