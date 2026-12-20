@@ -1,0 +1,110 @@
+[
+  {
+    "page": "https://www.youssefyouyou.com/",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 90,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 2423.0045,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 334.5,
+    "speed-index": 1790.8807080495008,
+    "first-contentful-paint": 1115.0045,
+    "bytes": 467276,
+    "stage": "production 25e68ca"
+  },
+  {
+    "page": "https://www.youssefyouyou.com/",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 97,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 1738.8580000000002,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 189.5,
+    "speed-index": 2280.8720034453454,
+    "first-contentful-paint": 1138.858,
+    "bytes": 467395,
+    "stage": "production 25e68ca"
+  },
+  {
+    "page": "https://www.youssefyouyou.com/",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 93,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 2370.2555,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 240,
+    "speed-index": 1859.3413992485453,
+    "first-contentful-paint": 1134.7555,
+    "bytes": 467282,
+    "stage": "production 25e68ca"
+  },
+  {
+    "page": "https://www.youssefyouyou.com/",
+    "version": "13.8.0",
+    "profile": "desktop",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 99,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 712.9185,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 35,
+    "speed-index": 987.534366719685,
+    "first-contentful-paint": 375.9185,
+    "bytes": 601641,
+    "stage": "production 25e68ca"
+  },
+  {
+    "page": "https://www.youssefyouyou.com/projects",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 96,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 2384.436,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 141,
+    "speed-index": 1812.1089620024802,
+    "first-contentful-paint": 1109.4360000000001,
+    "bytes": 454399,
+    "stage": "production 25e68ca"
+  },
+  {
+    "page": "https://www.youssefyouyou.com/start-project",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 95,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 1134.9885,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 270,
+    "speed-index": 1800.4096535150104,
+    "first-contentful-paint": 1134.9885,
+    "bytes": 300370,
+    "stage": "production 25e68ca"
+  }
+]

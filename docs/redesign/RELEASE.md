@@ -1,5 +1,5 @@
 # Owner review and rollback
-This is a local candidate. No live actions have been taken. The preview build uses the reviewed seed and a loopback API. Never copy its .next output to production.
+Production release 25e68ca went live on 20 December 2026 at 22:46:22 UTC. Rollback revision 08c33d1 and matching build artifacts are retained. See QA_REPORT.md for observed production results. The following guidance also applies to subsequent releases. The preview build uses the reviewed seed and a loopback API. Never copy its .next output to production.
 
 1. Review QA_REPORT.md and browser evidence, resolve outstanding gates and agree on a release commit. Require owner approval before merge and deployment.
 2. Follow the host checks in ../../DEPLOYMENT.md. Record the running revision, frontend process, environment and release path. Preserve server drift. Back up code, locked dependencies, current build, configuration, database and uploads in restricted storage. Verify restore separately.

@@ -1,5 +1,32 @@
 # Renaissance 3D release review
-Local Windows production build, Chromium via Playwright. This is an owner review candidate. Scores and tests describe the isolated configuration, not the production host.
+## Production release · 20 December 2026 at 22:46:22 UTC
+
+[Live homepage](https://www.youssefyouyou.com/) · [Live captures](live/index.html) · [Production measurements](live/lighthouse.json)
+
+Deployed 25e68ca21e89fdda97c3c7216e507adcf640d637, comprising approved f26068b and the localized Télé Nador link, status and historical prototype captions. Inquiry checkpoint 242c2ef is preserved. No redesign or database migration at release.
+
+- Verified the restricted backup and restored MySQL to a separate schema twice, including a refresh before promotion. Row counts matched across all 38 tables. Removed the temporary schema. Retained rollback revision 08c33d1, old dependencies, frontend build, route cache, configuration and storage backups. No production credentials or database contents in Git.
+- Built with the locked dependencies and existing production environment in an isolated release directory. Three staging browser tests passed, covering all seven case studies in three languages, ERPlus capture selection and fallback behavior. Checked all six localized Télé Nador list and detail routes.
+- Swapped frontend artifacts with previous chunks preserved, restarted only the portfolio PM2 process and rebuilt the Laravel route cache. Environment and cached configuration checksums matched. PM2 stayed online without unstable restarts. Nginx, PHP-FPM and the existing inquiry worker remained active. No new Laravel errors or failed jobs. Next emitted a metadataBase warning. All sitemap checks below passed.
+- All 148 public sitemap URLs returned 200 with H1, title, description, HTTPS canonical, HTTPS OG image and JSON-LD. Robots, sitemap and OG image responded. The admin pipeline was noindex. The apex redirected to www.
+- Chromium with software WebGL at 1440 × 940 and 390 × 844 verified pointer and emulated touch, both themes, gallery changes, context loss, reduced motion, disabled WebGL, English, French and Arabic RTL. Verified the public newsroom link and historical December captures in all three languages. Physical devices and field performance remain unverified.
+- Production API preflight accepted the origin, method and idempotency header. Unauthenticated CRM access returned 401. The Filament guest redirect used an HTTP login URL with HSTS and an HTTP 308 upgrade to HTTPS, ending at the secure login page. No administrator sign-in. The mobile automation form blocked missing consent. Chromium intercepted its valid submission before network delivery, verified the API URL, EUR, service and replay header, then simulated 503 and checked retained input. Inquiry counts stayed unchanged. No live CRM write, email test or mail configuration change.
+
+### Live Lighthouse 13.8.0
+
+Cold Playwright Chromium 159 processes against the public host. Default mobile simulation and desktop preset. Homepage mobile median 93. These are lab samples. Earlier local measurements follow separately.
+
+| Path | Profile | Performance | Accessibility | SEO | LCP s | TBT ms |
+|---|---|---:|---:|---:|---:|---:|
+| / | mobile | 90 | 100 | 100 | 2.42 | 335 |
+| / | mobile | 97 | 100 | 100 | 1.74 | 190 |
+| / | mobile | 93 | 100 | 100 | 2.37 | 240 |
+| / | desktop | 99 | 100 | 100 | 0.71 | 35 |
+| /projects | mobile | 96 | 100 | 100 | 2.38 | 141 |
+| /start-project | mobile | 95 | 100 | 100 | 1.13 | 270 |
+
+## Earlier local review
+
 
 ## Visual candidate after the inquiry checkpoint
 

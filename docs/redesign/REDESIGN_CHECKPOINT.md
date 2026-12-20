@@ -27,3 +27,5 @@ Next action: compare cold mobile inquiry bootstrap traces on target hardware. Ch
 11. Read-only Filament inquiry list and detail verified against the frontend CRM and loopback SMTP. Supersedes the missing resource in step 10. All 47 Laravel tests and 31 selected browser tests passed. See QA_REPORT.md for the integrated flow. No deployment.
 
 12. Visual review candidate after 242c2ef. Revised the original ribbon mesh, camera, lighting, touch and fallback frames. Refined ERPlus and project layouts, founder framing, transitions and interior mastheads. Fixed article width. See review/index.html, review/interaction.mp4 and QA_REPORT.md for the visual comparison, all 148 route checks, 31 browser regressions and current Lighthouse runs. Local only. No backend changes or deployment.
+
+13. Production live on www.youssefyouyou.com from 25e68ca at 2026-12-20 22:46:22 UTC. Approved f26068b and inquiry checkpoint 242c2ef retained. Rollback 08c33d1. See QA_REPORT.md and live/ for production checks. No customer submissions or external test email.
