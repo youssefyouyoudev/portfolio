@@ -7,14 +7,7 @@ const nextConfig: NextConfig = {
   experimental: { cpus: 2, globalNotFound: true },
   turbopack: { root: process.cwd() },
   async headers() {
-    // Advertise the existing mobile LCP preload while the HTML is in flight.
-    const mobileHero = {
-      key: "Link",
-      value: '</brand/dark768.webp>; rel=preload; as=image; media="(max-width:760px)"; fetchpriority=high',
-    };
-    return [
-      ...["/", "/fr", "/ar"].map(source => ({ source, headers: [mobileHero] })),
-      { source: "/:path*", headers: [
+    return [{ source: "/:path*", headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       { key: "X-Frame-Options", value: "SAMEORIGIN" },
