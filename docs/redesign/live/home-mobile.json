@@ -1,0 +1,237 @@
+{
+  "25e68ca": {
+    "runs": [
+      {
+        "utc": "2026-12-20T22:48:35.729Z",
+        "version": "13.8.0",
+        "url": "https://www.youssefyouyou.com/",
+        "device": "mobile",
+        "throttling": "simulate",
+        "performance": 90,
+        "accessibility": 100,
+        "seo": 100,
+        "fcpMs": 1115,
+        "lcpMs": 2423,
+        "tbtMs": 335,
+        "cls": 0
+      },
+      {
+        "utc": "2026-12-20T22:49:40.739Z",
+        "version": "13.8.0",
+        "url": "https://www.youssefyouyou.com/",
+        "device": "mobile",
+        "throttling": "simulate",
+        "performance": 97,
+        "accessibility": 100,
+        "seo": 100,
+        "fcpMs": 1139,
+        "lcpMs": 1739,
+        "tbtMs": 190,
+        "cls": 0
+      },
+      {
+        "utc": "2026-12-20T22:49:55.222Z",
+        "version": "13.8.0",
+        "url": "https://www.youssefyouyou.com/",
+        "device": "mobile",
+        "throttling": "simulate",
+        "performance": 93,
+        "accessibility": 100,
+        "seo": 100,
+        "fcpMs": 1135,
+        "lcpMs": 2370,
+        "tbtMs": 240,
+        "cls": 0
+      }
+    ],
+    "median": 93
+  },
+  "23ae75f": {
+    "runs": [
+      {
+        "utc": "2026-12-20T23:00:01.061Z",
+        "version": "13.8.0",
+        "url": "https://www.youssefyouyou.com/",
+        "device": "mobile",
+        "throttling": "simulate",
+        "performance": 91,
+        "accessibility": 100,
+        "seo": 100,
+        "fcpMs": 1141,
+        "lcpMs": 1741,
+        "tbtMs": 354,
+        "cls": 0
+      },
+      {
+        "utc": "2026-12-20T23:00:14.579Z",
+        "version": "13.8.0",
+        "url": "https://www.youssefyouyou.com/",
+        "device": "mobile",
+        "throttling": "simulate",
+        "performance": 97,
+        "accessibility": 100,
+        "seo": 100,
+        "fcpMs": 1115,
+        "lcpMs": 1715,
+        "tbtMs": 165,
+        "cls": 0
+      },
+      {
+        "utc": "2026-12-20T23:00:27.788Z",
+        "version": "13.8.0",
+        "url": "https://www.youssefyouyou.com/",
+        "device": "mobile",
+        "throttling": "simulate",
+        "performance": 92,
+        "accessibility": 100,
+        "seo": 100,
+        "fcpMs": 1114,
+        "lcpMs": 2334,
+        "tbtMs": 276,
+        "cls": 0
+      }
+    ],
+    "median": 92
+  },
+  "3f3b7b3": {
+    "runs": [
+      {
+        "utc": "2026-12-20T23:05:18.680Z",
+        "version": "13.8.0",
+        "url": "https://www.youssefyouyou.com/",
+        "device": "mobile",
+        "throttling": "simulate",
+        "performance": 97,
+        "accessibility": 100,
+        "seo": 100,
+        "fcpMs": 1130,
+        "lcpMs": 1730,
+        "tbtMs": 174,
+        "cls": 0
+      },
+      {
+        "utc": "2026-12-20T23:05:31.843Z",
+        "version": "13.8.0",
+        "url": "https://www.youssefyouyou.com/",
+        "device": "mobile",
+        "throttling": "simulate",
+        "performance": 94,
+        "accessibility": 100,
+        "seo": 100,
+        "fcpMs": 1111,
+        "lcpMs": 2339,
+        "tbtMs": 210,
+        "cls": 0
+      },
+      {
+        "utc": "2026-12-20T23:05:45.149Z",
+        "version": "13.8.0",
+        "url": "https://www.youssefyouyou.com/",
+        "device": "mobile",
+        "throttling": "simulate",
+        "performance": 91,
+        "accessibility": 100,
+        "seo": 100,
+        "fcpMs": 1132,
+        "lcpMs": 2402,
+        "tbtMs": 317,
+        "cls": 0
+      }
+    ],
+    "median": 94
+  },
+  "07fc3d0": {
+    "runs": [
+      {
+        "utc": "2026-12-20T23:14:04.935Z",
+        "version": "13.8.0",
+        "url": "https://www.youssefyouyou.com/",
+        "device": "mobile",
+        "throttling": "simulate",
+        "performance": 93,
+        "accessibility": 100,
+        "seo": 100,
+        "fcpMs": 1114,
+        "lcpMs": 2339,
+        "tbtMs": 249,
+        "cls": 0
+      },
+      {
+        "utc": "2026-12-20T23:14:18.023Z",
+        "version": "13.8.0",
+        "url": "https://www.youssefyouyou.com/",
+        "device": "mobile",
+        "throttling": "simulate",
+        "performance": 89,
+        "accessibility": 100,
+        "seo": 100,
+        "fcpMs": 1135,
+        "lcpMs": 2412,
+        "tbtMs": 363,
+        "cls": 0
+      },
+      {
+        "utc": "2026-12-20T23:14:31.126Z",
+        "version": "13.8.0",
+        "url": "https://www.youssefyouyou.com/",
+        "device": "mobile",
+        "throttling": "simulate",
+        "performance": 99,
+        "accessibility": 100,
+        "seo": 100,
+        "fcpMs": 1123,
+        "lcpMs": 1423,
+        "tbtMs": 127,
+        "cls": 0
+      }
+    ],
+    "median": 93
+  },
+  "cd583bb": {
+    "runs": [
+      {
+        "utc": "2026-12-20T23:17:44.497Z",
+        "version": "13.8.0",
+        "url": "https://www.youssefyouyou.com/",
+        "device": "mobile",
+        "throttling": "simulate",
+        "performance": 95,
+        "accessibility": 100,
+        "seo": 100,
+        "fcpMs": 1135,
+        "lcpMs": 2374,
+        "tbtMs": 210,
+        "cls": 0
+      },
+      {
+        "utc": "2026-12-20T23:17:57.543Z",
+        "version": "13.8.0",
+        "url": "https://www.youssefyouyou.com/",
+        "device": "mobile",
+        "throttling": "simulate",
+        "performance": 92,
+        "accessibility": 100,
+        "seo": 100,
+        "fcpMs": 1119,
+        "lcpMs": 2394,
+        "tbtMs": 276,
+        "cls": 0
+      },
+      {
+        "utc": "2026-12-20T23:18:10.322Z",
+        "version": "13.8.0",
+        "url": "https://www.youssefyouyou.com/",
+        "device": "mobile",
+        "throttling": "simulate",
+        "performance": 95,
+        "accessibility": 100,
+        "seo": 100,
+        "fcpMs": 1115,
+        "lcpMs": 1715,
+        "tbtMs": 238,
+        "cls": 0
+      }
+    ],
+    "median": 95
+  }
+}

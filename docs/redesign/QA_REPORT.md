@@ -177,3 +177,25 @@ To reproduce, use the preview variables above with npm run build and npm run sta
 ```sh
 lighthouse http://127.0.0.1:3144/ --only-categories=performance,accessibility,seo --chrome-flags="--headless --disable-extensions" --output=json --output-path=./report.json
 ```
+
+## Homepage mobile performance · 2026-12-20
+
+Production https://www.youssefyouyou.com/ received cd583bb at 23:17:34 UTC. Maintenance only. Three consecutive fresh Playwright Chromium runs with Lighthouse 13.8.0, default simulated mobile throttling and performance, accessibility and SEO categories. [Production measurements](live/home-mobile.json) include every revision tested.
+
+| Revision | Performance | Median | Outcome |
+|---|---|---:|---|
+| 25e68ca | 90 / 97 / 93 | 93 | Baseline |
+| 23ae75f | 91 / 97 / 92 | 92 | Rolled back standalone |
+| 3f3b7b3 | 97 / 94 / 91 | 94 | Combined paint and payload changes |
+| 07fc3d0 | 93 / 89 / 99 | 93 | Rolled back and reverted response preload |
+| cd583bb | 95 / 92 / 95 | 95 | Live |
+
+Final median LCP 2.37 s and total blocking time 238 ms. Accessibility and SEO 100 throughout the final batch, CLS 0. Individual scores varied. These are lab measurements, not field data.
+
+The scenery was the LCP element. Next.js startup blocked the main thread while WebGL already waited for interaction. Inlined the tiny mobile fade, skipped the initial theme transition, trimmed localized gallery data and split below-fold hydration across four React Suspense boundaries. No image quality or font changes.
+
+Staged production build and lint passed. Staging scored 99 / 97 / 99. Reduced-motion captures matched 3f3b7b3 at 390 and 1440 pixels in both themes. All 15 English, French and Arabic gallery selections passed. Staging and production Chromium emulation verified touch activation, dark to light switching and fallback after forced context loss.
+
+Owner checks pending on physical iPhone Safari and midrange Android Chrome. Cold-load on cellular, drag the sculpture, scroll through ERPlus, switch themes, background and resume, then repeat with reduced motion. Check smoothness, heat and memory pressure.
+
+Rollback from the clean release checkout under the deployment lock using the restricted renaissance-f26068b backup's home4-rollback.sh to restore 3f3b7b3. If needed, home2-rollback.sh then restores the original 25e68ca app at documentation revision 750c3e7. Verify the live homepage after each step. Only the frontend process restarts.
