@@ -48,8 +48,20 @@ export function Hero({
     messages[locale];
   return (
     <section className="signature">
-      <link rel="preload" as="image" href="/brand/dark768.webp" media="(max-width:760px)" fetchPriority="high"/>
-      <link rel="preload" as="image" href="/brand/dark1536.webp" media="(min-width:761px)" fetchPriority="high"/>
+      <link
+        rel="preload"
+        as="image"
+        href="/brand/dark768.webp"
+        media="(max-width:760px)"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/brand/dark1536.webp"
+        media="(min-width:761px)"
+        fetchPriority="high"
+      />
       <div className="yy-container">
         <div className="signature-copy">
           <p>{label}</p>
@@ -58,11 +70,16 @@ export function Hero({
           </h1>
           <p>{intro}</p>
           <div>
-            <Link className="yy-button" href={localePath(locale, "/projects")}>
+            <Link
+              prefetch={false}
+              className="yy-button"
+              href={localePath(locale, "/projects")}
+            >
               {work}
               <ArrowUpRight size={18} />
             </Link>
             <Link
+              prefetch={false}
               className="yy-button yy-button-secondary"
               href={localePath(locale, "/start-project")}
             >

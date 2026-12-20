@@ -88,7 +88,9 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
             <p className="yy-eyebrow">
               {tr("Featured project", "Projet phare", "مشروع مميز")}
             </p>
-            <h2>{erp.title}</h2>
+            <h2>
+              {erp.title} <ArrowUpRight size={32} aria-hidden="true" />
+            </h2>
             <h3>
               {tr(
                 "Enterprise resource planning and business management.",
@@ -104,6 +106,7 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
               )}
             </p>
             <Link
+              prefetch={false}
               href={localePath(locale, "/projects/erplus")}
               className="yy-button"
             >
@@ -124,7 +127,11 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
               "حلول رقمية لأعمالك.",
             )}
           </h2>
-          <Link className="yy-text-link" href={localePath(locale, "/services")}>
+          <Link
+            prefetch={false}
+            className="yy-text-link"
+            href={localePath(locale, "/services")}
+          >
             {t.nav[1]} <ArrowRight size={16} />
           </Link>
         </div>
@@ -132,7 +139,11 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
           const Icon = icons[i];
           return (
             catalog.some((s) => s.slug === slug) && (
-              <Link key={slug} href={localePath(locale, "/services/" + slug)}>
+              <Link
+                prefetch={false}
+                key={slug}
+                href={localePath(locale, "/services/" + slug)}
+              >
                 <Icon strokeWidth={1.5} />
                 <ArrowUpRight size={16} />
                 {names[index]}
@@ -147,7 +158,11 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
             <p className="yy-eyebrow">{t.workLabel}</p>
             <h2>{t.workTitle}</h2>
           </div>
-          <Link href={localePath(locale, "/projects")} className="yy-text-link">
+          <Link
+            prefetch={false}
+            href={localePath(locale, "/projects")}
+            className="yy-text-link"
+          >
             {t.allWork}
             <ArrowUpRight size={16} />
           </Link>
@@ -166,7 +181,7 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
                     alt={p.gallery[0].alt[locale]}
                     width={p.gallery[0].width}
                     height={p.gallery[0].height}
-                    sizes="(max-width:760px) 94vw, 30vw"
+                    sizes="(max-width:900px) 94vw, 45vw"
                   />
                 )}
               </div>
@@ -176,6 +191,7 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
                 <p>{p.locales[locale].summary}</p>
                 <small>{p.stack.slice(0, 4).join(" · ")}</small>
                 <Link
+                  prefetch={false}
                   href={localePath(locale, `/projects/${p.slug}`)}
                   className="yy-text-link"
                 >
@@ -218,7 +234,11 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
               </li>
             ))}
           </ul>
-          <Link className="yy-text-link" href={localePath(locale, "/about")}>
+          <Link
+            prefetch={false}
+            className="yy-text-link"
+            href={localePath(locale, "/about")}
+          >
             {t.founderLink}
             <ArrowUpRight size={16} />
           </Link>
@@ -238,6 +258,7 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
           <p className="yy-eyebrow">{t.faqLabel}</p>
           <h2>{t.faqTitle}</h2>
           <Link
+            prefetch={false}
             className="yy-text-link"
             href={localePath(locale, "/start-project")}
           >

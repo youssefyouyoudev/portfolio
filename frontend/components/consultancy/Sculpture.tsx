@@ -23,7 +23,7 @@ export function Sculpture() {
       dispose = undefined;
       delete canvas.dataset.ready;
     }
-    async function load() {
+    async function load(event?: Event) {
       stop();
       if (motion.matches) return;
       const id = generation;
@@ -36,7 +36,11 @@ export function Sculpture() {
         if (!context) return;
         const { mountRibbon } = await import("./ribbon");
         if (id !== generation) return;
-        const cleanup = await mountRibbon(canvas, context);
+        const cleanup = await mountRibbon(
+          canvas,
+          context,
+          event instanceof PointerEvent ? event : undefined,
+        );
         if (id === generation) dispose = cleanup;
         else cleanup?.();
       } catch {
@@ -58,10 +62,15 @@ export function Sculpture() {
     function activate(event: Event) {
       // A menu or theme change should not compete with WebGL initialization.
       if (event.type !== "scroll" && event.target instanceof Element) {
-        if (!event.target.closest(".signature") || event.target.closest("a, button")) return;
+        if (
+          !event.target.closest(".signature") ||
+          event.target.closest("a, button")
+        )
+          return;
       }
       detach();
-      void load();
+      canvas.closest(".signature")?.setAttribute("data-exploring", "");
+      void load(event);
     }
     for (const event of events)
       window.addEventListener(event, activate, { passive: true });

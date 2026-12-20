@@ -33,7 +33,7 @@ export function Workstation({
       alt={image.alt[locale]}
       width={image.width}
       height={image.height}
-      sizes="(max-width:900px) 88vw,40vw"
+      sizes="(max-width:900px) 88vw,45vw"
     />
   );
   return (

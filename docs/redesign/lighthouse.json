@@ -376,5 +376,221 @@
     "first-contentful-paint": 267.0014,
     "bytes": 353859,
     "stage": "mobile inquiry optimization"
+  },
+  {
+    "page": "http://127.0.0.1:3144/",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 92,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 1760.1142,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 323.5,
+    "speed-index": 1571.1129991811613,
+    "first-contentful-paint": 1085.1142,
+    "bytes": 461954,
+    "stage": "visual review candidate"
+  },
+  {
+    "page": "http://127.0.0.1:3144/",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 89,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 1765.9989,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 433,
+    "speed-index": 2028.156826169747,
+    "first-contentful-paint": 1090.9989,
+    "bytes": 461954,
+    "stage": "visual review candidate"
+  },
+  {
+    "page": "http://127.0.0.1:3144/",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 95,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 1753.7100999999998,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 231.5,
+    "speed-index": 1906.81504138374,
+    "first-contentful-paint": 1078.7101,
+    "bytes": 461954,
+    "stage": "visual review candidate"
+  },
+  {
+    "page": "http://127.0.0.1:3144/",
+    "version": "13.8.0",
+    "profile": "desktop",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 100,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 674.8838999999999,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 48.55805000000015,
+    "speed-index": 900.082754083317,
+    "first-contentful-paint": 334.8839,
+    "bytes": 595961,
+    "stage": "visual review candidate"
+  },
+  {
+    "page": "http://127.0.0.1:3144/",
+    "version": "13.8.0",
+    "profile": "desktop",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 100,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 652.4776,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 30.5,
+    "speed-index": 778.9492692500528,
+    "first-contentful-paint": 312.4776,
+    "bytes": 595961,
+    "stage": "visual review candidate"
+  },
+  {
+    "page": "http://127.0.0.1:3144/",
+    "version": "13.8.0",
+    "profile": "desktop",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 82,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 651.3853,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 396.30735000000016,
+    "speed-index": 1029.3442687505797,
+    "first-contentful-paint": 311.3853,
+    "bytes": 595961,
+    "stage": "visual review candidate"
+  },
+  {
+    "page": "http://127.0.0.1:3144/",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 94,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 1757.0070999999998,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 291,
+    "speed-index": 1474.0524832099118,
+    "first-contentful-paint": 1082.0071,
+    "bytes": 461953,
+    "stage": "visual release candidate"
+  },
+  {
+    "page": "http://127.0.0.1:3144/",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 98,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 1746.7853,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 170,
+    "speed-index": 1778.3015847365832,
+    "first-contentful-paint": 1071.7853,
+    "bytes": 461953,
+    "stage": "visual release candidate"
+  },
+  {
+    "page": "http://127.0.0.1:3144/",
+    "version": "13.8.0",
+    "profile": "mobile",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 98,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 1749.8993,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 157.55034999999998,
+    "speed-index": 1348.3500010147663,
+    "first-contentful-paint": 1074.8993,
+    "bytes": 461953,
+    "stage": "visual release candidate"
+  },
+  {
+    "page": "http://127.0.0.1:3144/",
+    "version": "13.8.0",
+    "profile": "desktop",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 95,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 645.3961,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 179.5,
+    "speed-index": 801.3882589333657,
+    "first-contentful-paint": 306.69804999999997,
+    "bytes": 595957,
+    "stage": "visual release candidate"
+  },
+  {
+    "page": "http://127.0.0.1:3144/",
+    "version": "13.8.0",
+    "profile": "desktop",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 100,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 641.0738000000001,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 23.963099999999997,
+    "speed-index": 757.2751011671841,
+    "first-contentful-paint": 301.0738,
+    "bytes": 595957,
+    "stage": "visual release candidate"
+  },
+  {
+    "page": "http://127.0.0.1:3144/",
+    "version": "13.8.0",
+    "profile": "desktop",
+    "browser": "HeadlessChrome/159.0.0.0",
+    "score": {
+      "performance": 99,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "largest-contentful-paint": 642.5497,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 77.5,
+    "speed-index": 724.9280701683444,
+    "first-contentful-paint": 302.54970000000003,
+    "bytes": 595957,
+    "stage": "visual release candidate"
   }
 ]

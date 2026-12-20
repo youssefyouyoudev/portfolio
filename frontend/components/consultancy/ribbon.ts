@@ -7,6 +7,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 export async function mountRibbon(
   canvas: HTMLCanvasElement,
   context: WebGL2RenderingContext,
+  initialPointer?: PointerEvent,
 ) {
   const data = await fetch("/brand/ribbon-dark.svg").then((r) => r.text());
   const paths = new SVGLoader().parse(data).paths;
@@ -17,6 +18,7 @@ export async function mountRibbon(
     alpha: true,
     antialias: true,
   });
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene(),
     camera = new THREE.PerspectiveCamera(27, 1.6, 1, 6000);
   const studio = new RoomEnvironment(),
@@ -27,13 +29,13 @@ export async function mountRibbon(
   pmrem.dispose();
   const logo = new THREE.Group();
   scene.add(logo);
-  const colors = [0xe6cda0, 0x06432c, 0xffedcb, 0x006339, 0xffb647];
+  const colors = [0xe6c497, 0x084d30, 0xffe4b8, 0x086040, 0xffac38];
   const compact = matchMedia("(max-width:760px)").matches;
   const parts = paths.map((path, index) => {
     const blank = new THREE.ExtrudeGeometry(SVGLoader.createShapes(path), {
-      depth: 64,
-      bevelSize: 5,
-      bevelThickness: 6,
+      depth: 86,
+      bevelSize: 8,
+      bevelThickness: 9,
       bevelSegments: compact ? 2 : 5,
       curveSegments: compact ? 10 : 24,
     });
@@ -42,6 +44,15 @@ export async function mountRibbon(
     blank.dispose();
     facets.dispose();
     const pos = geometry.attributes.position;
+    // SVG Y points down. Mirror the winding as well as the coordinates
+    // so that the lit surface faces the camera after conversion.
+    const faces = geometry.getIndex()!;
+    for (let j = 0; j < faces.count; j += 3) {
+      const first = faces.getX(j);
+      faces.setX(j, faces.getX(j + 2));
+      faces.setX(j + 2, first);
+    }
+    const tones = new Float32Array(pos.count * 3);
     // Bow the folds back along their upper edge. Keep the base on the shelf.
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i),
@@ -49,34 +60,47 @@ export async function mountRibbon(
       const turn = Math.max(0, (210 - y) / 210);
       const bend =
         index === 2 ? -125 * turn * turn : index === 3 ? -46 * turn * turn : 0;
+      const height = (720 - y) / 704;
+      const edge = pos.getZ(i) < 86 ? 0.58 : 1;
+      const shade =
+        index === 1
+          ? 0.55 + height * 0.54
+          : index === 3
+            ? 0.31 + height * 0.83
+            : index === 4
+              ? 0.45 + height * 2.4
+              : 0.62 + height * 0.4;
+      tones.fill(edge * shade, i * 3, i * 3 + 3);
       pos.setXYZ(
         i,
         x - 658,
         368 - y,
-        pos.getZ(i) + bend + 65 * Math.sin(y / 215),
+        pos.getZ(i) + bend + 52 * Math.sin(y / 230) + 22 * Math.cos(x / 190),
       );
     }
+    geometry.setAttribute("color", new THREE.BufferAttribute(tones, 3));
     geometry.computeVertexNormals();
     const material = new THREE.MeshStandardMaterial({
       color: colors[index],
-      roughness: index === 4 ? 0.26 : 0.41,
-      metalness: index === 4 ? 0.72 : 0.55,
+      vertexColors: true,
+      roughness: index === 4 ? 0.3 : 0.48,
+      metalness: index === 4 ? 0.76 : 0.48,
     });
     const mesh = new THREE.Mesh(geometry, material);
-    mesh.position.z = [-110, -184, 0, -12, 0][index];
+    mesh.position.z = [-125, -205, 0, -12, 0][index];
     logo.add(mesh);
     return mesh;
   });
   const key = new THREE.DirectionalLight(0xffe3ba, 2),
     rim = new THREE.DirectionalLight(0xffedcb, 4);
   rim.position.set(1, 4, -3);
-  const softbox = new THREE.PointLight(0xffde9a, 680000);
+  const softbox = new THREE.PointLight(0xffde9a, 335000);
   softbox.position.set(-560, 600, 340);
   scene.add(softbox, key, rim);
   let frame = 0,
     visible = false,
-    x = 0,
-    y = 0,
+    x = initialPointer ? initialPointer.clientX / innerWidth - 0.5 : 0,
+    y = initialPointer ? initialPointer.clientY / innerHeight - 0.5 : 0,
     scroll = 0,
     px = 0,
     py = 0,
@@ -96,18 +120,22 @@ export async function mountRibbon(
     parts.forEach((part, i) => {
       part.position.y = intro * (i + 1) * 23;
     });
-    scene.environmentIntensity = 0.78 + day * 0.18;
-    key.intensity = 2.7 - day * 0.7;
+    scene.environmentIntensity = 0.68 + day * 0.28;
+    renderer.toneMappingExposure = 1.03 + day * 0.17;
+    scene.environmentRotation.y = -0.48 + px * 0.7 + day * 1.1;
+    key.color.setRGB(1, 0.77 + day * 0.15, 0.49 + day * 0.32);
+    softbox.position.x = -550 + px * 480 + progress * 380;
+    key.intensity = 2.2 - day * 0.45;
     key.position.set(-3 + px * 2, 4 + py, 3);
     rim.intensity = 5 - day * 2;
     camera.position.set(
-      440 + px * 380,
-      98 + py * 180 + progress * 300,
-      2020 - progress * 80,
+      -510 + px * 660,
+      80 + py * 220 + progress * 320,
+      2150 - progress * 90,
     );
     camera.lookAt(0, 0, 0);
     renderer.render(scene, camera);
-    canvas.dataset.ready = "true";
+    if (!canvas.dataset.ready) canvas.dataset.ready = "true";
     if (
       intro ||
       Math.abs(x - px) +
@@ -123,12 +151,20 @@ export async function mountRibbon(
       frame = requestAnimationFrame(render);
   }
   function resize() {
-    renderer.setPixelRatio(Math.min(devicePixelRatio, compact ? 1.35 : 1.8));
+    const pixels = Math.max(1, canvas.clientWidth * canvas.clientHeight);
+    const budget = navigator.hardwareConcurrency <= 4 ? 360000 : 930000;
+    renderer.setPixelRatio(
+      Math.min(
+        devicePixelRatio,
+        innerWidth <= 760 ? 1.5 : 2,
+        Math.sqrt(budget / pixels),
+      ),
+    );
     renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
     request();
   }
   function pointer(e: PointerEvent) {
-    if (!visible || e.pointerType === "touch") return;
+    if (!visible) return;
     x = e.clientX / innerWidth - 0.5;
     y = e.clientY / innerHeight - 0.5;
     request();
@@ -155,6 +191,7 @@ export async function mountRibbon(
   sizes.observe(canvas);
   observer.observe(canvas);
   window.addEventListener("pointermove", pointer);
+  window.addEventListener("pointerdown", pointer);
   window.addEventListener("scroll", move);
   document.addEventListener("visibilitychange", request);
   return () => {
@@ -164,6 +201,7 @@ export async function mountRibbon(
     observer.disconnect();
     theme.disconnect();
     window.removeEventListener("pointermove", pointer);
+    window.removeEventListener("pointerdown", pointer);
     window.removeEventListener("scroll", move);
     document.removeEventListener("visibilitychange", request);
     parts.forEach((m) => {

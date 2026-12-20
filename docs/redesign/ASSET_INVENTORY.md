@@ -7,3 +7,6 @@
 
 ## Rendering optimizations
 Ten new lossless WebP textures in frontend/public/brand are generated from the original CSS lighting formulas. Run `node scripts/build-renaissance-layers.mjs` from frontend to reproduce edge and top fades, shelf shadow, both studio lighting washes, form and page-header lighting. Combined size is 15,950 bytes. The original architecture plates, founder, product screenshots, geometry and materials were left intact. The orbit and glint are inline SVG in Sculpture.tsx.
+
+## Visual review candidate
+The ribbon renderer now produces both ribbon-still.webp and ribbon-still-light.webp. The stills are transparent frame captures of the same traced WebGL mesh. The updated lighting generator also creates desk-light.webp, desk-dark.webp and keyboard.webp. The masthead engraving uses the original five traced paths. summit.svg adds an original illustrated foreground to the Atlas closing panel. The review directory contains local Chromium captures only.

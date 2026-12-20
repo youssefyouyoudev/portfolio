@@ -1,5 +1,27 @@
 # Renaissance 3D release review
-Local Windows production build, Chromium via Playwright, 16 December 2026. This is an owner review candidate. Scores and tests describe the isolated configuration, not the production host.
+Local Windows production build, Chromium via Playwright. This is an owner review candidate. Scores and tests describe the isolated configuration, not the production host.
+
+## Visual candidate after the inquiry checkpoint
+
+Open [the visual review](review/index.html) or play [the Chromium recording](review/interaction.mp4). The 30 browser captures include the resting and live scenes in both themes at 1440 × 940 and 390 × 844. Full-length captures force below-fold sections to render for the screenshot. The viewport captures and recording use the ordinary page.
+
+- Compared both supplied compositions side by side with the browser results. The hero preserves the Moroccan arch, water, stone shelf, fine orbit and serif headline. The traced owner mark has five separately shaped extrusions. Mirrored triangle winding, bevel shading, depth and theme-specific environment rotation were adjusted. The real dashboard retains ERPlus branding and colors. The Atlas closing scene is an original illustration.
+- Playwright Chromium 159 with software WebGL rendered the live mesh. Moving the pointer changed 57,923 of 181,306 pixels in two canvas captures using a difference greater than eight in the red channel. Emulated touch changed the render at 390 px. Forced context loss and switching to reduced motion restored the still to full opacity. These checks verify input response, not phone frame rates.
+- The refreshed desktop uses scroll-linked camera, orbit and laptop movement. Phone rendering keeps the responsive mesh, camera motion and screen changes with fewer secondary animations. The model remains deferred until interaction. Both fallback frames were captured from the mesh. No portrait in the hero.
+- Build, TypeScript, ESLint and 31 selected Playwright regressions passed. These include keyboard, accessibility scans, gallery selection, localization and client inquiry compatibility. No backend change or repeat of the Laravel tests.
+- Checked English, French and Arabic RTL in Chromium, including real image loads at 390 and 1440 px on selected pages. The site-wide 390 px structural check uses the HTML, CSS and fonts with scripts and images disabled. Eight articles initially overflowed. Setting the grid item's minimum width to zero kept the long lines in their code scroller.
+- After the fix all 148 paths returned 200, fit the layout viewport and included a title, heading, canonical link and Open Graph image. Physical devices and individual CMS variations remain unverified.
+
+### Homepage performance on the review build
+
+Lighthouse 13.8.0, three fresh Playwright Chromium 159 processes per profile using the settings below. Medians are computed independently.
+
+| Profile | Runs | Performance | LCP (s) | Blocking time (ms) |
+|---|---|---:|---:|---:|
+| mobile | 94, 98, 98 | 98 | 1.75 | 170 |
+| desktop | 95, 100, 99 | 99 | 0.64 | 78 |
+
+All six runs scored 100 in accessibility and SEO with zero layout shift. The earlier batch before the isolated article fix scored 92, 89, 95 mobile and 100, 100, 82 desktop. Both sets are retained in lighthouse.json. Cold startup varies, particularly the unattributed graphics work and framework bootstrap. The review is local only.
 
 ## Acceptance register
 | # | Requirement | Status | Evidence or limitation |
@@ -18,7 +40,7 @@ Local Windows production build, Chromium via Playwright, 16 December 2026. This 
 |12|Accessible interaction|NOT VERIFIED|Keyboard, axe and Lighthouse evidence below. Full manual WCAG 2.2 AA and assistive technology review pending.|
 |13|Inquiry and CRM|PASS locally|Mobile submission, Laravel persistence, read-only Filament access, CRM edits and SMTP delivery verified together. See the Filament follow-up.|
 |14|SEO architecture|PASS|All 200 generated public HTML files outside admin and internal error pages included H1, title, description, absolute HTTPS canonical and OG image, and JSON-LD. Sample alternates, robots directives and redirects tested. Next emitted a metadataBase warning. No localhost OG URLs in that scan.|
-|15|Homepage performance target|PASS|See measurements below. Field INP NOT VERIFIED.|
+|15|Homepage performance target|PASS by median|See review build results above. Field INP unverified.|
 |16|Build, lint and tests|PASS|Production build, lint and 31 selected browser tests. The entire historical suite was not run.|
 |17|Screenshots|PASS|See screenshots directory.|
 |18|Asset inventory|PASS|ASSET_INVENTORY.md|
@@ -80,9 +102,9 @@ The separate Laravel feature suites `ConsultancyInquiryTest.php` and `InquiryMai
 
 This check establishes delivery to a local SMTP sink. External inbox placement, production provider configuration and production data were outside scope. No deployment or external mail.
 
-## Lighthouse 13.8.0 · homepage and inquiry PASS
+## Earlier Lighthouse 13.8.0 measurements
 
-### Latest results by route
+### Earlier results by route
 
 Lighthouse performance scores from local production builds with the same Chromium 159 binary used in the original review. Each cell represents one navigation unless multiple measurements are listed. Accessibility and SEO scored 100 and CLS was zero in every reported final run.
 

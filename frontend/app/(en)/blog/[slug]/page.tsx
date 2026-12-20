@@ -125,7 +125,7 @@ export default async function BlogPost({ params }: BlogPageProps) {
           {sections.length ? (
             <div className="mt-10 grid gap-8">
               {sections.map((section) => (
-                <section key={section.heading} id={section.heading.toLowerCase().replaceAll(" ", "-")} className="scroll-mt-24">
+                <section key={section.heading} id={section.heading.toLowerCase().replaceAll(" ", "-")} className="min-w-0 scroll-mt-24">
                   <h2 className="text-2xl">{section.heading}</h2>
                   <div className="mt-4 grid gap-4 text-base leading-8">
                     {section.body.map((paragraph) => (
