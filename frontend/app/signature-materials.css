@@ -74,3 +74,12 @@
   .yy-site .yy-founder-image { box-shadow: 7px 7px 0 var(--yy-elevated); }
 }
 @media (forced-colors: active) { .yy-site { background-image: none; } }
+/* Desktop can lay out the full editorial page upfront. Avoid replacing
+   estimated section heights while the footer enters the viewport. Phones
+   retain the existing deferred-layout optimization. */
+@media (min-width: 761px) {
+  .yy-site .signature ~ :is(.yy-founder, .lab, .yy-faq, .yy-work, .expertise, .yy-section, section:has(.yy-final)) {
+    content-visibility: visible;
+    contain-intrinsic-size: none;
+  }
+}
