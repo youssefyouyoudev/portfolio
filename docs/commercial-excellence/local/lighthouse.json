@@ -1,0 +1,110 @@
+[
+  {
+    "device": "mobile",
+    "run": 1,
+    "version": "13.9.1",
+    "date": "2026-12-27T19:48:44.898Z",
+    "url": "http://127.0.0.1:3155/",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 1756.0778,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 90.5
+    }
+  },
+  {
+    "device": "mobile",
+    "run": 2,
+    "version": "13.9.1",
+    "date": "2026-12-27T19:48:58.610Z",
+    "url": "http://127.0.0.1:3155/",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 1752.868,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 90
+    }
+  },
+  {
+    "device": "mobile",
+    "run": 3,
+    "version": "13.9.1",
+    "date": "2026-12-27T19:49:11.658Z",
+    "url": "http://127.0.0.1:3155/",
+    "scores": {
+      "performance": 95,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 1758.1319000000003,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 260.43405000000007
+    }
+  },
+  {
+    "device": "desktop",
+    "run": 1,
+    "version": "13.9.1",
+    "date": "2026-12-27T19:49:25.034Z",
+    "url": "http://127.0.0.1:3155/",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 647.1700000000001,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 7.5
+    }
+  },
+  {
+    "device": "desktop",
+    "run": 2,
+    "version": "13.9.1",
+    "date": "2026-12-27T19:49:44.695Z",
+    "url": "http://127.0.0.1:3155/",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 649.3038,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 12.499999999999943
+    }
+  },
+  {
+    "device": "desktop",
+    "run": 3,
+    "version": "13.9.1",
+    "date": "2026-12-27T19:49:59.591Z",
+    "url": "http://127.0.0.1:3155/",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 647.6197,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 4.999999999999943
+    }
+  }
+]
