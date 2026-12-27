@@ -10,9 +10,9 @@
   width: 100%; min-width: 0; overflow: hidden;
   border: 1px solid var(--yy-border); border-radius: 9px;
   background: #edf0f3;
-  box-shadow: 0 12px 30px #07141016, 0 2px 4px #07141012;
+  box-shadow: 0 16px 32px -14px #07141024, 0 2px 5px #0714100d;
 }
-.dark .erplus-showcase { background: #0d1422; box-shadow: 0 12px 28px #0003; }
+.dark .erplus-showcase { background: #0d1422; box-shadow: 0 16px 32px -14px #0006, 0 2px 5px #0002; }
 .erplus-window-bar {
   min-height: 36px; display: flex; align-items: center; gap: 12px;
   padding: 7px 14px; border-block-end: 1px solid var(--yy-border);
@@ -55,13 +55,15 @@
   .erplus-current img { transition: opacity 180ms ease-out; }
 }
 @media (max-width: 900px) {
-  .yy-site .flagship:has(.erplus-showcase) { grid-template-columns: minmax(0, 1fr); }
+  .yy-site .flagship:has(.erplus-showcase) { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
   .flagship:has(.erplus-showcase) .flag-copy,
   .erplus-showcase,
   .flagship .erplus-controls,
   .flagship:has(.erplus-showcase) .capture-note { grid-column: 1; grid-row: auto; }
-  .flagship .erplus-controls { gap: 3px; }
-  .flagship .erplus-controls button { font-size: 11px; padding-inline: 6px; }
+  .flagship .erplus-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .flagship .erplus-controls button { justify-content: center; font-size: 11px; padding-inline: 4px; min-width: 0; }
+  .flagship .erplus-controls button:nth-child(4) { grid-column: 1; }
+  .flagship:has(.erplus-showcase) .capture-note { padding-block-end: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .flagship .erplus-controls button { transition: none; }

@@ -33,7 +33,7 @@ export function Workstation({ gallery, locale = "en" }: { gallery: Screen[]; loc
       alt={image.alt}
       width={image.width}
       height={image.height}
-      quality={92}
+      unoptimized
       sizes="(max-width:900px) 86vw, (max-width:1440px) 57vw, 850px"
       onLoad={(event) => { event.currentTarget.dataset.loaded = "true"; }}
     />

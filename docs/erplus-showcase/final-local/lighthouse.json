@@ -1,0 +1,110 @@
+[
+  {
+    "device": "mobile",
+    "run": 1,
+    "version": "13.9.1",
+    "date": "2026-12-27T14:23:24.091Z",
+    "url": "http://localhost:3155/",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 1748.1924747158741,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 94.5
+    }
+  },
+  {
+    "device": "mobile",
+    "run": 2,
+    "version": "13.9.1",
+    "date": "2026-12-27T14:23:37.432Z",
+    "url": "http://localhost:3155/",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 1755.3968232433617,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 104.80158837831891
+    }
+  },
+  {
+    "device": "mobile",
+    "run": 3,
+    "version": "13.9.1",
+    "date": "2026-12-27T14:23:51.034Z",
+    "url": "http://localhost:3155/",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 1755.0855000000001,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 81.5
+    }
+  },
+  {
+    "device": "desktop",
+    "run": 1,
+    "version": "13.9.1",
+    "date": "2026-12-27T14:24:03.914Z",
+    "url": "http://localhost:3155/",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 647.944,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 14
+    }
+  },
+  {
+    "device": "desktop",
+    "run": 2,
+    "version": "13.9.1",
+    "date": "2026-12-27T14:24:17.861Z",
+    "url": "http://localhost:3155/",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 650.3971,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 7
+    }
+  },
+  {
+    "device": "desktop",
+    "run": 3,
+    "version": "13.9.1",
+    "date": "2026-12-27T14:24:32.544Z",
+    "url": "http://localhost:3155/",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 647.0505,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 0
+    }
+  }
+]
