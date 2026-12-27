@@ -5,9 +5,9 @@ import { Sculpture } from "./Sculpture";
 const messages = {
   en: [
     "Independent Software & AI Consultant",
-    "Complex problems.",
-    "Exceptional software.",
-    "I design, engineer and automate digital systems that transform how businesses operate.",
+    "Custom software.",
+    "Less manual work.",
+    "I’m Youssef Youyou. I work directly with SMEs, startups and agencies to replace spreadsheet handoffs with web apps, SaaS and automation.",
     "Explore my work",
     "Start a project",
     "Based in Morocco",
@@ -16,9 +16,9 @@ const messages = {
   ],
   fr: [
     "Consultant indépendant en logiciel et IA",
-    "Problèmes complexes.",
-    "Logiciels d’exception.",
-    "Je conçois, développe et automatise des systèmes numériques qui transforment le fonctionnement des entreprises.",
+    "Logiciels sur mesure.",
+    "Moins de ressaisie.",
+    "Je suis Youssef Youyou. J’accompagne PME, startups et agences pour remplacer les échanges de fichiers par des applications web, du SaaS et des automatisations.",
     "Voir mes projets",
     "Lancer un projet",
     "Basé au Maroc",
@@ -27,9 +27,9 @@ const messages = {
   ],
   ar: [
     "مستشار مستقل في البرمجيات والذكاء الاصطناعي",
-    "تحديات معقّدة.",
-    "برمجيات استثنائية.",
-    "أصمّم وأطوّر أنظمة رقمية وأؤتمت العمليات لتغيير طريقة عمل الشركات.",
+    "برمجيات مخصصة.",
+    "عمل يدوي أقل.",
+    "أنا يوسف يويو. أعمل مباشرة مع المقاولات والوكالات والشركات الناشئة لتحويل تبادل الجداول والمهام المتكررة إلى تطبيقات ويب ومنصات مؤتمتة.",
     "استكشف أعمالي",
     "ابدأ مشروعًا",
     "مقيم في المغرب",
@@ -81,7 +81,7 @@ export function Hero({
             <Link
               prefetch={false}
               className="yy-button yy-button-secondary"
-              href={localePath(locale, "/start-project")}
+              data-analytics-event="project_cta_click" href={localePath(locale, "/start-project")}
             >
               {start}
             </Link>

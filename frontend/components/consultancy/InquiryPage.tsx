@@ -37,7 +37,7 @@ export function InquiryPage({
           <p className="yy-eyebrow">YoussefYouyou · {t.strap}</p>
           <h1>{titleFor(path, locale)}</h1>
           <p>
-            {["contact", "start-project"].includes(path) ? t.contactText : null}
+            {path === "contact" ? t.contactText : path === "start-project" ? tr(["Tell me who will use it and what takes too long today. I’ll review your brief and reply with questions or a proposed scope. Leave passwords and customer data out.","Indiquez les utilisateurs et la tâche qui prend trop de temps. Je vous répondrai avec des questions ou un périmètre proposé. Évitez les mots de passe et données clients.","اذكر المستخدمين والمهمة التي تستغرق وقتًا طويلًا. سأراجع الطلب وأرد بأسئلة أو نطاق مقترح. تجنب كلمات المرور وبيانات العملاء."]) : null}
           </p>
         </header>
         <div className="yy-content">

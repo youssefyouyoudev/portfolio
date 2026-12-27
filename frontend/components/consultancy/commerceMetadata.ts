@@ -55,7 +55,7 @@ export function titleFor(path: string, locale: Locale) {
     about: [t.nav[5]],
     blog: [t.nav[6]],
     contact: [t.contactTitle],
-    "start-project": [t.contactTitle],
+    "start-project": [localized(locale, ["Request a software project quote","Demander un devis logiciel","اطلب عرض سعر لمشروعك البرمجي"])],
     "free-website-audit": [
       localized(locale, [
         "Free preliminary website review",
@@ -63,7 +63,7 @@ export function titleFor(path: string, locale: Locale) {
         "مراجعة أولية مجانية لموقعك",
       ]),
     ],
-    "for-agencies": [commercialServices[5].title[localeIndex(locale)]],
+    "for-agencies": [localized(locale, ["Discuss an agency partnership","Proposer un partenariat entre agences","ناقش شراكة مع وكالتك"])],
     morocco: [
       localized(locale, [
         "Practical digital solutions for Moroccan businesses",
@@ -103,7 +103,7 @@ export function commerceMetadata(path: string, locale: Locale): Metadata {
         : (titleFor(path, locale) ?? "YoussefYouyou");
   const route = path ? `/${path}` : "",
     url = localePath(locale, route),
-    description = commercialDescription(path, locale);
+    description = path === "start-project" ? localized(locale, ["Describe your workflow, priorities and timeline for a scoped software quotation from Youssef Youyou.","Décrivez votre activité, vos priorités et vos délais pour un devis logiciel personnalisé de Youssef Youyou.","صف سير العمل والأولويات والجدول الزمني ليعدّ يوسف يويو عرض سعر يناسب مشروعك."]) : commercialDescription(path, locale);
   return {
     title: `${title} | YoussefYouyou`,
     description,

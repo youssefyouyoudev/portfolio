@@ -1,3 +1,4 @@
+import approved from "@/content/approved-testimonials.json";
 import { Suspense } from "react";
 import { Hero } from "./Hero";
 import { Workstation } from "./Workstation";
@@ -36,6 +37,7 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
   const t = await getCommercialCopy(locale),
     index = localeIndex(locale);
   const projects = await getCommercialCases();
+  const references = (approved as {id:string;name:string;role:Record<string,string>;company:string;photo?:string;quote:Record<string,string>;project:string}[]).filter(r=>projects.some(p=>p.slug===r.project));
   const catalog = (await getCommercialServices()).filter((s) => s.visible);
   const tr = (en: string, fr: string, ar: string) => [en, fr, ar][index];
   const erp = projects.find((p) => p.slug === "erplus");
@@ -268,7 +270,9 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
         <section className="yy-container yy-section">
           <header className="yy-section-heading">
             <p className="yy-eyebrow">{t.processLabel}</p>
-            <h2>{t.processTitle}</h2>
+            <h2>{tr("Work directly with your engineer","En direct avec votre ingénieur","تواصل مباشرة مع مهندسك")}</h2>
+            <p>{tr("Show me one difficult handoff, such as a quote retyped into stock records. We’ll define who approves it, test an exception and agree what counts as done before building more.","Montrez-moi une double saisie, par exemple un devis recopié dans le stock. Définissons le responsable, un cas d’exception et les critères de validation avant d’élargir le projet.","اعرض عليّ خطوة متكررة مثل إعادة إدخال عرض السعر في سجل المخزون. نحدد المسؤول ونختبر حالة استثنائية ونتفق على معايير القبول قبل التوسع.")}</p>
+            <Link className="yy-text-link" href={localePath(locale,"/pricing")}>{tr("Compare prices and scope","Comparer les tarifs et les prestations","قارن الأسعار ونطاق العمل")} ↗</Link>
           </header>
           <Process locale={locale} />
         </section>
@@ -299,6 +303,14 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
             ))}
           </div>
         </section>
+        {references.length>0 && <section className="yy-container yy-section">
+          <h2>{tr("Client perspectives","Témoignages clients","آراء العملاء")}</h2>
+          {references.map(r=><figure key={r.id} className="yy-panel">
+            <blockquote>{r.quote[locale]}</blockquote>
+            <figcaption>{r.photo && <Image src={r.photo} width={56} height={56} alt=""/>}
+            {r.name} · {r.role[locale]} · {r.company} · <Link href={localePath(locale,"/projects/"+r.project)}>{t.caseStudy}</Link></figcaption>
+          </figure>)}
+        </section>}
         <ProjectCTA locale={locale} />
         <div className="yy-container">
           <ShareLinks
