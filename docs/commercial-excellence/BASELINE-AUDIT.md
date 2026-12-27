@@ -1,0 +1,9 @@
+# Commercial baseline • 27 December 2026
+
+Local, GitHub and production matched ca76595. Application 8bf2992 served build xM3f_pAGPY9CHM6yS9-YH. Git checkpoint codex/rollback-commercial-ca76595 and restricted server checkpoint commercial-ca76595 include the verified source bundle, extracted matching build, settings, storage and transactional database archive. No database restore was run.
+
+[Raw crawl](before.json) covers all 148 sitemap URLs with a single H1, HTTP 200 and self canonical. The root appears as an empty string in URL parsing and / in links. No other orphan appeared. Extra extensionless link targets returned 200. The apex contact URL redirected once with 308. Only 96 pages advertised four alternates. English-only editorial pages need real translations before adding alternates. Duplicate titles include agency, contact/inquiry and Nador content. The contact issue is shared intent and copy. Separate a general conversation from a scoped quote. Preserve service-specific form queries and attribution.
+
+[Browser matrix](before/matrix.json) covers fresh Chromium contexts across three languages, two themes and six widths with no document overflow. Theme and consent were set after first navigation for deterministic captures. The crawl covers every URL. Visual sampling focuses on the homepage. The abstract hero delays identifying the product. Service scope and pricing are available but proof and cost are separated. The blog mixes engineering notes and buyer topics. The project collection has genuine imagery but both media examples use implementation language. The testimonial API returned an empty collection. No client quotes approved.
+
+Search Console figures are owner supplied for Nov 27–Dec 24 only. No authenticated Search Console connector found. No duplicate URL removals or external indexing claims. See the companion competitor and security reviews for source details.
