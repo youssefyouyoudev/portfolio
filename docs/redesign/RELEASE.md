@@ -1,5 +1,5 @@
 # Owner review and rollback
-Latest release: Renaissance Signature application `3cb9907`, promoted 27 December 2026 at 13:42:37 UTC. See [final acceptance, production results and rollback](SIGNATURE-PRODUCTION-RELEASE.md). The historical procedures below remain reference material; use the current checkpoint identified in that report.
+Latest release: approved ERPlus Option C application `8bf2992`, promoted 27 December 2026 at 14:30:02 UTC. See [final acceptance, production results and rollback](../erplus-showcase/PRODUCTION-RELEASE.md). The preceding Renaissance Signature application was `3cb9907`; its [report](SIGNATURE-PRODUCTION-RELEASE.md) is retained as historical evidence. Use the current ERPlus checkpoint for this release.
 Production release 25e68ca went live on 20 December 2026 at 22:46:22 UTC. Rollback revision 08c33d1 and matching build artifacts are retained. See QA_REPORT.md for observed production results. The following guidance also applies to subsequent releases. The preview build uses the reviewed seed and a loopback API. Never copy its .next output to production.
 
 1. Review QA_REPORT.md and browser evidence, resolve outstanding gates and agree on a release commit. Require owner approval before merge and deployment.

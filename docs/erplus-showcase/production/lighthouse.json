@@ -1,0 +1,110 @@
+[
+  {
+    "device": "mobile",
+    "run": 1,
+    "version": "13.9.1",
+    "date": "2026-12-27T14:32:07.161Z",
+    "url": "https://www.youssefyouyou.com/",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 1788.674,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 116
+    }
+  },
+  {
+    "device": "mobile",
+    "run": 2,
+    "version": "13.9.1",
+    "date": "2026-12-27T14:32:21.085Z",
+    "url": "https://www.youssefyouyou.com/",
+    "scores": {
+      "performance": 94,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 1800.8105,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 260.5
+    }
+  },
+  {
+    "device": "mobile",
+    "run": 3,
+    "version": "13.9.1",
+    "date": "2026-12-27T14:32:35.860Z",
+    "url": "https://www.youssefyouyou.com/",
+    "scores": {
+      "performance": 95,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 2308.1115,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 190.5340000000001
+    }
+  },
+  {
+    "device": "desktop",
+    "run": 1,
+    "version": "13.9.1",
+    "date": "2026-12-27T14:32:50.126Z",
+    "url": "https://www.youssefyouyou.com/",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 531.509,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 27.5
+    }
+  },
+  {
+    "device": "desktop",
+    "run": 2,
+    "version": "13.9.1",
+    "date": "2026-12-27T14:33:06.502Z",
+    "url": "https://www.youssefyouyou.com/",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 708.8875,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 11
+    }
+  },
+  {
+    "device": "desktop",
+    "run": 3,
+    "version": "13.9.1",
+    "date": "2026-12-27T14:33:22.005Z",
+    "url": "https://www.youssefyouyou.com/",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 699.0729999999999,
+      "cumulative-layout-shift": 0,
+      "total-blocking-time": 3
+    }
+  }
+]

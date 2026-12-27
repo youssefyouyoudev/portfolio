@@ -1,5 +1,6 @@
 # ERPlus product showcase — local visual review
 
+Historical pre-approval comparison. Option C was subsequently approved and released; see [final production acceptance](PRODUCTION-RELEASE.md) for current status and measured results. The original review below is retained as historical evidence.
 Branch: `codex/erplus-product-showcase`. Reference production application: `3cb99077ac478538e376555132d9d8707757527d`; branch started from its documentation follow-up `5b5a99f`, which has the same application code. **Not deployed. Visual approval is required before any release.**
 
 ## Diagnosis

@@ -31,7 +31,34 @@ The rollback exchanges matching frontend artifacts and restores the previous sou
 
 ## Production acceptance
 
-Pending candidate verification and promotion. The final revision, production captures, smoke tests and six live Lighthouse samples will be recorded here after execution.
+Application revision: **`8bf29924174c7f59eb095ef6332473521e0c7b2a`**, merged by fast-forward into `main` and pushed to GitHub. The approved baseline is its parent. The same source built on Ubuntu in `/var/www/youssefyouyou-releases/erplus-option-c-final/`, using the unchanged production environment, passed lint/build and **10/10** candidate tests before promotion.
+
+Production promotion: **27 December 2026, 14:30:02 UTC**. Running build: **`xM3f_pAGPY9CHM6yS9-YH`**. Promotion used the existing deployment lock and atomic build exchange, preserving prior static assets for cached clients and rollback. Only the portfolio frontend process was restarted. Source, build marker and unchanged environment checksums were verified afterward. API profile and Filament login return HTTP 200; inquiry worker, Nginx and Cloudflare Tunnel remain active.
+
+Public production verification:
+
+- **10/10 functional tests passed**, including **120 module selections** across 24 configurations. Mobile configurations use Chromium touch emulation; this is not a physical device claim.
+- **161 smoke checks passed**, including all **148 sitemap URLs** with the expected production build marker, robots/social image/admin/inquiry entry points, and byte-for-byte verification of all **seven genuine screenshot assets**.
+- **24 actual production screenshots**, all locales/themes at 320/390/768/1440px, in [`production/`](production/). All had correct document direction, no horizontal overflow, no JavaScript exceptions and no floating launcher over the featured section.
+- **Six production axe scans**, EN/FR/AR × light/dark, found **zero WCAG A/AA violations**. Detailed results: `production/checks.json`.
+- Existing contact payloads and retry behavior pass using intercepted fixtures. Real CRM records, quotation records, mail credentials, payments and uploaded assets were not changed. No new email delivery or real payment outcome is claimed.
+
+Local and staging servers/SSH forwarding were stopped after validation. The exchanged old production build remains in the release directory for rollback; the checkpoint and its archives remain protected. This release did not require executing the production rollback, and no fresh database restore was performed.
+
+### Live Lighthouse results
+
+Lighthouse **13.9.1**, default simulated mobile preset and desktop preset, three fresh homepage runs each, on the final public build. All individual timestamps and metrics: [`production/lighthouse.json`](production/lighthouse.json). Full raw reports remain in ignored local evidence storage.
+
+| Preset | Performance samples | Median | Accessibility / best practices / SEO | Median LCP | CLS |
+|---|---|---:|---|---|---|
+| Mobile | 99 / 94 / 95 | **95** | **100 / 100 / 100** in all runs | **1.801 s** | **0** in all runs |
+| Desktop | 100 / 100 / 99 | **100** | **100 / 100 / 100** in all runs | **0.699 s** | **0** in all runs |
+
+All requested median/category/layout-shift targets are met. One mobile sample scored 94, and is retained rather than discarded; a minimum performance of 95 for every run or visit is not established. Median lab TBT is 190.5ms mobile and 11ms desktop; this does not establish field INP. No performance score is substituted for another checker or real-user result.
+
+Production screenshot examples: [English desktop, light](production/en-light-1440.webp), [English desktop, dark](production/en-dark-1440.webp), [French mobile](production/fr-light-320.webp), [Arabic RTL mobile](production/ar-dark-390.webp). These are captures of the actual public site, not local previews.
+
+The final documentation/evidence follow-up changes no application code and requires no rebuild or restart. The deployed application remains the verified `8bf2992` artifact.
 
 ## Limits
 
