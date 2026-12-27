@@ -80,11 +80,14 @@ export async function mountRibbon(
     }
     geometry.setAttribute("color", new THREE.BufferAttribute(tones, 3));
     geometry.computeVertexNormals();
-    const material = new THREE.MeshStandardMaterial({
+    const material = new THREE.MeshPhysicalMaterial({
       color: colors[index],
       vertexColors: true,
       roughness: index === 4 ? 0.3 : 0.48,
       metalness: index === 4 ? 0.76 : 0.48,
+      iridescence: index === 4 ? 0.16 : 0,
+      iridescenceIOR: 1.3,
+      iridescenceThicknessRange: [110, 190],
     });
     const mesh = new THREE.Mesh(geometry, material);
     mesh.position.z = [-125, -205, 0, -12, 0][index];

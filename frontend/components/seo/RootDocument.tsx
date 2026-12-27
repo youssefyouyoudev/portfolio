@@ -12,6 +12,7 @@ import {professionalContact,officialSameAs} from "@/lib/professional-contact";
 import "@/app/globals.css";
 import "@/app/consultancy.css";
 import "@/app/renaissance.css";
+import "@/app/signature-materials.css";
 
 const manrope = localFont({
  src: "../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",

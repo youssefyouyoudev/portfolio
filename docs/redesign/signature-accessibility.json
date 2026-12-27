@@ -1,0 +1,32 @@
+[
+  {
+    "locale": "",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "locale": "",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "locale": "/fr",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "locale": "/fr",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "locale": "/ar",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "locale": "/ar",
+    "theme": "dark",
+    "violations": []
+  }
+]

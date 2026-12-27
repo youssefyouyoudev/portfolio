@@ -1,0 +1,76 @@
+/* Architectural material system. Static textures, no extra hydration or requests. */
+.yy-site {
+  --paper-fiber: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23898170' opacity='.055' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+  background-image: var(--paper-fiber);
+}
+.yy-site .yy-page-header,
+.yy-site .yy-case-hero {
+  border-block-end: 1px solid var(--yy-border);
+  padding-block-end: clamp(36px, 6vw, 80px);
+  margin-block-end: clamp(36px, 5vw, 72px);
+}
+.yy-site .yy-page-header h1,
+.yy-site .yy-case-hero h1 { max-width: 18ch; }
+.yy-site .yy-panel {
+  border-radius: 3px;
+  box-shadow: none;
+  background-image: var(--paper-fiber);
+}
+.yy-site .yy-eyebrow { text-transform: uppercase; }
+.yy-site .yy-text-link {
+  text-underline-offset: .35em;
+  text-decoration-thickness: 1px;
+}
+.yy-site a:focus-visible,
+.yy-site button:focus-visible,
+.yy-site summary:focus-visible { outline: 2px solid var(--yy-gold); outline-offset: 5px; }
+/* Blueprint: the working drawing sits behind the interactive product, never text. */
+.yy-site .flagship {
+  background-image: linear-gradient(color-mix(in srgb, var(--yy-border) 36%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--yy-border) 36%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  border-block: 1px solid var(--yy-border);
+}
+.yy-site .flag-copy {
+  padding: clamp(22px, 3vw, 48px);
+  background: var(--yy-bg);
+  background-image: var(--paper-fiber);
+  border-inline-start: 2px solid var(--yy-gold);
+}
+/* Fluting is a narrow architectural reveal, not a glass overlay on the face. */
+.yy-site .signature-copy {
+  border-inline-start: 1px solid color-mix(in srgb, var(--yy-gold) 40%, transparent);
+  padding-inline-start: clamp(18px, 2vw, 32px);
+}
+.yy-site .signature-copy > p:first-child { letter-spacing: .12em; }
+.yy-site[dir='rtl'] .signature-copy > p:first-child { letter-spacing: normal; }
+.yy-site .yy-founder-image {
+  border-radius: 2px;
+  border: 1px solid var(--yy-border);
+  box-shadow: 14px 14px 0 var(--yy-elevated);
+}
+.yy-site .expertise > div:first-child { border-block-start: 1px solid var(--yy-gold); padding-block-start: 28px; }
+.yy-site .work-card { border-radius: 3px; box-shadow: none; }
+.yy-site .work-content { border-block-start: 1px solid var(--yy-border); }
+.yy-site .yy-faq details { border-radius: 0; border-inline: 0; background: transparent; }
+/* Contour engraving: low contrast, finite and static, preserving reading contrast. */
+.yy-site .yy-footer {
+  background-image: var(--paper-fiber), repeating-radial-gradient(ellipse at 110% 130%, transparent 0 28px, color-mix(in srgb, var(--yy-border) 32%, transparent) 29px 30px, transparent 31px 58px);
+}
+@media (min-width: 961px) {
+  .yy-site .yy-founder { column-gap: clamp(60px, 10vw, 150px); }
+  .yy-site .signature-copy::before {
+    content: ''; position: absolute; inset-inline-start: -32px; inset-block: 22% 8%; width: 20px;
+    background: repeating-linear-gradient(90deg, transparent 0 3px, color-mix(in srgb, var(--yy-gold) 18%, transparent) 4px, transparent 6px);
+    pointer-events: none;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .yy-site .work-card { transition: border-color 180ms ease; }
+  .yy-site .work-card:hover { border-color: var(--yy-gold); }
+}
+@media (max-width: 760px) {
+  .yy-site .flagship { background-size: 40px 40px; }
+  .yy-site .signature-copy { padding-inline-start: 14px; }
+  .yy-site .yy-founder-image { box-shadow: 7px 7px 0 var(--yy-elevated); }
+}
+@media (forced-colors: active) { .yy-site { background-image: none; } }
