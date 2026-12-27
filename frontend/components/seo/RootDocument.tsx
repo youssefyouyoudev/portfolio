@@ -49,14 +49,14 @@ export const documentMetadata: Metadata = {
     description:
       "Youssef Youyou builds Laravel, React and Next.js business systems: APIs, dashboards, SaaS foundations and workflow automation for Morocco and remote clients.",
     siteName: "YoussefYouyou",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "YoussefYouyou software consultancy" }],
+    images: [{ url: new URL("/opengraph-image", siteUrl).href, width: 1200, height: 630, alt: "YoussefYouyou software consultancy" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Software & AI Consultancy in Morocco | YoussefYouyou",
     description:
       "Youssef Youyou builds Laravel, React and Next.js business systems: APIs, dashboards, SaaS foundations and workflow automation for Morocco and remote clients.",
-    images: ["/opengraph-image"],
+    images: [new URL("/opengraph-image", siteUrl).href],
   },
   ...(googleVerification ? { verification: { google: googleVerification } } : {}),
   robots: {

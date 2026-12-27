@@ -5,7 +5,7 @@ const configuredSiteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? profile.we
 // The apex permanently redirects to www; metadata must never advertise the redirecting host.
 if (configuredSiteUrl.hostname === "youssefyouyou.com") configuredSiteUrl.hostname = "www.youssefyouyou.com";
 export const siteUrl = configuredSiteUrl.toString().replace(/\/$/, "");
-export const defaultOgImage = "/opengraph-image";
+export const defaultOgImage = new URL("/opengraph-image", siteUrl).href;
 
 export function legacyLanguages(path: string) {
   const translations: Record<string, Record<string, string>> = {
@@ -49,6 +49,7 @@ export function pageMetadata({
   noIndex?: boolean;
 }): Metadata {
   return {
+    metadataBase: new URL(siteUrl),
     title: { absolute: brandedTitle(title) },
     description,
     alternates: { canonical: path, languages: legacyLanguages(path) },
