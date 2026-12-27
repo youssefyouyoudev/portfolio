@@ -4,11 +4,27 @@ test.beforeEach(async ({ page }) => {
     localStorage.setItem("yy-analytics-consent", "declined"),
   );
 });
+
+test("Established social image URL serves the canonical preview image", async ({ request, page }) => {
+  const response = await request.get("/opengraph-image");
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toContain("image/png");
+  const image = await response.body();
+  expect(image.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
+  expect(image.readUInt32BE(16)).toBe(1200);
+  expect(image.readUInt32BE(20)).toBe(630);
+  await page.goto("/");
+  const social = await page.locator('meta[property="og:image"]').first().getAttribute("content");
+  expect(social).toMatch(/^https:\/\/www\.youssefyouyou\.com\/opengraph-image/);
+});
 test("Lab stays isolated, advances in order and resets", async ({ page }) => {
   const writes: string[] = [];
   await page.route("**/*", (r) => {
     if (r.request().method() === "POST") {
-      writes.push(r.request().url());
+      // Edge-injected performance telemetry is unrelated to the isolated Lab.
+      // Still abort it; never allow a real application write in this test.
+      if (!new URL(r.request().url()).pathname.startsWith("/cdn-cgi/rum"))
+        writes.push(r.request().url());
       return r.abort();
     }
     return r.continue();
