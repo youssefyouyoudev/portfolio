@@ -56,7 +56,8 @@ it('previews imports without writes and preserves owner edits and deleted projec
     $this->artisan('portfolio:sync-case-studies')->assertSuccessful();
     $this->assertDatabaseCount('projects', 0);
     $this->artisan('portfolio:sync-case-studies', ['--apply' => true])->assertSuccessful();
-    $this->assertDatabaseCount('projects', 7);
+    $this->assertDatabaseCount('projects', 8);
+    $this->assertDatabaseHas('projects', ['slug' => 'talibconnect', 'is_published' => true]);
     $project = Project::where('slug', 'erplus')->firstOrFail();
     $case = $project->case_study;
     $case['commercial']['locales']['fr']['summary'] = 'Owner-edited summary';
