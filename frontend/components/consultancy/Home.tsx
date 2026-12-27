@@ -83,8 +83,7 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
   return (
     <Frame locale={locale}>
       <Hero locale={locale} featured={Boolean(erp)} />
-      {/* Keep the server HTML and let React hydrate below-fold sections independently. */}
-      <Suspense fallback={null}>
+      {/* Keep the featured product visible in the initial HTML without JavaScript. */}
         {erp && (
           <section className="flagship" id="featured">
             <div className="flag-copy">
@@ -119,6 +118,7 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
             </div>
             {/* Send only the current language and the screens the laptop can display. */}
             <Workstation
+              locale={locale}
               gallery={erp.gallery
                 .filter(({ width, height }) => width > height)
                 .map(({ id, src, width, height, alt, label, caption }) => ({
@@ -133,7 +133,6 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
             />
           </section>
         )}
-      </Suspense>
       <Suspense fallback={null}>
         <section id="services" className="yy-container expertise">
           <div>

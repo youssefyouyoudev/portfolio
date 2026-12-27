@@ -1,0 +1,117 @@
+{
+  "scope": "Local optimized full homepage; not production",
+  "samples": [
+    {
+      "device": "mobile",
+      "run": 1,
+      "version": "13.9.1",
+      "date": "2026-12-27T14:07:04.639Z",
+      "url": "http://localhost:3155/",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 1758.0007999999998,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 72.5
+      }
+    },
+    {
+      "device": "mobile",
+      "run": 2,
+      "version": "13.9.1",
+      "date": "2026-12-27T14:07:17.399Z",
+      "url": "http://localhost:3155/",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 1756.2053999999998,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 70.5
+      }
+    },
+    {
+      "device": "mobile",
+      "run": 3,
+      "version": "13.9.1",
+      "date": "2026-12-27T14:07:30.209Z",
+      "url": "http://localhost:3155/",
+      "scores": {
+        "performance": 92,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 1756.3298,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 330.5
+      }
+    },
+    {
+      "device": "desktop",
+      "run": 1,
+      "version": "13.9.1",
+      "date": "2026-12-27T14:07:43.151Z",
+      "url": "http://localhost:3155/",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 656.9329,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 0
+      }
+    },
+    {
+      "device": "desktop",
+      "run": 2,
+      "version": "13.9.1",
+      "date": "2026-12-27T14:07:57.181Z",
+      "url": "http://localhost:3155/",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 653.4644999999999,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 0
+      }
+    },
+    {
+      "device": "desktop",
+      "run": 3,
+      "version": "13.9.1",
+      "date": "2026-12-27T14:08:10.952Z",
+      "url": "http://localhost:3155/",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 656.8017,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 3
+      }
+    }
+  ],
+  "median_performance": {
+    "mobile": 99,
+    "desktop": 100
+  }
+}

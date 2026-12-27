@@ -1,0 +1,334 @@
+[
+  {
+    "variant": "a",
+    "theme": "light",
+    "width": 390,
+    "resources": [
+      {
+        "name": "comparison.js",
+        "bytes": 5947
+      },
+      {
+        "name": "gallery.json",
+        "bytes": 8146
+      },
+      {
+        "name": "hardware-a.webp",
+        "bytes": 73230
+      },
+      {
+        "name": "dashboard-light.webp",
+        "bytes": 69270
+      }
+    ],
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "variant": "a",
+    "theme": "light",
+    "width": 1440,
+    "resources": [
+      {
+        "name": "comparison.js",
+        "bytes": 5947
+      },
+      {
+        "name": "gallery.json",
+        "bytes": 8146
+      },
+      {
+        "name": "hardware-a.webp",
+        "bytes": 73230
+      },
+      {
+        "name": "dashboard-light.webp",
+        "bytes": 69270
+      }
+    ],
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "variant": "a",
+    "theme": "dark",
+    "width": 390,
+    "resources": [
+      {
+        "name": "comparison.js",
+        "bytes": 5947
+      },
+      {
+        "name": "gallery.json",
+        "bytes": 8146
+      },
+      {
+        "name": "hardware-a.webp",
+        "bytes": 73230
+      },
+      {
+        "name": "dashboard-dark.webp",
+        "bytes": 69164
+      }
+    ],
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "variant": "a",
+    "theme": "dark",
+    "width": 1440,
+    "resources": [
+      {
+        "name": "comparison.js",
+        "bytes": 5947
+      },
+      {
+        "name": "gallery.json",
+        "bytes": 8146
+      },
+      {
+        "name": "hardware-a.webp",
+        "bytes": 73230
+      },
+      {
+        "name": "dashboard-dark.webp",
+        "bytes": 69164
+      }
+    ],
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "variant": "b",
+    "theme": "light",
+    "width": 390,
+    "resources": [
+      {
+        "name": "comparison.js",
+        "bytes": 5947
+      },
+      {
+        "name": "gallery.json",
+        "bytes": 8146
+      },
+      {
+        "name": "three.module.js",
+        "bytes": 649261
+      },
+      {
+        "name": "three.core.js",
+        "bytes": 1427797
+      },
+      {
+        "name": "RoundedBoxGeometry.js",
+        "bytes": 6776
+      },
+      {
+        "name": "RoomEnvironment.js",
+        "bytes": 5260
+      },
+      {
+        "name": "dashboard-light.webp",
+        "bytes": 69270
+      }
+    ],
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "variant": "b",
+    "theme": "light",
+    "width": 1440,
+    "resources": [
+      {
+        "name": "comparison.js",
+        "bytes": 5947
+      },
+      {
+        "name": "gallery.json",
+        "bytes": 8146
+      },
+      {
+        "name": "three.module.js",
+        "bytes": 649261
+      },
+      {
+        "name": "three.core.js",
+        "bytes": 1427797
+      },
+      {
+        "name": "RoundedBoxGeometry.js",
+        "bytes": 6776
+      },
+      {
+        "name": "RoomEnvironment.js",
+        "bytes": 5260
+      },
+      {
+        "name": "dashboard-light.webp",
+        "bytes": 69270
+      }
+    ],
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "variant": "b",
+    "theme": "dark",
+    "width": 390,
+    "resources": [
+      {
+        "name": "comparison.js",
+        "bytes": 5947
+      },
+      {
+        "name": "gallery.json",
+        "bytes": 8146
+      },
+      {
+        "name": "three.module.js",
+        "bytes": 649261
+      },
+      {
+        "name": "three.core.js",
+        "bytes": 1427797
+      },
+      {
+        "name": "RoundedBoxGeometry.js",
+        "bytes": 6776
+      },
+      {
+        "name": "RoomEnvironment.js",
+        "bytes": 5260
+      },
+      {
+        "name": "dashboard-dark.webp",
+        "bytes": 69164
+      }
+    ],
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "variant": "b",
+    "theme": "dark",
+    "width": 1440,
+    "resources": [
+      {
+        "name": "comparison.js",
+        "bytes": 5947
+      },
+      {
+        "name": "gallery.json",
+        "bytes": 8146
+      },
+      {
+        "name": "three.module.js",
+        "bytes": 649261
+      },
+      {
+        "name": "three.core.js",
+        "bytes": 1427797
+      },
+      {
+        "name": "RoundedBoxGeometry.js",
+        "bytes": 6776
+      },
+      {
+        "name": "RoomEnvironment.js",
+        "bytes": 5260
+      },
+      {
+        "name": "dashboard-dark.webp",
+        "bytes": 69164
+      }
+    ],
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "variant": "c",
+    "theme": "light",
+    "width": 390,
+    "resources": [
+      {
+        "name": "comparison.js",
+        "bytes": 5947
+      },
+      {
+        "name": "gallery.json",
+        "bytes": 8146
+      },
+      {
+        "name": "dashboard-light.webp",
+        "bytes": 69270
+      }
+    ],
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "variant": "c",
+    "theme": "light",
+    "width": 1440,
+    "resources": [
+      {
+        "name": "comparison.js",
+        "bytes": 5947
+      },
+      {
+        "name": "gallery.json",
+        "bytes": 8146
+      },
+      {
+        "name": "dashboard-light.webp",
+        "bytes": 69270
+      }
+    ],
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "variant": "c",
+    "theme": "dark",
+    "width": 390,
+    "resources": [
+      {
+        "name": "comparison.js",
+        "bytes": 5947
+      },
+      {
+        "name": "gallery.json",
+        "bytes": 8146
+      },
+      {
+        "name": "dashboard-dark.webp",
+        "bytes": 69164
+      }
+    ],
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "variant": "c",
+    "theme": "dark",
+    "width": 1440,
+    "resources": [
+      {
+        "name": "comparison.js",
+        "bytes": 5947
+      },
+      {
+        "name": "gallery.json",
+        "bytes": 8146
+      },
+      {
+        "name": "dashboard-dark.webp",
+        "bytes": 69164
+      }
+    ],
+    "overflow": false,
+    "errors": []
+  }
+]

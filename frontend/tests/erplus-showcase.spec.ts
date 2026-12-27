@@ -1,0 +1,10 @@
+import {test,expect} from '@playwright/test';
+test('Genuine screen remains uncropped across locales, themes, sizes and module changes',async({browser})=>{
+ test.setTimeout(180000);
+ for(const locale of ['','/fr','/ar'])for(const theme of ['light','dark'])for(const width of [390,768,1440]){
+  const c=await browser.newContext({viewport:{width,height:1000},reducedMotion:'reduce'});await c.addInitScript(t=>{localStorage.setItem('theme',t);localStorage.setItem('yy-analytics-consent','declined')},theme);const p=await c.newPage();await p.goto(locale||'/');const section=p.locator('.flagship');await section.scrollIntoViewIfNeeded();const buttons=section.locator('.erplus-controls button');await expect(buttons).toHaveCount(5);
+  for(let i=0;i<5;i++){await buttons.nth(i).click();await expect(buttons.nth(i)).toHaveAttribute('aria-pressed','true');const image=section.locator('.erplus-current img:visible');await expect(image).toHaveAttribute('data-loaded','true');expect(await image.evaluate((e:HTMLImageElement)=>e.complete&&e.naturalWidth>0)).toBe(true);expect(await image.evaluate(e=>getComputedStyle(e).objectFit)).toBe('contain');expect(await image.evaluate(e=>getComputedStyle(e).opacity)).toBe('1');const box=await section.locator('[data-erplus-screen]').boundingBox();expect(box!.width/box!.height).toBeCloseTo(1.6,2);}
+  await expect(section.locator('.keyboard,.device')).toHaveCount(0);expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);const full=section.locator('.erplus-full-size:visible');await expect(full).toHaveAttribute('target','_blank');await expect(full).toHaveAttribute('href',/\/images\/projects\/phase3\/erplus\//);await c.close();
+ }
+});
+test('Server-rendered product is visible without JavaScript',async({browser})=>{const c=await browser.newContext({javaScriptEnabled:false});const p=await c.newPage();await p.goto('/');await p.locator('.flagship').scrollIntoViewIfNeeded();const image=p.locator('.erplus-current img:visible');expect(await image.evaluate(e=>getComputedStyle(e).opacity)).toBe('1');await expect(p.locator('.erplus-controls button')).toHaveCount(5);await c.close()});

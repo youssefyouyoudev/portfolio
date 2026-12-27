@@ -1,0 +1,68 @@
+/* ERPlus screenshots are the product. No cropped UI or simulated hardware. */
+.yy-site .flagship:has(.erplus-showcase) {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.8fr);
+  column-gap: clamp(24px, 4vw, 64px);
+  row-gap: 20px;
+}
+.flagship:has(.erplus-showcase) .flag-copy { grid-column: 1; grid-row: 1 / 4; }
+.erplus-showcase {
+  grid-column: 2; grid-row: 1;
+  width: 100%; min-width: 0; overflow: hidden;
+  border: 1px solid var(--yy-border); border-radius: 9px;
+  background: #edf0f3;
+  box-shadow: 0 12px 30px #07141016, 0 2px 4px #07141012;
+}
+.dark .erplus-showcase { background: #0d1422; box-shadow: 0 12px 28px #0003; }
+.erplus-window-bar {
+  min-height: 36px; display: flex; align-items: center; gap: 12px;
+  padding: 7px 14px; border-block-end: 1px solid var(--yy-border);
+  background: var(--yy-surface); color: var(--yy-muted);
+  font-size: 11px; line-height: 1.4;
+}
+.erplus-full-size { margin-inline-start: auto; min-height: 28px; display: inline-flex; align-items: center; text-underline-offset: 3px; }
+.erplus-dark-source, .dark .erplus-light-source { display: none; }
+.dark .erplus-dark-source { display: inline-flex; }
+.erplus-window-marks { display: flex; gap: 4px; }
+.erplus-window-marks i { width: 5px; height: 5px; border-radius: 50%; background: var(--yy-border); }
+.erplus-screen { position: relative; width: 100%; aspect-ratio: 8 / 5; }
+.erplus-current, .erplus-previous { position: absolute; inset: 0; }
+.erplus-previous { pointer-events: none; }
+.erplus-screen[data-transition=true] .erplus-current img:not([data-loaded=true]) { opacity: 0; }
+.erplus-current img[data-loaded=true] { opacity: 1; }
+.erplus-screen img {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  border-radius: 0; transform: none;
+}
+.erplus-screen img + img,
+.dark .erplus-screen img:has(+ img) { display: none; }
+.dark .erplus-screen img + img { display: block; }
+.flagship .erplus-controls {
+  grid-column: 2; grid-row: 2; display: flex; flex-wrap: wrap;
+  justify-content: flex-start; gap: 6px;
+}
+.flagship .erplus-controls button {
+  flex-direction: row; gap: 7px; min-height: 44px;
+  padding: 5px 9px; border: 1px solid transparent;
+  border-radius: 5px; font-size: 12px; translate: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.flagship .erplus-controls button svg { padding: 0; border: 0; width: 16px; height: 16px; border-radius: 0; }
+.flagship .erplus-controls button[aria-pressed=true] {
+  background: var(--yy-surface); border-color: var(--yy-border); color: var(--yy-text);
+}
+.flagship:has(.erplus-showcase) .capture-note { grid-column: 2; grid-row: 3; margin: 0; text-align: start; }
+@media (prefers-reduced-motion: no-preference) {
+  .erplus-current img { transition: opacity 180ms ease-out; }
+}
+@media (max-width: 900px) {
+  .yy-site .flagship:has(.erplus-showcase) { grid-template-columns: minmax(0, 1fr); }
+  .flagship:has(.erplus-showcase) .flag-copy,
+  .erplus-showcase,
+  .flagship .erplus-controls,
+  .flagship:has(.erplus-showcase) .capture-note { grid-column: 1; grid-row: auto; }
+  .flagship .erplus-controls { gap: 3px; }
+  .flagship .erplus-controls button { font-size: 11px; padding-inline: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flagship .erplus-controls button { transition: none; }
+}

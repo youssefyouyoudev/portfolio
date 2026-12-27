@@ -48,7 +48,7 @@ test("Approved captures switch with an accessible pressed state", async ({
     .getByRole("button", { name: "Inventory" });
   await inventory.click();
   await expect(inventory).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".lid img:visible")).toHaveAttribute(
+  await expect(page.locator("[data-erplus-screen] .erplus-current img:visible")).toHaveAttribute(
     "src",
     /inventory-products/,
   );

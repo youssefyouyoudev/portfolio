@@ -1,0 +1,30 @@
+[
+  {
+    "path": "frontend/public/images/projects/phase3/erplus/collaboration-projects.webp",
+    "sha256": "b6ee787abcfe8946781d64cae87d7d2b18317182fd1347fb98a60ba126f9a3ca"
+  },
+  {
+    "path": "frontend/public/images/projects/phase3/erplus/dashboard-dark.webp",
+    "sha256": "c8fdfe3407302d8d865e386e9fec82d24425fde164ae9da606cdf6e8417492cd"
+  },
+  {
+    "path": "frontend/public/images/projects/phase3/erplus/dashboard-light.webp",
+    "sha256": "433e62f65102840ff193be7ddf71d0f7083d778b3400b4f50b7126cbb1c84e5e"
+  },
+  {
+    "path": "frontend/public/images/projects/phase3/erplus/dashboard-mobile.webp",
+    "sha256": "d233db8d2b73256628a7f662d45258a17f1d870833678e63b0b92e9b55a93c97"
+  },
+  {
+    "path": "frontend/public/images/projects/phase3/erplus/financial-documents.webp",
+    "sha256": "6b3d90976265d5bf253fe94829ddbe87371416442306b7580ce069732a06c944"
+  },
+  {
+    "path": "frontend/public/images/projects/phase3/erplus/hr-employees.webp",
+    "sha256": "dabc1a2240705c23727502fd1daf749bc5305c4dc7f115e6dab86bdba834151b"
+  },
+  {
+    "path": "frontend/public/images/projects/phase3/erplus/inventory-products.webp",
+    "sha256": "ecedd482f40d12f245d3363696ff6772f93b8c9a710222be1517802202d48a4e"
+  }
+]
