@@ -1,5 +1,7 @@
 # Renaissance Signature material refinement
 
+This is the implementation-stage record. Subsequent metadata fixes, final acceptance and actual deployment are recorded in [SIGNATURE-PRODUCTION-RELEASE.md](SIGNATURE-PRODUCTION-RELEASE.md).
+
 ## Scope and rollback
 
 Baseline: `ebcd7b5`, clean `codex/renaissance-3d` checkout. Checkpoint branch: `codex/checkpoint-before-signature-ebcd7b5`. No production deployment is part of this mission. Existing live release history is retained in RELEASE.md; the downloaded public homepage is retained locally under `private/signature/signature-live-before.html`. Local before capture: signature-before.webp. Original PNG and complete Lighthouse JSON artifacts are retained under `private/signature/`; compact WebP captures and metric summaries are committed.

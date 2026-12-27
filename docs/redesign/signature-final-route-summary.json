@@ -1,0 +1,15 @@
+{
+  "checks": 888,
+  "urls": 148,
+  "issues": [],
+  "viewports": [
+    390,
+    768,
+    1440
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "rtl_failures": 0
+}

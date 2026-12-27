@@ -1,0 +1,129 @@
+{
+  "application_commit": "3cb99077ac478538e376555132d9d8707757527d",
+  "build_id": "zu9MMOBveNSx2g1gYUisH",
+  "promoted_at": "2026-12-27T13:42:37Z",
+  "samples": [
+    {
+      "device": "mobile",
+      "run": 1,
+      "version": "13.9.1",
+      "date": "2026-12-27T13:43:38.273Z",
+      "url": "https://www.youssefyouyou.com/",
+      "scores": {
+        "performance": 95,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 2411.934,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 166.5
+      }
+    },
+    {
+      "device": "mobile",
+      "run": 2,
+      "version": "13.9.1",
+      "date": "2026-12-27T13:43:52.151Z",
+      "url": "https://www.youssefyouyou.com/",
+      "scores": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 2365.562,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 83.5
+      }
+    },
+    {
+      "device": "mobile",
+      "run": 3,
+      "version": "13.9.1",
+      "date": "2026-12-27T13:44:06.618Z",
+      "url": "https://www.youssefyouyou.com/",
+      "scores": {
+        "performance": 94,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 2365.391,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 233.5
+      }
+    },
+    {
+      "device": "desktop",
+      "run": 1,
+      "version": "13.9.1",
+      "date": "2026-12-27T13:44:20.352Z",
+      "url": "https://www.youssefyouyou.com/",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 535.4590000000001,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 15.5
+      }
+    },
+    {
+      "device": "desktop",
+      "run": 2,
+      "version": "13.9.1",
+      "date": "2026-12-27T13:44:35.220Z",
+      "url": "https://www.youssefyouyou.com/",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 704.809,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 7
+      }
+    },
+    {
+      "device": "desktop",
+      "run": 3,
+      "version": "13.9.1",
+      "date": "2026-12-27T13:44:51.999Z",
+      "url": "https://www.youssefyouyou.com/",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "largest-contentful-paint": 695.7909999999999,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 48.99999999999994
+      }
+    }
+  ],
+  "medians": {
+    "mobile": {
+      "performance": 95,
+      "lcp_ms": 2365.562,
+      "cls": 0
+    },
+    "desktop": {
+      "performance": 100,
+      "lcp_ms": 695.7909999999999,
+      "cls": 0
+    }
+  },
+  "physical_devices_verified": false,
+  "field_inp_verified": false
+}

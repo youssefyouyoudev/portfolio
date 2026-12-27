@@ -1,0 +1,27 @@
+[
+  {
+    "mode": "touch",
+    "gpuActive": true,
+    "stillPresent": true
+  },
+  {
+    "mode": "low-memory",
+    "gpuActive": false,
+    "stillPresent": true
+  },
+  {
+    "mode": "low-cpu",
+    "gpuActive": false,
+    "stillPresent": true
+  },
+  {
+    "mode": "save-data",
+    "gpuActive": false,
+    "stillPresent": true
+  },
+  {
+    "mode": "reduced",
+    "gpuActive": false,
+    "stillPresent": true
+  }
+]

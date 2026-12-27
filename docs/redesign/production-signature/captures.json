@@ -1,0 +1,60 @@
+[
+  {
+    "locale": "",
+    "theme": "light",
+    "width": 1440,
+    "status": 200,
+    "build": true
+  },
+  {
+    "locale": "",
+    "theme": "dark",
+    "width": 1440,
+    "status": 200,
+    "build": true
+  },
+  {
+    "locale": "/fr",
+    "theme": "light",
+    "width": 1440,
+    "status": 200,
+    "build": true
+  },
+  {
+    "locale": "/fr",
+    "theme": "dark",
+    "width": 1440,
+    "status": 200,
+    "build": true
+  },
+  {
+    "locale": "/ar",
+    "theme": "light",
+    "width": 390,
+    "status": 200,
+    "build": true
+  },
+  {
+    "locale": "/ar",
+    "theme": "dark",
+    "width": 390,
+    "status": 200,
+    "build": true
+  },
+  {
+    "route": "projects/erplus",
+    "status": 200
+  },
+  {
+    "route": "pricing",
+    "status": 200
+  },
+  {
+    "route": "start-project",
+    "status": 200
+  },
+  {
+    "route": "about",
+    "status": 200
+  }
+]
