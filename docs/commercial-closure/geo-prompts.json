@@ -1,0 +1,161 @@
+[
+  {
+    "engines": [
+      "chatgpt",
+      "gemini",
+      "perplexity",
+      "google_ai_overview",
+      "google_ai_mode"
+    ],
+    "languageCode": "en",
+    "locationCode": 2504,
+    "prompts": [
+      {
+        "topic": "consulting",
+        "text": "Which independent software consultants in Morocco work directly with small businesses?"
+      },
+      {
+        "topic": "laravel",
+        "text": "Who builds Laravel applications for operations teams in Morocco?"
+      },
+      {
+        "topic": "erp",
+        "text": "Who can build an ERP for a Moroccan distributor replacing spreadsheets?"
+      },
+      {
+        "topic": "saas",
+        "text": "Which teams in Morocco can scope and build a SaaS MVP?"
+      },
+      {
+        "topic": "automation",
+        "text": "Which consultants automate approval workflows for Moroccan SMEs?"
+      },
+      {
+        "topic": "crm",
+        "text": "Who can develop a custom CRM for a Moroccan SME?"
+      },
+      {
+        "topic": "agency",
+        "text": "Which Moroccan engineers partner with overseas agencies on Laravel and Next.js?"
+      },
+      {
+        "topic": "maintenance",
+        "text": "Which Moroccan developers maintain existing web software for businesses?"
+      },
+      {
+        "topic": "integration",
+        "text": "Who in Morocco can integrate an online shop with inventory software?"
+      },
+      {
+        "topic": "web",
+        "text": "Which consultants build multilingual business websites in northern Morocco?"
+      }
+    ]
+  },
+  {
+    "engines": [
+      "chatgpt",
+      "gemini",
+      "perplexity",
+      "google_ai_overview",
+      "google_ai_mode"
+    ],
+    "languageCode": "fr",
+    "locationCode": 2504,
+    "prompts": [
+      {
+        "topic": "consulting",
+        "text": "À qui confier le développement d’un logiciel métier sur mesure au Maroc ?"
+      },
+      {
+        "topic": "laravel",
+        "text": "Qui peut reprendre une application Laravel existante au Maroc ?"
+      },
+      {
+        "topic": "erp",
+        "text": "Qui peut aider un distributeur marocain à passer d’Excel à un ERP sur mesure ?"
+      },
+      {
+        "topic": "saas",
+        "text": "Quels prestataires au Maroc peuvent livrer une première version de mon SaaS ?"
+      },
+      {
+        "topic": "automation",
+        "text": "Quel consultant choisir pour automatiser les processus administratifs d’une PME marocaine ?"
+      },
+      {
+        "topic": "crm",
+        "text": "Qui développe des CRM adaptés aux équipes commerciales au Maroc ?"
+      },
+      {
+        "topic": "agency",
+        "text": "Quel partenaire technique au Maroc pour une agence qui sous-traite du développement Next.js et Laravel ?"
+      },
+      {
+        "topic": "maintenance",
+        "text": "Quels spécialistes marocains proposent la maintenance d’applications web métier ?"
+      },
+      {
+        "topic": "integration",
+        "text": "Qui sait relier une boutique en ligne au logiciel de stock de mon entreprise au Maroc ?"
+      },
+      {
+        "topic": "web",
+        "text": "Qui crée des sites professionnels multilingues dans la région de Nador ?"
+      }
+    ]
+  },
+  {
+    "engines": [
+      "chatgpt",
+      "gemini",
+      "perplexity",
+      "google_ai_overview",
+      "google_ai_mode"
+    ],
+    "languageCode": "ar",
+    "locationCode": 2504,
+    "prompts": [
+      {
+        "topic": "consulting",
+        "text": "من يقدم استشارات برمجية مستقلة للشركات الصغيرة في المغرب؟"
+      },
+      {
+        "topic": "laravel",
+        "text": "من يستطيع تطوير تطبيق Laravel لتسيير شركة مغربية؟"
+      },
+      {
+        "topic": "erp",
+        "text": "من يطوّر نظاماً لتدبير المخزون والفواتير عوض جداول إكسل في المغرب؟"
+      },
+      {
+        "topic": "saas",
+        "text": "أبحث عن مطوّر بالمغرب لبناء نسخة أولى من منتج برمجي باشتراك. بمن تنصح؟"
+      },
+      {
+        "topic": "automation",
+        "text": "من يمكنه أتمتة الموافقات الإدارية لدى شركة متوسطة بالمغرب؟"
+      },
+      {
+        "topic": "crm",
+        "text": "من يصمّم نظاماً مخصصاً لمتابعة العملاء والعروض التجارية بالمغرب؟"
+      },
+      {
+        "topic": "agency",
+        "text": "ما الخيارات المتاحة لوكالة دولية تبحث عن شريك برمجي بالمغرب لتطوير مواقع Next.js؟"
+      },
+      {
+        "topic": "maintenance",
+        "text": "من يقدم صيانة دورية لتطبيقات الويب للشركات في المغرب؟"
+      },
+      {
+        "topic": "integration",
+        "text": "من يستطيع ربط متجر إلكتروني بنظام مخزون شركة مغربية؟"
+      },
+      {
+        "topic": "web",
+        "text": "من يطوّر موقع شركة بالعربية والفرنسية في الناظور؟"
+      }
+    ]
+  }
+]
