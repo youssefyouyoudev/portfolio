@@ -7,7 +7,7 @@ test.use({extraHTTPHeaders:{"x-forwarded-proto":"https"}});
 
 test.beforeAll(()=>mkdirSync("../docs/phase-3/private/regression-screenshots",{recursive:true}));
 test.beforeEach(async({page})=>{
-  await page.addInitScript(()=>localStorage.setItem("yy-analytics-consent","declined"));
+  await page.addInitScript(()=>{localStorage.setItem("yy-analytics-decided",String(Date.now()));localStorage.setItem("yy-analytics-consent","declined")});
   await page.route("**/api/contact",route=>route.fulfill({status:201,contentType:"application/json",body:'{"message":"Isolated browser fixture"}'}));
 });
 

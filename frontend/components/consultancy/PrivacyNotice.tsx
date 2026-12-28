@@ -1,5 +1,6 @@
 import { Locale, localeIndex } from "@/lib/consultancy";
 import { professionalContact } from "@/lib/professional-contact";
+import { measurementEnabled } from "@/lib/measurement-policy";
 import { ContactChannels } from "./ContactChannels";
 
 const privacy = [
@@ -19,13 +20,13 @@ const privacy = [
 
 const storage = [
   ["Storage and cookies", "Stockage et cookies", "التخزين وملفات تعريف الارتباط"],
-  ["Your browser remembers your theme, currency and cookie choice locally until changed or cleared. Opening the assistant can save its session ID locally and up to 30 messages for this tab. The administrator area uses separate sign-in storage and session cookies. Cloudflare may use security cookies and process technical requests to protect the site.",
-  "Votre navigateur mémorise le thème, la devise et votre choix de cookies jusqu’à modification ou effacement. L’assistant peut enregistrer un identifiant local et jusqu’à 30 messages dans cet onglet. L’administration utilise un stockage d’authentification distinct et des cookies de session. Cloudflare peut utiliser des cookies de sécurité et traiter des requêtes techniques pour protéger le site.",
-  "يتذكر المتصفح المظهر والعملة واختيار ملفات الارتباط محليًا إلى أن تعدّلها أو تمسحها. قد يحفظ المساعد معرّف الجلسة محليًا وآخر 30 رسالة في علامة التبويب. تستخدم الإدارة تخزينًا خاصًا بالمصادقة وملفات الجلسة. قد تستخدم Cloudflare ملفات حماية وتعالج طلبات تقنية لتأمين الموقع."],
+  ["Your browser remembers your theme and currency locally until changed or cleared. Opening the assistant can save its session ID locally and up to 30 messages for this tab. The administrator area uses separate sign-in storage and session cookies. Cloudflare may use security cookies and process technical requests to protect the site.",
+  "Votre navigateur mémorise le thème et la devise jusqu’à modification ou effacement. L’assistant peut enregistrer un identifiant local et jusqu’à 30 messages dans cet onglet. L’administration utilise un stockage d’authentification distinct et des cookies de session. Cloudflare peut utiliser des cookies de sécurité et traiter des requêtes techniques pour protéger le site.",
+  "يتذكر المتصفح المظهر والعملة محليًا إلى أن تعدّلها أو تمسحها. قد يحفظ المساعد معرّف الجلسة محليًا وآخر 30 رسالة في علامة التبويب. تستخدم الإدارة تخزينًا خاصًا بالمصادقة وملفات الجلسة. قد تستخدم Cloudflare ملفات حماية وتعالج طلبات تقنية لتأمين الموقع."],
   ["Optional measurement", "Mesure facultative", "القياس الاختياري"],
-  ["If you accept, Google Analytics may use first-party cookies to count page views and actions. Measurement events exclude form text and contact details. This tab also keeps the first and latest campaign or referral for the session. When you submit an inquiry, filtered source labels and landing paths can be saved with it. Declining keeps the forms available. Change your choice in the footer at any time. Withdrawal stops future optional measurement and clears this tab’s attribution. It does not delete previously submitted records.",
-  "Avec votre accord, Google Analytics peut utiliser des cookies du site pour compter les pages vues et les actions. Les événements excluent le texte des formulaires et les coordonnées. Cet onglet conserve la première et la dernière provenance pendant la session. À l’envoi, les libellés filtrés et les pages d’entrée peuvent accompagner la demande. Le refus laisse les formulaires accessibles. Modifiez votre choix en bas de page à tout moment. Le retrait arrête la mesure facultative et efface l’attribution de cet onglet sans supprimer les demandes déjà envoyées.",
-  "بموافقتك قد تستخدم Google Analytics ملفات ارتباط خاصة بالموقع لعدّ المشاهدات والتفاعلات. لا تشمل أحداث القياس نصوص النماذج وبيانات الاتصال. تحفظ علامة التبويب أول وآخر مصدر للإحالة أو الحملة طوال الجلسة. قد يُحفظ المصدر المنقح ومسار الوصول مع طلبك عند إرساله. تظل النماذج متاحة عند الرفض. يمكنك تعديل الاختيار أسفل الصفحة في أي وقت. يوقف السحب القياس الاختياري ويمسح معلومات المصدر من علامة التبويب دون حذف الطلبات السابقة."],
+  ["Your choice lasts up to 150 days. If you accept, Google Analytics may use first-party cookies to count page views and actions. Measurement events exclude form text and contact details. This tab also keeps the first and latest campaign or referral for the session. When you submit an inquiry, filtered source labels and landing paths can be saved with it. Declining keeps the forms available. Change your choice in the footer at any time. Withdrawal stops future optional measurement and clears this tab’s attribution. It does not delete previously submitted records.",
+  "Votre choix est valable 150 jours maximum. Avec votre accord, Google Analytics peut utiliser des cookies du site pour compter les pages vues et les actions. Les événements excluent le texte des formulaires et les coordonnées. Cet onglet conserve la première et la dernière provenance pendant la session. À l’envoi, les libellés filtrés et les pages d’entrée peuvent accompagner la demande. Le refus laisse les formulaires accessibles. Modifiez votre choix en bas de page à tout moment. Le retrait arrête la mesure facultative et efface l’attribution de cet onglet sans supprimer les demandes déjà envoyées.",
+  "يسري اختيارك لمدة تصل إلى 150 يومًا. بموافقتك قد تستخدم Google Analytics ملفات ارتباط خاصة بالموقع لعدّ المشاهدات والتفاعلات. لا تشمل أحداث القياس نصوص النماذج وبيانات الاتصال. تحفظ علامة التبويب أول وآخر مصدر للإحالة أو الحملة طوال الجلسة. قد يُحفظ المصدر المنقح ومسار الوصول مع طلبك عند إرساله. تظل النماذج متاحة عند الرفض. يمكنك تعديل الاختيار أسفل الصفحة في أي وقت. يوقف السحب القياس الاختياري ويمسح معلومات المصدر من علامة التبويب دون حذف الطلبات السابقة."],
 ];
 
 export function PrivacyNotice({locale,cookies}:{locale: Locale;cookies:boolean}) {
@@ -35,7 +36,11 @@ export function PrivacyNotice({locale,cookies}:{locale: Locale;cookies:boolean})
       <h3>{privacy[2][i]}</h3><p>{privacy[3][i]}</p>
       <h3>{privacy[4][i]}</h3><p>{privacy[5][i]} <a className="yy-text-link" href={"mailto:"+professionalContact.email}>{professionalContact.email}</a>.</p></>}
     <h2>{storage[0][i]}</h2><p>{storage[1][i]}</p>
-    <h3>{storage[2][i]}</h3><p>{storage[3][i]}</p>
+    <h3>{storage[2][i]}</h3><p>{measurementEnabled ? storage[3][i] : [
+      "Optional website analytics and campaign attribution are currently disabled. No analytics consent is needed to submit an inquiry.",
+      "Les statistiques facultatives et l’attribution des campagnes sont désactivées. Vous pouvez envoyer une demande sans autoriser ces mesures.",
+      "التحليلات الاختيارية وتتبع مصادر الحملات معطّلان حاليًا. يمكنك إرسال طلب دون الموافقة على التحليلات.",
+    ][i]}</p>
     <ContactChannels locale={locale}/>
   </section>;
 }

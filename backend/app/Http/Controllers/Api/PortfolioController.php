@@ -142,6 +142,9 @@ class PortfolioController extends Controller
     public function contact(ContactRequest $request): JsonResponse
     {
         $data = $request->safe()->except(['privacy_acknowledged', 'website', 'submission_key']);
+        if (! config('measurement.attribution_enabled')) {
+            unset($data['attribution']);
+        }
         $key = $request->validated('submission_key');
         if ($key) {
             $normalize = function (array $value) use (&$normalize): array {

@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import {mkdirSync} from "node:fs";
 import catalog from "../content/case-studies.json";
 test.use({extraHTTPHeaders:{"x-forwarded-proto":"https"}});
-test.beforeEach(async({page})=>{await page.route("https://www.googletagmanager.com/**",r=>r.fulfill({status:200,contentType:"application/javascript",body:"/* QA: provider network disabled */"}));await page.route("**/*google-analytics.com/**",r=>r.fulfill({status:204}));await page.addInitScript(()=>localStorage.setItem("yy-analytics-consent","declined"));});
+test.beforeEach(async({page})=>{await page.route("https://www.googletagmanager.com/**",r=>r.fulfill({status:200,contentType:"application/javascript",body:"/* QA: provider network disabled */"}));await page.route("**/*google-analytics.com/**",r=>r.fulfill({status:204}));await page.addInitScript(()=>{localStorage.setItem("yy-analytics-decided",String(Date.now()));localStorage.setItem("yy-analytics-consent","declined")});});
 const slugs=["erplus","ayakantana","youssef-control","invoix","rifimedia","rifitv","telenador"];
 test("existing admin edits translated copy and image approval without replacing other project fields",async({page})=>{
  const project={id:1,title:"Demo ERP",slug:"erplus",category:"business",summary:"Summary",business_value:"Value",is_published:true,is_featured:true,sort_order:0,case_study:{commercial:catalog.projects[0]}};let saved:typeof project|undefined;
@@ -19,7 +19,11 @@ test("analytics respects consent, suppresses duplicate views and strips contact 
  await page.addInitScript(()=>{const w=window as typeof window&{events:{name:string;options:unknown}[];plausible:(name:string,options:unknown)=>void};w.events=[];w.plausible=(name,options)=>w.events.push({name,options});});
  await page.goto("/pricing?utm_source=qa");
  expect(await page.evaluate(()=>(window as unknown as {events:unknown[]}).events)).toEqual([]);
- await page.evaluate(()=>{localStorage.setItem("yy-analytics-consent","accepted");window.dispatchEvent(new Event("yy-consent"));window.dispatchEvent(new Event("yy-consent"));});
+ if (await page.locator("[data-measurement=off]").count()) {
+   await expect(page.locator('iframe[src="/analytics/frame.html"]')).toHaveCount(0);
+   return;
+ }
+ await page.evaluate(()=>{localStorage.setItem("yy-analytics-decided",String(Date.now()));localStorage.setItem("yy-analytics-consent","accepted");window.dispatchEvent(new Event("yy-consent"));window.dispatchEvent(new Event("yy-consent"));});
  await expect.poll(()=>page.evaluate(()=>(window as unknown as {events:{name:string}[]}).events.filter(e=>e.name==="pricing_view").length)).toBe(1);
  await page.evaluate(()=>{const a=document.createElement("a");a.href="https://wa.me/212600000000?text=private@example.test";a.textContent="WhatsApp";a.onclick=e=>e.preventDefault();document.body.append(a);a.click();a.remove();});
  const events=JSON.stringify(await page.evaluate(()=>(window as unknown as {events:unknown[]}).events));expect(events).toContain("whatsapp");expect(events).not.toContain("212600000000");expect(events).not.toContain("private@example.test");

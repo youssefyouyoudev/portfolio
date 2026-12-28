@@ -1,8 +1,8 @@
 import { test, expect } from "@playwright/test";
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() =>
-    localStorage.setItem("yy-analytics-consent", "declined"),
-  );
+  await page.addInitScript(() => {
+    localStorage.setItem("yy-analytics-decided",String(Date.now()));localStorage.setItem("yy-analytics-consent", "declined");
+  });
 });
 
 test("Established social image URL serves the canonical preview image", async ({ request, page }) => {
@@ -172,6 +172,7 @@ test("Mobile inquiry keeps the brief and retry key after a temporary CRM error",
   await expect(form.getByRole("alert")).toBeVisible();
   await submit.click();
   await expect(page.locator(".yy-success")).toBeVisible();
+  expect(attempts[0].payload).not.toHaveProperty("attribution");
   expect(attempts).toHaveLength(2);
   expect(attempts[0].key).toBeTruthy();
   expect(attempts[1]).toEqual(attempts[0]);
@@ -181,6 +182,6 @@ test("Mobile inquiry keeps the brief and retry key after a temporary CRM error",
     current_tools: "Spreadsheets",
     market: "EUR",
     privacy_acknowledged: true,
-    attribution: { utm_source: "localqa" },
+
   });
 });

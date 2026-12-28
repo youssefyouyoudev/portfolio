@@ -1,10 +1,11 @@
 "use client";
 import {professionalContact} from "@/lib/professional-contact";
-import {inquiryTypes as types,inquiryTypeLabels as labels} from "@/lib/inquiry-types";
+import {inquiryServices,inquiryTypes as types,inquiryTypeLabels as labels} from "@/lib/inquiry-types";
 import { useSyncExternalStore, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Send } from "lucide-react";
 import { Locale, localePath } from "@/lib/consultancy";
+import { attributionForInquiry } from "@/lib/attribution";
 import { trackEvent } from "@/lib/analytics";
 import { useMarket } from "@/components/consultancy/Market";
 function subscribeQuery(update:()=>void){
@@ -20,6 +21,8 @@ export function ContactForm({ locale = "en", kind: initialKind = "project", read
   const t = formCopy[locale], formRef = useRef<HTMLFormElement>(null), heading = useRef<HTMLHeadingElement>(null);
   const noScriptFallback = <noscript><p>{locale === "fr" ? "Pour envoyer votre demande sans JavaScript, écrivez à " : locale === "ar" ? "لإرسال طلبك دون JavaScript، راسل " : "To send your inquiry without JavaScript, email "}<a href={`mailto:${professionalContact.email}`}>{professionalContact.email}</a>.</p><style>{`.yy-form input,.yy-form textarea,.yy-form select,.yy-form button{display:none!important}`}</style></noscript>;
   const started = useRef(false);
+  const sending = useRef(false);
+  const invalid = useRef(false);
   const requestKey = useRef<string | null>(null);
   const [market] = useMarket();
   // Keep the base form pre-renderable. Only legacy start-project links use
@@ -36,27 +39,51 @@ export function ContactForm({ locale = "en", kind: initialKind = "project", read
   const [values,setValues] = useState<Record<string,FormDataEntryValue>>({ budget_range:"Not sure yet", preferred_language:locale });
   function save() { const next={project_type:initialService,...values,...(formRef.current?Object.fromEntries(new FormData(formRef.current).entries()):{})}; setValues(next); return next; }
   function move(next:number) { save(); setStep(next); setError(""); requestAnimationFrame(() => heading.current?.focus()); }
+  function begin() {
+    if (!started.current) {
+      started.current=true;
+      trackEvent("inquiry_started",{kind});
+    }
+    if(status==="error") requestKey.current=null;
+  }
+  function validationError(){
+    // Native form validation can emit several invalid events in the same turn.
+    if(invalid.current)return;
+    invalid.current=true;
+    window.setTimeout(()=>{invalid.current=false},0);
+    trackEvent("inquiry_error",{kind,reason:"validation",step:String(step+1)});
+  }
   async function submit(event:React.FormEvent<HTMLFormElement>) {
-    event.preventDefault(); const submission=save();
-    if(kind !== "audit" && step<2) { if(!started.current){trackEvent("inquiry_started", { kind });started.current=true;} move(step+1); return; }
+    event.preventDefault();
+    if(sending.current)return;
+    const submission=save();
+    if(!started.current)begin();
+    if(kind !== "audit" && step<2) { move(step+1); return; }
+    sending.current=true;
     setStatus("loading"); setError(""); setFieldErrors({});
-    const params = new URLSearchParams(window.location.search);
-    const attribution:Record<string,string> = { landing_page: window.location.pathname, referrer: document.referrer ? new URL(document.referrer).origin : "" };
-    for (const key of ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"]) attribution[key] = (params.get(key) ?? "").slice(0,160);
+    const attribution = attributionForInquiry();
+    let reason = "network";
     try {
       requestKey.current ??= crypto.randomUUID();
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? "https://api.youssefyouyou.com"}/api/contact`, { method:"POST", headers:{"Content-Type":"application/json",Accept:"application/json","Accept-Language":locale,"Idempotency-Key":requestKey.current}, body:JSON.stringify({...submission,inquiry_kind:kind,market,privacy_acknowledged:true,attribution,estimate_summary:[requestedPackage?`Requested package: ${requestedPackage.id} - ${requestedPackage.name}`:"",estimate||""].filter(Boolean).join("\n") || null}) });
-      if(!response.ok) {
+      if(response.status!==201) {
+        reason=response.status===422?"validation":response.status===429?"throttled":"server";
         const data = await response.json().catch(()=>({}));
         if(data.errors) { setFieldErrors(data.errors); const names=Object.keys(data.errors); const first=names.some(x=>["project_type","message","website_url"].includes(x))?0:names.some(x=>["budget_range","timeline","country_city"].includes(x))?1:2; setStep(first); }
         throw new Error("submission_failed");
       }
-      setStatus("success"); trackEvent(kind === "audit" ? "audit_requested" : kind === "agency" || submission.project_type === "Agency partnership" ? "agency_inquiry_submitted" : "inquiry_submitted", { kind, service:String(submission.project_type) });
-    } catch { setStatus("error"); setError(t.error); }
+      setStatus("success");
+      const service=inquiryServices.find(s=>s.type===submission.project_type)?.slug ?? "other";
+      trackEvent("generate_lead", {kind,service,locale});
+    } catch {
+      sending.current=false;
+      setStatus("error"); setError(t.error);
+      trackEvent("inquiry_error",{kind,reason,step:String(step+1)});
+    }
   }
   const field = (name:string,label:string,type="text",required=false,maxLength=160) => <label>{label}{required?" *":""}<input className="yy-field" name={name} type={type} required={required} maxLength={maxLength} defaultValue={String(values[name]??"")} autoComplete={name === "name" ? "name" : name === "email" ? "email" : name === "phone" ? "tel" : undefined} aria-invalid={!!fieldErrors[name]} />{fieldErrors[name] && <small role="alert">{locale === "en" ? fieldErrors[name][0] : t.validation}</small>}</label>;
   if(status === "success") return <div className="yy-success" role="status"><h2>{t.success}</h2></div>;
-  if(kind === "audit") return <form ref={formRef} className="yy-form yy-panel" onSubmit={submit} onInput={()=>{if(status==="error")requestKey.current=null;}} onChange={()=>{if(!started.current){trackEvent("inquiry_started",{kind});started.current=true;}}}>
+  if(kind === "audit") return <form ref={formRef} className="yy-form yy-panel" onSubmit={submit} onInvalid={validationError} onInput={begin}>
     {noScriptFallback}<h2 className="step-title">{locale === "fr" ? "Demander une revue" : locale === "ar" ? "طلب مراجعة الموقع" : "Request a website review"}</h2><p>{t.review}</p><small>{t.required}</small>
     {error && <p className="yy-error" role="alert">{error}</p>}
     <div className="yy-honeypot" aria-hidden="true"><label>Leave empty<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
@@ -68,7 +95,7 @@ export function ContactForm({ locale = "en", kind: initialKind = "project", read
     <label className="yy-consent"><input type="checkbox" required name="privacy_acknowledged"/><span>{t.privacy} <Link className="yy-text-link" href={localePath(locale,"/privacy-policy")}>{locale === "fr" ? "Confidentialité" : locale === "ar" ? "الخصوصية" : "Privacy notice"}</Link></span></label>
     <button className="yy-button" type="submit" disabled={status === "loading"}>{status === "loading" ? t.sending : locale === "fr" ? "Demander ma revue gratuite" : locale === "ar" ? "اطلب مراجعتي المجانية للموقع" : "Request my free website review"}<Send size={16}/></button>
   </form>;
-  return <form ref={formRef} className="yy-form yy-panel" onSubmit={submit} onInput={()=>{if(status==="error")requestKey.current=null;}}><p><small>{t.required}</small></p><ol className="yy-form-progress">{t.steps.map((s,i)=><li key={s} aria-current={step===i?"step":undefined}>{i+1}. {s}</li>)}</ol>{noScriptFallback}<h2 ref={heading} tabIndex={-1} style={{fontSize:24,margin:0}}>{t.steps[step]}</h2>{error && <p className="yy-error" role="alert">{error}</p>}
+  return <form ref={formRef} className="yy-form yy-panel" onSubmit={submit} onInvalid={validationError} onInput={begin}><p><small>{t.required}</small></p><ol className="yy-form-progress">{t.steps.map((s,i)=><li key={s} aria-current={step===i?"step":undefined}>{i+1}. {s}</li>)}</ol>{noScriptFallback}<h2 ref={heading} tabIndex={-1} style={{fontSize:24,margin:0}}>{t.steps[step]}</h2>{error && <p className="yy-error" role="alert">{error}</p>}
     <div className="yy-honeypot" aria-hidden="true"><label>Leave empty<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
     {requestedPackage&&<p className="yy-caption" data-requested-package={requestedPackage.id}>{locale==="fr"?"Périmètre demandé":locale==="ar"?"النطاق المطلوب":"Requested scope"}: {requestedPackage.name}</p>}
     {step===0 && <fieldset key="project" className="yy-stack"><label>{t.service} *<select className="yy-field" name="project_type" key={initialService} defaultValue={String(values.project_type ?? initialService)} required>{types.map((type,i)=><option key={type} value={type}>{labels[locale][i]}</option>)}</select></label><label>{t.description} *<textarea className="yy-field" name="message" placeholder={locale==="ar"?"ما المشكلة الحالية؟ ما الذي تريد أن يتمكن فريقك من فعله؟":locale==="fr"?"Quel obstacle rencontrez-vous ? Que doit pouvoir faire votre équipe ?":"What slows you down today? What should your team be able to do?"} required minLength={20} maxLength={3000} rows={5} defaultValue={String(values.message??"")} aria-invalid={!!fieldErrors.message}/><small>{locale === "fr" ? "20 à 3 000 caractères" : locale === "ar" ? "من 20 إلى 3000 حرف" : "20–3,000 characters"}</small></label>{field("website_url",t.url,"url",false,500)}</fieldset>}

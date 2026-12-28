@@ -27,7 +27,7 @@ test("responsive layouts preserve the hero without horizontal overflow",async({p
 });
 test("desktop and mobile theme screenshots and persistence",async({page})=>{
   for(const theme of ["light","dark"]){
-    await page.addInitScript(t=>{localStorage.setItem("theme",t);localStorage.setItem("yy-analytics-consent","declined");},theme);
+    await page.addInitScript(t=>{localStorage.setItem("theme",t);localStorage.setItem("yy-analytics-decided",String(Date.now()));localStorage.setItem("yy-analytics-consent","declined");},theme);
     for(const [label,width]of [["desktop",1440],["mobile",390]] as const){
       await page.setViewportSize({width,height:1000});await page.goto("/");await page.evaluate(()=>document.fonts.ready);
       await expect(page.locator("html")).toHaveClass(new RegExp(theme));
@@ -54,7 +54,7 @@ test("inquiry validates, preserves steps and submits the compatible API contract
   await page.locator('[name="message"]').fill("We want to automate our recurring inventory reports.");await page.getByRole("button",{name:"Continue",exact:true}).click();
   await page.getByRole("button",{name:"Back",exact:true}).click();await expect(page.locator('[name="message"]')).toHaveValue("We want to automate our recurring inventory reports.");await page.getByRole("button",{name:"Continue",exact:true}).click();await page.getByRole("button",{name:"Continue",exact:true}).click();
   await page.locator('[name="name"]').fill("QA Owner");await page.locator('[name="email"]').fill("owner@example.com");await page.locator('[name="privacy_acknowledged"]').check();await page.screenshot({path:`${shots}/inquiry-form.png`,fullPage:true});await page.getByRole("button",{name:"Send inquiry"}).click();await expect(page.getByRole("status")).toContainText("saved");
-  expect(payload?.project_type).toBe("Automation");expect(payload?.budget_range).toBe("Not sure yet");expect(payload?.privacy_acknowledged).toBe(true);expect((payload?.attribution as Record<string,string>).utm_source).toBe("qa");
+  expect(payload?.project_type).toBe("Automation");expect(payload?.budget_range).toBe("Not sure yet");expect(payload?.privacy_acknowledged).toBe(true);expect(payload).not.toHaveProperty("attribution");
 });
 test("inquiry failure retains information and shows an accessible error",async({page})=>{
  await page.route("**/api/contact",r=>r.fulfill({status:503,contentType:"application/json",body:'{}'}));await page.goto("/contact");await page.locator('[name="message"]').fill("We need a clear and reliable business website.");await page.getByRole("button",{name:"Continue",exact:true}).click();await page.getByRole("button",{name:"Continue",exact:true}).click();await page.locator('[name="name"]').fill("QA Owner");await page.locator('[name="email"]').fill("owner@example.com");await page.locator('[name="privacy_acknowledged"]').check();await page.getByRole("button",{name:"Send inquiry"}).click();await expect(page.locator("form [role=alert]")).toBeVisible();await expect(page.locator('[name="email"]')).toHaveValue("owner@example.com");

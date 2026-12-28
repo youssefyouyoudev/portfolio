@@ -1,0 +1,15 @@
+.yy-cookie-control { font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.yy-cookie-dialog { margin: auto; padding: 24px; max-width: min(28rem,92vw); max-height: 90dvh; border: 1px solid var(--yy-border); border-radius: 14px; color: var(--yy-text); background: var(--yy-surface); font-size: 15px; line-height: 1.55; }
+.yy-cookie-dialog::backdrop { background: #03161288; }
+.yy-cookie-dialog h2 { font-weight: 700; font-size: 1.25rem; }
+.yy-cookie-dialog p,.yy-cookie-dialog label { display: block; margin-block: 14px; }
+.yy-cookie-dialog input { width: 18px; height: 18px; vertical-align: middle; accent-color: var(--yy-primary); }
+.yy-consent-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.yy-consent-buttons button { font-weight: 600; font-size: 13px; cursor:pointer; padding: 8px 10px; color: var(--yy-text); border: 1px solid currentColor; border-radius: 8px; min-height: 40px; }
+.yy-consent-buttons button:is(:hover,:focus-visible) { background: var(--yy-primary); color: var(--yy-on-primary); }
+.yy-consent-buttons button:focus-visible,.yy-cookie-control:focus-visible { outline: 2px solid var(--yy-text); outline-offset: 2px; }
+.yy-consent-banner:has(.yy-consent-buttons) { max-width: 850px; padding: 12px 16px; gap: 12px; max-height: 45dvh; overflow: auto; line-height: 1.5; font-size: 13px; }
+@media (max-width:760px) {
+ .yy-consent-buttons { width: 100%; }
+ .yy-consent-buttons button { flex: 1 1 auto; padding: 6px 8px; font-size: 12px; }
+}

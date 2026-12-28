@@ -24,11 +24,18 @@ beforeEach(function () {
 });
 
 it('allows only bounded attribution at each touch and keeps the legacy flat source', function () {
+    config(['measurement.attribution_enabled' => true]);
     $first = ['landing_page' => '/pricing', 'referrer' => 'https://source.example.test', 'utm_source' => 'search', 'utm_medium' => 'email'];
     $last = ['landing_page' => '/fr/start-project', 'utm_source' => 'partner'];
     $tags = ['first_touch' => $first, 'last_touch' => $last] + $last;
     $this->postJson('/api/contact', $this->payload + ['attribution' => $tags])->assertCreated();
     expect(ContactMessage::sole()->attribution)->toEqual($tags);
+});
+
+it('does not retain submitted attribution unless explicitly enabled', function () {
+    config(['measurement.attribution_enabled' => false]);
+    $this->postJson('/api/contact', $this->payload + ['attribution' => ['utm_source' => 'partner']])->assertCreated();
+    expect(ContactMessage::sole()->attribution)->toBeNull();
 });
 
 it('blocks private or unbounded attribution', function (string $field, string $value) {

@@ -107,7 +107,7 @@ export function ChatWidget({initialOpen=false}:{initialOpen?:boolean}={}) {
         body: JSON.stringify({
           message: clean,
           session_id: sessionId || undefined,
-          page_url: typeof window !== "undefined" ? window.location.href : undefined,
+          page_url: typeof window !== "undefined" ? window.location.origin + window.location.pathname : undefined,
           locale: typeof navigator !== "undefined" ? navigator.language : "en",
         }),
       });
@@ -152,7 +152,7 @@ export function ChatWidget({initialOpen=false}:{initialOpen?:boolean}={}) {
         body: JSON.stringify({
           ...body,
           session_id: sessionId || undefined,
-          source_page: typeof window !== "undefined" ? window.location.href : undefined,
+          source_page: typeof window !== "undefined" ? window.location.origin + window.location.pathname : undefined,
         }),
       });
 

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { analyticsConsent, consentDuration, decidedKey } from "@/lib/measurement-policy";
+import { rememberAttribution } from "@/lib/attribution";
 import { usePathname } from "next/navigation";
 import { analyticsEvents, trackEvent, configureGoogleAnalytics, analyticsLocationAllowed } from "@/lib/analytics";
 import {professionalContact} from "@/lib/professional-contact";
@@ -28,20 +30,40 @@ export function AnalyticsEvents() {
   const pathname = usePathname();
   const lastView = useRef<string | null>(null);
   useEffect(() => {
+    let timer:number|undefined;
     const view = () => {
+      window.clearTimeout(timer);
+      if (["accepted","declined"].includes(analyticsConsent())) {
+        try {
+          const expires = Number(localStorage.getItem(decidedKey)) + consentDuration;
+          const delay = Math.min(86400000,Math.max(1,expires-Date.now()));
+          timer = window.setTimeout(()=>window.dispatchEvent(new Event("yy-consent")),delay);
+        } catch { /* Browser storage denied. */ }
+      }
       configureGoogleAnalytics();
-      if(!analyticsLocationAllowed())return;
-      try { if(localStorage.getItem("yy-analytics-consent")!=="accepted"||lastView.current===pathname)return; } catch { return; }
+      if(!analyticsLocationAllowed()){lastView.current=null;return;}
+      if(analyticsConsent()!=="accepted") return;
+      rememberAttribution();
+      if(lastView.current===pathname)return;
       lastView.current=pathname;
       const path = pathname.replace(/^\/(fr|ar)(?=\/|$)/, "");
       const locale=/^\/(fr|ar)(?=\/|$)/.exec(pathname)?.[1]??"en";
+      trackEvent("page_view", {locale});
       if (path === "/pricing") trackEvent("pricing_view",{locale});
       else if (path.startsWith("/services/")) trackEvent("service_view", { service: path.split("/")[2] });
       else if (path.startsWith("/projects/")) trackEvent("case_study_view", { project: path.split("/")[2] });
     };
+    function handleStorage(e:StorageEvent) {
+      if (e.key === "yy-analytics-consent" || e.key === null) view();
+    }
     view();
     window.addEventListener("yy-consent", view);
-    return () => window.removeEventListener("yy-consent", view);
+    window.addEventListener("storage",handleStorage);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("yy-consent", view);
+      window.removeEventListener("storage",handleStorage);
+    };
   }, [pathname]);
   useEffect(() => {
     const handleClick = (event: MouseEvent) => {

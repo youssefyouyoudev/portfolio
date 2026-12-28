@@ -24,12 +24,16 @@ test("official contact anchors and entity identities are available without JavaS
 
 test("contact-channel analytics respects consent and excludes addresses, numbers and prefilled messages",async({page})=>{
  await page.route('https://www.googletagmanager.com/**',r=>r.fulfill({status:200,contentType:'application/javascript',body:'/* QA only */'}));
- await page.addInitScript(()=>{localStorage.setItem('yy-analytics-consent','declined');const w=window as unknown as {events:unknown[];plausible:(name:string,options:unknown)=>void};w.events=[];w.plausible=(name,options)=>w.events.push({name,options});document.addEventListener('click',event=>{if((event.target as Element).closest('a[data-contact-channel]'))event.preventDefault();});});
+ await page.addInitScript(()=>{localStorage.setItem("yy-analytics-decided",String(Date.now()));localStorage.setItem('yy-analytics-consent','declined');const w=window as unknown as {events:unknown[];plausible:(name:string,options:unknown)=>void};w.events=[];w.plausible=(name,options)=>w.events.push({name,options});document.addEventListener('click',event=>{if((event.target as Element).closest('a[data-contact-channel]'))event.preventDefault();});});
  await page.goto('/contact');
  for(const channel of ['email','telephone','whatsapp','linkedin','github','instagram','tiktok'])await page.locator(`a[data-contact-channel="${channel}"]`).first().click();
  expect(await page.evaluate(()=>(window as unknown as {events:unknown[]}).events)).toEqual([]);
- await page.evaluate(()=>{localStorage.setItem('yy-analytics-consent','accepted');window.dispatchEvent(new Event('yy-consent'));});
+ if (await page.locator("[data-measurement=off]").count()) {
+   await expect(page.locator('iframe[src="/analytics/frame.html"]')).toHaveCount(0);
+   return;
+ }
+ await page.evaluate(()=>{localStorage.setItem("yy-analytics-decided",String(Date.now()));localStorage.setItem('yy-analytics-consent','accepted');window.dispatchEvent(new Event('yy-consent'));});
  for(const channel of ['email','telephone','whatsapp','linkedin','github','instagram','tiktok'])await page.locator(`a[data-contact-channel="${channel}"]`).first().click();
- const events=await page.evaluate(()=>(window as unknown as {events:{name:string}[]}).events);expect(events.map(e=>e.name)).toEqual(['email_clicked','telephone_clicked','whatsapp_clicked','linkedin_clicked','github_clicked','instagram_clicked','tiktok_clicked']);
+ const events=await page.evaluate(()=>(window as unknown as {events:{name:string}[]}).events);expect(events.map(e=>e.name)).toEqual(['page_view','email_clicked','telephone_clicked','whatsapp_clicked','linkedin_clicked','github_clicked','instagram_clicked','tiktok_clicked']);
  const payload=JSON.stringify(events);for(const forbidden of [contact.email,'212610090070',...Object.values(contact.whatsapp.messages),'mailto:','wa.me'])expect(payload).not.toContain(forbidden);
 });

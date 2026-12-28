@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Navbar, Brand } from "@/components/layout/Navbar";
 import { copy, Locale, localePath } from "@/lib/consultancy";
 
-import { LocaleDocument } from "./Preferences";
+import { LocaleDocument, ResetAnalytics } from "./Preferences";
 import { getCommercialCopy } from "@/lib/commercial-copy";
 export function Footer({ locale = "en" }: { locale?: Locale }) {
   const t = copy[locale];
@@ -33,6 +33,7 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
               {t.terms}
             </Link>
             <Link href={localePath(locale, "/cookies")}>{t.cookies}</Link>
+            <ResetAnalytics locale={locale} compact/>
             <Link href={localePath(locale, "/cv")}>
               {profileCopy[locale].label}
             </Link>
