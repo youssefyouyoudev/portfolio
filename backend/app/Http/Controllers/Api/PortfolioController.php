@@ -25,7 +25,6 @@ use App\Models\Service;
 use App\Models\Setting;
 use App\Models\Skill;
 use App\Models\Stat;
-use App\Models\Testimonial;
 use App\Support\ProfessionalContact;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
@@ -138,11 +137,6 @@ class PortfolioController extends Controller
         abort_if(! $blogPost->is_published || $blogPost->published_at === null || $blogPost->published_at->isFuture(), 404);
 
         return BlogPostResource::make($blogPost->load('category', 'tagModels'));
-    }
-
-    public function testimonials()
-    {
-        return PortfolioResource::collection(Testimonial::query()->where('is_visible', true)->where('is_published', true)->ordered()->get());
     }
 
     public function contact(ContactRequest $request): JsonResponse

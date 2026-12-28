@@ -136,13 +136,6 @@ const resources: Resource[] = [
     template: { company: "Company", role: "Role", location: "Nador, Morocco", description: [], technologies: [], is_current: false, is_visible: true, sort_order: 0 },
   },
   {
-    key: "testimonials",
-    label: "Testimonials",
-    description: "Optional testimonials, ratings, avatars and visibility.",
-    icon: Star,
-    template: { name: "Client name", role: "Role / company", text: "", rating: 5, is_featured: false, is_visible: false, sort_order: 0 },
-  },
-  {
     key: "contact-messages",
     label: "Messages",
     description: "Read, archive and review contact form messages.",

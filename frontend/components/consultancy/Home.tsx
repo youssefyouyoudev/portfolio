@@ -1,4 +1,4 @@
-import approved from "@/content/approved-testimonials.json";
+import { Testimonials } from "./Testimonials";
 import { Suspense } from "react";
 import { Hero } from "./Hero";
 import { Workstation } from "./Workstation";
@@ -37,7 +37,6 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
   const t = await getCommercialCopy(locale),
     index = localeIndex(locale);
   const projects = await getCommercialCases();
-  const references = (approved as {id:string;name:string;role:Record<string,string>;company:string;photo?:string;quote:Record<string,string>;project:string}[]).filter(r=>projects.some(p=>p.slug===r.project));
   const catalog = (await getCommercialServices()).filter((s) => s.visible);
   const tr = (en: string, fr: string, ar: string) => [en, fr, ar][index];
   const erp = projects.find((p) => p.slug === "erplus");
@@ -303,14 +302,7 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
             ))}
           </div>
         </section>
-        {references.length>0 && <section className="yy-container yy-section">
-          <h2>{tr("Client perspectives","Témoignages clients","آراء العملاء")}</h2>
-          {references.map(r=><figure key={r.id} className="yy-panel">
-            <blockquote>{r.quote[locale]}</blockquote>
-            <figcaption>{r.photo && <Image src={r.photo} width={56} height={56} alt=""/>}
-            {r.name} · {r.role[locale]} · {r.company} · <Link href={localePath(locale,"/projects/"+r.project)}>{t.caseStudy}</Link></figcaption>
-          </figure>)}
-        </section>}
+        <Testimonials locale={locale} caseLabel={t.caseStudy} />
         <ProjectCTA locale={locale} />
         <div className="yy-container">
           <ShareLinks

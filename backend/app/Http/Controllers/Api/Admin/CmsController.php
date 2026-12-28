@@ -25,7 +25,6 @@ use App\Models\ProjectImage;
 use App\Models\Service;
 use App\Models\Setting;
 use App\Models\Skill;
-use App\Models\Testimonial;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -207,7 +206,6 @@ class CmsController extends Controller
             'blog-categories' => BlogCategory::class,
             'blog-tags' => BlogTag::class,
             'experiences' => Experience::class,
-            'testimonials' => Testimonial::class,
             'contact-messages' => ContactMessage::class,
             'media' => Media::class,
             'menu-items' => MenuItem::class,
@@ -234,7 +232,6 @@ class CmsController extends Controller
             'blog-categories' => ['name' => ['required', 'string', 'max:120'], 'slug' => ['nullable', 'string', 'max:140', Rule::unique('blog_categories', 'slug')->ignore($id)], 'description' => ['nullable', 'string'], 'sort_order' => ['integer']],
             'blog-tags' => ['name' => ['required', 'string', 'max:120'], 'slug' => ['nullable', 'string', 'max:140', Rule::unique('blog_tags', 'slug')->ignore($id)]],
             'experiences' => ['role' => ['required', 'string', 'max:180'], 'company' => ['nullable', 'string', 'max:180'], 'location' => ['nullable', 'string', 'max:180'], 'type' => ['nullable', 'string', 'max:80'], 'date_range' => ['nullable', 'string', 'max:120'], 'description' => ['nullable', 'array'], 'start_date' => ['nullable', 'date'], 'end_date' => ['nullable', 'date'], 'is_current' => ['boolean'], 'technologies' => ['nullable', 'array'], 'company_logo' => ['nullable', 'string', 'max:500'], 'is_visible' => ['boolean'], 'sort_order' => ['integer']],
-            'testimonials' => ['name' => ['required', 'string', 'max:160'], 'role' => ['nullable', 'string', 'max:160'], 'company' => ['nullable', 'string', 'max:160'], 'quote' => ['required', 'string'], 'avatar' => ['nullable', 'string', 'max:500'], 'rating' => ['nullable', 'integer', 'between:1,5'], 'is_published' => ['boolean'], 'is_featured' => ['boolean'], 'is_visible' => ['boolean'], 'sort_order' => ['integer']],
             'contact-messages' => ['read_at' => ['nullable', 'date'], 'archived_at' => ['nullable', 'date']],
             'media' => ['alt_text' => ['nullable', 'string', 'max:180'], 'meta' => ['nullable', 'array']],
             'menu-items' => ['label' => ['required', 'string', 'max:120'], 'url' => ['required', 'string', 'max:500'], 'is_external' => ['boolean'], 'open_in_new_tab' => ['boolean'], 'is_visible' => ['boolean'], 'sort_order' => ['integer']],

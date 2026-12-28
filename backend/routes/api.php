@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\Admin\CmsController;
 use App\Http\Controllers\Api\Admin\LeadController;
 use App\Http\Controllers\Api\ChatbotController;
 use App\Http\Controllers\Api\PortfolioController;
+use App\Http\Controllers\Api\TestimonialController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('throttle:api')->group(function (): void {
@@ -29,7 +30,9 @@ Route::middleware('throttle:api')->group(function (): void {
     Route::get('/blog/{blogPost:slug}', [PortfolioController::class, 'blogPost']);
     Route::get('/blog-posts', [PortfolioController::class, 'blogPosts']);
     Route::get('/blog-posts/{blogPost:slug}', [PortfolioController::class, 'blogPost']);
-    Route::get('/testimonials', [PortfolioController::class, 'testimonials']);
+    Route::get('/testimonials', [TestimonialController::class, 'index']);
+    Route::get('/testimonials/{id}/media/{kind}', [TestimonialController::class, 'media'])
+        ->whereNumber('id')->whereIn('kind', ['photo', 'logo']);
 });
 
 Route::post('/contact', [PortfolioController::class, 'contact'])->middleware('throttle:contact');
