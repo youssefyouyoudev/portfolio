@@ -1020,11 +1020,11 @@
           "headline": "From Smart TV setup to the right support channel",
           "summary": "A Laravel support site for Moroccan Smart TV users. Visitors compare setup services, review policies and find contact options on mobile before signing in.",
           "status": "Public service website · separate from RiFiTV",
-          "context": "Visitors need to understand setup/support options and how to take the next step without confusing technical products or account access.",
+          "context": "A customer setting up a Smart TV needs two answers before sharing account details. Does the service cover this device, and which information is safe to send to support?",
           "role": "Laravel public-page and onboarding implementation verified against the matching local source and live routes. No audience or support-volume results are claimed.",
-          "solution": "A branded service journey connects homepage, services, packages, contact and public policy pages with account entry points.",
-          "capabilities": "Actual production homepage, services, trust center and mobile layouts were captured. This is a service website, not the RiFiTV match application.",
-          "limitations": "Public pages were reviewed without ordering, submitting contact forms or entering private accounts. Provider licensing, customer outcomes and completed support delivery are not established here.",
+          "solution": "I separated device guidance, service packages and policy pages from sign-in. A visitor can compare the help offered, open the trust center and choose a contact channel from a phone.",
+          "capabilities": "The public trust center groups privacy, billing and account security on mobile. Laravel serves the public pages through Blade and keeps plan administration behind authentication and request limits. Public guidance can load without an account lookup.",
+          "limitations": "Only public guidance and source structure were reviewed. No editorial newsroom, licensed content catalogue, support resolution rate or private account journey was demonstrated.",
           "workflows": [
             {
               "title": "Explain the service",
@@ -1058,11 +1058,11 @@
           "headline": "De la configuration Smart TV au bon interlocuteur",
           "summary": "Un site Laravel pour les utilisateurs marocains de Smart TV. Sur mobile, ils comparent les prestations, consultent les conditions et trouvent le contact avant connexion.",
           "status": "Site de services public · distinct de RiFiTV",
-          "context": "Les visiteurs doivent comprendre les options de configuration/support et l’étape suivante sans confondre produits techniques et accès aux comptes.",
+          "context": "Avant de confier des informations sur son compte, le client veut savoir si son téléviseur est pris en charge et quelles données transmettre au support.",
           "role": "Pages publiques et intégration du parcours Laravel, vérifiées dans le code local correspondant et les routes en ligne. Aucun résultat d’audience ou de volume de support revendiqué.",
-          "solution": "Un parcours de marque relie accueil, services, offres, contact, politiques et accès au compte.",
-          "capabilities": "Accueil, services, centre de confiance et mobile réels capturés en production. Il s’agit d’un site de services, pas de l’application de matchs RiFiTV.",
-          "limitations": "Aucune commande, demande de contact ou connexion privée réalisée. Licences des fournisseurs, résultats clients et service effectivement livré ne sont pas établis ici.",
+          "solution": "J’ai séparé les guides par appareil, les offres et les conditions de la connexion au compte. Sur téléphone, chacun peut comparer les prestations, consulter le centre de confiance et choisir un canal de contact.",
+          "capabilities": "Sur mobile, le centre de confiance regroupe confidentialité, facturation et sécurité du compte. Laravel rend les pages avec Blade et protège la gestion des offres par authentification et limitation des requêtes. Les guides restent accessibles sans connexion.",
+          "limitations": "L’examen couvre les guides publics et le code. Il ne démontre ni rédaction éditoriale, ni catalogue sous licence, ni taux de résolution, ni parcours privé.",
           "workflows": [
             {
               "title": "Expliquer les services",
@@ -1096,11 +1096,11 @@
           "headline": "من إعداد التلفاز الذكي إلى الدعم المناسب",
           "summary": "موقع دعم مبني على Laravel لمستخدمي التلفاز الذكي بالمغرب يتيح مقارنة الخدمات وقراءة السياسات والوصول إلى وسائل التواصل من الهاتف قبل تسجيل الدخول.",
           "status": "موقع خدمات عام · مستقل عن RiFiTV",
-          "context": "يحتاج الزائر إلى فهم خيارات الإعداد والدعم والخطوة التالية دون خلط المنتجات التقنية والوصول للحسابات.",
+          "context": "قبل مشاركة بيانات الحساب يحتاج صاحب التلفاز الذكي إلى معرفة ما إذا كانت الخدمة تشمل جهازه وما المعلومات التي يمكن إرسالها للدعم بأمان.",
           "role": "تنفيذ صفحات Laravel العامة ومسار التسجيل، مع التحقق من المصدر المحلي المطابق والمسارات الحية. لا ادعاء بأرقام جمهور أو طلبات دعم.",
-          "solution": "يربط المسار الرئيسية والخدمات والعروض والتواصل والسياسات ومداخل الحساب.",
-          "capabilities": "التقطت الرئيسية والخدمات ومركز الثقة والهاتف من الإنتاج. هذا موقع خدمات وليس تطبيق مباريات RiFiTV.",
-          "limitations": "لم تنفذ طلبات شراء أو تواصل أو دخول لحسابات خاصة. لا يثبت العرض تراخيص المزودين أو نتائج العملاء أو تقديم خدمة دعم فعلية.",
+          "solution": "فصلت إرشادات الأجهزة والباقات والسياسات عن تسجيل الدخول. يمكن للزائر مقارنة الخدمات وقراءة مركز الثقة واختيار وسيلة التواصل من الهاتف.",
+          "capabilities": "يجمع مركز الثقة على الهاتف الخصوصية والفوترة وأمان الحساب. يعرض Laravel الصفحات العامة عبر Blade ويحمي إدارة الباقات بتسجيل الدخول وتقييد الطلبات. تبقى الإرشادات متاحة من دون حساب.",
+          "limitations": "اقتصرت المراجعة على الإرشادات العامة وبنية الكود. لا توثّق غرفة تحرير أو مكتبة مرخصة أو نسب حل المشكلات أو مسار الحساب الخاص.",
           "workflows": [
             {
               "title": "توضيح الخدمة",
@@ -1133,30 +1133,6 @@
       },
       "gallery": [
         {
-          "id": "hero",
-          "src": "/images/projects/phase3/rifimedia/hero.webp",
-          "width": 1440,
-          "height": 900,
-          "label": {
-            "en": "Public homepage",
-            "fr": "Accueil public",
-            "ar": "الصفحة العامة"
-          },
-          "alt": {
-            "en": "RiFiMedia — Public homepage",
-            "fr": "RiFiMedia — Accueil public",
-            "ar": "RiFiMedia — الصفحة العامة"
-          },
-          "caption": {
-            "en": "Actual public website, captured 4 December 2026. This view demonstrates the interface, not customer results.",
-            "fr": "Site public réel, capture du 4 décembre 2026. Cette vue montre l’interface, sans revendiquer de résultats clients.",
-            "ar": "الموقع العام الفعلي، لقطة 4 ديسمبر 2026. تُظهر الواجهة ولا تمثل نتائج للعملاء."
-          },
-          "environment": "production",
-          "capturedAt": "2026-12-04",
-          "publicationApproved": true
-        },
-        {
           "id": "services",
           "src": "/images/projects/phase3/rifimedia/services.webp",
           "width": 1440,
@@ -1170,6 +1146,30 @@
             "en": "RiFiMedia — Services",
             "fr": "RiFiMedia — Services",
             "ar": "RiFiMedia — الخدمات"
+          },
+          "caption": {
+            "en": "Actual public website, captured 4 December 2026. This view demonstrates the interface, not customer results.",
+            "fr": "Site public réel, capture du 4 décembre 2026. Cette vue montre l’interface, sans revendiquer de résultats clients.",
+            "ar": "الموقع العام الفعلي، لقطة 4 ديسمبر 2026. تُظهر الواجهة ولا تمثل نتائج للعملاء."
+          },
+          "environment": "production",
+          "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        },
+        {
+          "id": "hero",
+          "src": "/images/projects/phase3/rifimedia/hero.webp",
+          "width": 1440,
+          "height": 900,
+          "label": {
+            "en": "Public homepage",
+            "fr": "Accueil public",
+            "ar": "الصفحة العامة"
+          },
+          "alt": {
+            "en": "RiFiMedia — Public homepage",
+            "fr": "RiFiMedia — Accueil public",
+            "ar": "RiFiMedia — الصفحة العامة"
           },
           "caption": {
             "en": "Actual public website, captured 4 December 2026. This view demonstrates the interface, not customer results.",
@@ -1203,6 +1203,30 @@
           "environment": "production",
           "capturedAt": "2026-12-04",
           "publicationApproved": true
+        },
+        {
+          "id": "mobile-20261228",
+          "src": "/images/projects/phase3/rifimedia/mobile-20261228.webp",
+          "width": 390,
+          "height": 844,
+          "label": {
+            "en": "Mobile trust center",
+            "fr": "Espace confiance mobile",
+            "ar": "مركز الثقة على الهاتف"
+          },
+          "alt": {
+            "en": "RiFiMedia · Mobile trust center",
+            "fr": "RiFiMedia · Espace confiance mobile",
+            "ar": "RiFiMedia · مركز الثقة على الهاتف"
+          },
+          "caption": {
+            "en": "28 December 2026 · Public policies before sign-in.",
+            "fr": "28 décembre 2026 · Conditions accessibles avant connexion.",
+            "ar": "28 ديسمبر 2026 · السياسات العامة قبل تسجيل الدخول."
+          },
+          "environment": "production",
+          "capturedAt": "2026-12-28",
+          "publicationApproved": true
         }
       ]
     },
@@ -1229,13 +1253,13 @@
       "locales": {
         "en": {
           "headline": "Finding a match by date or competition",
-          "summary": "A Next.js match guide backed by Laravel. Fans can change the date, browse competitions and find channels even when today’s schedule is empty.",
+          "summary": "A Next.js match guide backed by Laravel. Fans can filter by date and competition or open the full schedule when a day has no matches.",
           "status": "Public media application · empty schedule observed",
-          "context": "Time-sensitive media interfaces need clear navigation, explicit empty states and reliable data boundaries rather than invented activity.",
-          "role": "Application engineering across public discovery, Laravel content/data routes and source-backed synchronization/operational work.",
-          "solution": "Public routes organize matches, competitions and channel discovery. The inspected source contains fixture/results synchronization and health/cleanup jobs.",
-          "capabilities": "Real desktop and mobile public views were captured. At capture time the homepage reported no matches today; the case study preserves that state.",
-          "limitations": "No stream is embedded or redistributed. Job presence does not prove successful provider synchronization or broadcast rights; those outcomes are not claimed.",
+          "context": "A fan opens the schedule on a phone. A blank list could mean a quiet day, a slow update or a lost connection. The date and fixture count need to stay visible when there is nothing to play.",
+          "role": "I built the public match list and detail routes in Laravel and kept publishing and channel assignment in the administration area.",
+          "solution": "The daily view pairs the date with totals, keeps competition filters within reach and offers a route to the wider schedule. A visitor can leave an empty day without starting a player.",
+          "capabilities": "On 28 December the mobile homepage showed zero matches and an explicit link to the full schedule. The Laravel source separates fixture imports, results updates and homepage cache refresh from playback requests, which have their own rate limit.",
+          "limitations": "The review covers public discovery and source code. No player, embedded stream, provider availability, licensing agreement or audience figures were verified. No media is redistributed here.",
           "workflows": [
             {
               "title": "Schedule navigation",
@@ -1267,13 +1291,13 @@
         },
         "fr": {
           "headline": "Trouver un match par date ou compétition",
-          "summary": "Un guide Next.js alimenté par Laravel. Les supporters peuvent changer de date, parcourir les compétitions et découvrir les chaînes même les jours sans match.",
+          "summary": "Un calendrier Next.js alimenté par Laravel. Les supporters filtrent les matchs par date et compétition et peuvent consulter le programme complet même les jours sans rencontre.",
           "status": "Application média publique · programme vide observé",
-          "context": "Une interface liée au temps doit offrir navigation claire, états vides explicites et limites fiables plutôt qu’une activité inventée.",
-          "role": "Développement des parcours publics, données/contenus Laravel et travaux de synchronisation/opérations présents dans le code.",
-          "solution": "Les routes publiques organisent matchs, compétitions et chaînes. Le code contient synchronisation des calendriers/résultats, contrôles et nettoyage.",
-          "capabilities": "Vues publiques desktop/mobile réellement capturées. La page annonçait zéro match ce jour-là ; cet état est conservé.",
-          "limitations": "Aucun flux intégré ou redistribué. La présence de tâches ne prouve ni synchronisation réussie ni droits de diffusion ; ces résultats ne sont pas revendiqués.",
+          "context": "Sur mobile, une liste vide peut signifier une journée sans match, une mise à jour en retard ou une coupure. La date et le nombre de rencontres doivent rester lisibles même sans diffusion.",
+          "role": "J’ai développé les routes Laravel de la liste et du détail des matchs. La publication et l’affectation des chaînes restent dans l’espace d’administration.",
+          "solution": "La vue du jour réunit date, compteurs et filtres de compétition. Même sans rencontre, un lien mène au calendrier complet sans lancer de lecteur.",
+          "capabilities": "Le 28 décembre, la page mobile indiquait zéro match et proposait le calendrier complet. Le code Laravel sépare import, résultats et actualisation du cache des requêtes de lecture, soumises à une limite de fréquence.",
+          "limitations": "La vérification porte sur les pages publiques et le code. Lecture, flux intégrés, disponibilité des fournisseurs, licences et audiences restent à confirmer. Aucun flux n’est rediffusé ici.",
           "workflows": [
             {
               "title": "Navigation du programme",
@@ -1305,13 +1329,13 @@
         },
         "ar": {
           "headline": "البحث عن مباراة حسب التاريخ أو البطولة",
-          "summary": "دليل مباريات بواجهة Next.js وخلفية Laravel يتيح تغيير التاريخ وتصفح البطولات والقنوات حتى في الأيام الخالية من المباريات.",
+          "summary": "دليل مباريات بواجهة Next.js وخلفية Laravel يتيح التصفية حسب التاريخ والبطولة وفتح الجدول الكامل حتى في الأيام الخالية من المباريات.",
           "status": "تطبيق إعلامي عام · لوحظ جدول فارغ",
-          "context": "تحتاج الواجهات المرتبطة بالوقت إلى تنقل واضح وحالات فارغة صريحة وحدود بيانات موثوقة بدل اختلاق النشاط.",
-          "role": "هندسة التصفح العام ومسارات محتوى وبيانات Laravel وأعمال مزامنة وتشغيل موجودة في المصدر.",
-          "solution": "تنظم المسارات المباريات والمسابقات والقنوات. يتضمن المصدر مهام مزامنة الجداول والنتائج وفحوص الصحة والتنظيف.",
-          "capabilities": "التقطت واجهات فعلية للحاسوب والهاتف. أعلنت الرئيسية عدم وجود مباريات يوم الالتقاط؛ وحافظت الدراسة على تلك الحالة.",
-          "limitations": "لا تضمين أو إعادة توزيع للبث. وجود المهام لا يثبت نجاح مزامنة المزود أو حقوق البث؛ لا ندعي هذه النتائج.",
+          "context": "عندما يفتح المشجع الجدول من الهاتف قد تعني القائمة الفارغة غياب المباريات أو تأخر التحديث أو انقطاع الاتصال. لذلك تظلّ تفاصيل اليوم وعدد المباريات ظاهرة.",
+          "role": "طوّرت مسارات Laravel لعرض قائمة المباريات وتفاصيلها، وفصلت نشر المباريات وربط القنوات بها في لوحة الإدارة.",
+          "solution": "تجمع واجهة اليوم التاريخ والعدادات ومرشحات البطولات، مع رابط يتيح الانتقال إلى جدول المباريات من دون تشغيل مشغّل فيديو.",
+          "capabilities": "في 28 ديسمبر عرضت الصفحة على الهاتف صفر مباراة ورابطًا للجدول الكامل. يفصل كود Laravel استيراد المباريات وتحديث النتائج والذاكرة المؤقتة عن طلبات التشغيل المحدودة المعدل.",
+          "limitations": "تشمل المراجعة الصفحات العامة والكود. لم نتحقق من التشغيل أو البث المضمّن أو توافر المزوّدين أو التراخيص أو أرقام الجمهور. لا يُعاد بث أي محتوى هنا.",
           "workflows": [
             {
               "title": "تنقل الجدول",
@@ -1365,6 +1389,30 @@
           },
           "environment": "production",
           "capturedAt": "2026-12-04",
+          "publicationApproved": true
+        },
+        {
+          "id": "mobile-20261228",
+          "src": "/images/projects/phase3/rifitv/mobile-20261228.webp",
+          "width": 390,
+          "height": 844,
+          "label": {
+            "en": "Mobile schedule",
+            "fr": "Calendrier mobile",
+            "ar": "جدول الهاتف"
+          },
+          "alt": {
+            "en": "RiFiTV · Mobile schedule",
+            "fr": "RiFiTV · Calendrier mobile",
+            "ar": "RiFiTV · جدول الهاتف"
+          },
+          "caption": {
+            "en": "28 December 2026 · A day without fixtures, with a way back to the schedule.",
+            "fr": "28 décembre 2026 · Accès au calendrier depuis une journée sans match.",
+            "ar": "28 ديسمبر 2026 · الوصول إلى الجدول في يوم بلا مباريات."
+          },
+          "environment": "production",
+          "capturedAt": "2026-12-28",
           "publicationApproved": true
         }
       ]
@@ -1601,175 +1649,175 @@
         }
       ]
     },
-{
-  "version": 3,
-  "slug": "talibconnect",
-  "title": "Talib Connect",
-  "category": "website",
-  "classification": "prototype",
-  "publicationApproved": true,
-  "featured": true,
-  "order": 1,
-  "liveUrl": "https://talibconnect.ma/",
-  "stack": [
-    "Laravel",
-    "PHP",
-    "Blade",
-    "Filament",
-    "Fortify"
-  ],
-  "relatedServices": [
-    "business-website-development",
-    "custom-software-development"
-  ],
-  "locales": {
-    "en": {
-      "headline": "One starting point for Moroccan students",
-      "summary": "Talib Connect brings university news, a digital library, scholarships and career opportunities into a multilingual student portal.",
-      "status": "Public website · pilot interest open",
-      "context": "A student looking for a scholarship may need an institution, a deadline and a supporting document. Each is usually found in a different place.",
-      "role": "My work connects the responsive public catalogue to Laravel controllers and separates student accounts from staff administration.",
-      "solution": "Start with a task, then move from the catalogue to the relevant institution or opportunity. The same navigation works in Arabic, French and English.",
-      "capabilities": "The public pilot page shows the service categories and language controls. Source review also confirms account verification routes and a separate staff guard.",
-      "limitations": "Pilot participation and signed-in features were not tested. Community activity, notifications, AI and native apps are outside this demonstration.",
-      "workflows": [
-        {
-          "title": "Find an institution",
-          "text": "Browse the directory and open a dedicated institution page for context."
-        },
-        {
-          "title": "Explore resources",
-          "text": "Library links pass through a document controller so file access can be checked separately from discovery."
-        }
-      ],
-      "objectives": [
-        "Find an institution",
-        "Explore resources"
-      ],
-      "architecture": [
-        "Laravel · Blade",
-        "Filament · Fortify"
-      ],
-      "decisions": [
-        "Keep Arabic reading order intact on small screens.",
-        "Next validation step: test the complete journey with pilot participants before expanding the catalogue."
-      ]
-    },
-    "fr": {
-      "headline": "Un point de départ pour les étudiants au Maroc",
-      "summary": "Talib Connect rassemble actualités universitaires, bibliothèque numérique, bourses et offres professionnelles dans un portail multilingue.",
-      "status": "Site public · candidatures au pilote",
-      "context": "Pour demander une bourse, il faut souvent chercher séparément un établissement, une date limite et un document.",
-      "role": "Mon travail relie le catalogue responsive aux contrôleurs Laravel et sépare les comptes étudiants de l’administration.",
-      "solution": "La navigation part du besoin et mène du catalogue à la fiche de l’établissement ou de l’offre en arabe, français et anglais.",
-      "capabilities": "La page publique présente les services et le choix de langue. Le code sépare les accès du personnel et prévoit la vérification des comptes.",
-      "limitations": "Les parcours privés et la participation au pilote restent à valider. Cette démonstration ne couvre ni activité communautaire, ni notifications, IA ou applications natives.",
-      "workflows": [
-        {
-          "title": "Trouver un établissement",
-          "text": "Consulter l’annuaire puis ouvrir la fiche de l’établissement."
-        },
-        {
-          "title": "Explorer les ressources",
-          "text": "Les liens de la bibliothèque passent par un contrôleur permettant de distinguer consultation et accès aux fichiers."
-        }
-      ],
-      "objectives": [
-        "Trouver un établissement",
-        "Explorer les ressources"
-      ],
-      "architecture": [
-        "Laravel · Blade",
-        "Filament · Fortify"
-      ],
-      "decisions": [
-        "Préserver le sens de lecture arabe sur petit écran.",
-        "Prochaine étape proposée : tester le parcours avec les participants avant d’élargir le catalogue."
-      ]
-    },
-    "ar": {
-      "headline": "نقطة انطلاق للطلبة في المغرب",
-      "summary": "تجمع منصة طالب كونكت أخبار الجامعات والمكتبة الرقمية والمنح والفرص المهنية في بوابة متعددة اللغات.",
-      "status": "موقع متاح للعموم · إبداء الاهتمام بالتجربة",
-      "context": "عند البحث عن منحة يحتاج الطالب إلى معلومات عن المؤسسة وآخر أجل ووثائق قد تتوزع على عدة مواقع.",
-      "role": "ربطت الفهرس المتجاوب بمتحكمات Laravel وفصلت حسابات الطلبة عن إدارة الموظفين.",
-      "solution": "يبدأ التصفح من حاجة الطالب وينتقل من الفهرس إلى المؤسسة أو الفرصة بالعربية والفرنسية والإنجليزية.",
-      "capabilities": "تعرض الصفحة العامة الخدمات واختيار اللغة. ويبيّن الكود مسارات التحقق من الحساب وفصل دخول الموظفين.",
-      "limitations": "لم نختبر المشاركة في التجربة أو الاستخدام بعد الدخول. ولا يشمل العرض نشاط المجتمع أو الإشعارات أو الذكاء الاصطناعي أو تطبيقات الهاتف الأصلية.",
-      "workflows": [
-        {
-          "title": "البحث عن مؤسسة",
-          "text": "تصفح الدليل وافتح صفحة المؤسسة للاطلاع على تفاصيلها."
-        },
-        {
-          "title": "استكشاف الموارد",
-          "text": "تمر روابط المكتبة عبر متحكم للوثائق لفصل اكتشاف المورد عن صلاحية الوصول إليه."
-        }
-      ],
-      "objectives": [
-        "البحث عن مؤسسة",
-        "استكشاف الموارد"
-      ],
-      "architecture": [
-        "Laravel · Blade",
-        "Filament · Fortify"
-      ],
-      "decisions": [
-        "الحفاظ على اتجاه القراءة العربية على الشاشات الصغيرة.",
-        "الخطوة المقترحة هي اختبار المسار مع المشاركين قبل توسيع الفهرس."
-      ]
-    }
-  },
-  "gallery": [
     {
-      "id": "view1440",
-      "src": "/images/projects/talibconnect/1440.webp",
-      "width": 1440,
-      "height": 900,
-      "label": {
-        "en": "Desktop homepage",
-        "fr": "Accueil sur ordinateur",
-        "ar": "الصفحة الرئيسية على الحاسوب"
+      "version": 3,
+      "slug": "talibconnect",
+      "title": "Talib Connect",
+      "category": "website",
+      "classification": "prototype",
+      "publicationApproved": true,
+      "featured": true,
+      "order": 1,
+      "liveUrl": "https://talibconnect.ma/",
+      "stack": [
+        "Laravel",
+        "PHP",
+        "Blade",
+        "Filament",
+        "Fortify"
+      ],
+      "relatedServices": [
+        "business-website-development",
+        "custom-software-development"
+      ],
+      "locales": {
+        "en": {
+          "headline": "One starting point for Moroccan students",
+          "summary": "Talib Connect brings university news, a digital library, scholarships and career opportunities into a multilingual student portal.",
+          "status": "Public website · pilot interest open",
+          "context": "A student looking for a scholarship may need an institution, a deadline and a supporting document. Each is usually found in a different place.",
+          "role": "My work connects the responsive public catalogue to Laravel controllers and separates student accounts from staff administration.",
+          "solution": "Start with a task, then move from the catalogue to the relevant institution or opportunity. The same navigation works in Arabic, French and English.",
+          "capabilities": "The public pilot page shows the service categories and language controls. Source review also confirms account verification routes and a separate staff guard.",
+          "limitations": "Pilot participation and signed-in features were not tested. Community activity, notifications, AI and native apps are outside this demonstration.",
+          "workflows": [
+            {
+              "title": "Find an institution",
+              "text": "Browse the directory and open a dedicated institution page for context."
+            },
+            {
+              "title": "Explore resources",
+              "text": "Library links pass through a document controller so file access can be checked separately from discovery."
+            }
+          ],
+          "objectives": [
+            "Find an institution",
+            "Explore resources"
+          ],
+          "architecture": [
+            "Laravel · Blade",
+            "Filament · Fortify"
+          ],
+          "decisions": [
+            "Keep Arabic reading order intact on small screens.",
+            "Next validation step: test the complete journey with pilot participants before expanding the catalogue."
+          ]
+        },
+        "fr": {
+          "headline": "Un point de départ pour les étudiants au Maroc",
+          "summary": "Talib Connect rassemble actualités universitaires, bibliothèque numérique, bourses et offres professionnelles dans un portail multilingue.",
+          "status": "Site public · candidatures au pilote",
+          "context": "Pour demander une bourse, il faut souvent chercher séparément un établissement, une date limite et un document.",
+          "role": "Mon travail relie le catalogue responsive aux contrôleurs Laravel et sépare les comptes étudiants de l’administration.",
+          "solution": "La navigation part du besoin et mène du catalogue à la fiche de l’établissement ou de l’offre en arabe, français et anglais.",
+          "capabilities": "La page publique présente les services et le choix de langue. Le code sépare les accès du personnel et prévoit la vérification des comptes.",
+          "limitations": "Les parcours privés et la participation au pilote restent à valider. Cette démonstration ne couvre ni activité communautaire, ni notifications, IA ou applications natives.",
+          "workflows": [
+            {
+              "title": "Trouver un établissement",
+              "text": "Consulter l’annuaire puis ouvrir la fiche de l’établissement."
+            },
+            {
+              "title": "Explorer les ressources",
+              "text": "Les liens de la bibliothèque passent par un contrôleur permettant de distinguer consultation et accès aux fichiers."
+            }
+          ],
+          "objectives": [
+            "Trouver un établissement",
+            "Explorer les ressources"
+          ],
+          "architecture": [
+            "Laravel · Blade",
+            "Filament · Fortify"
+          ],
+          "decisions": [
+            "Préserver le sens de lecture arabe sur petit écran.",
+            "Prochaine étape proposée : tester le parcours avec les participants avant d’élargir le catalogue."
+          ]
+        },
+        "ar": {
+          "headline": "نقطة انطلاق للطلبة في المغرب",
+          "summary": "تجمع منصة طالب كونكت أخبار الجامعات والمكتبة الرقمية والمنح والفرص المهنية في بوابة متعددة اللغات.",
+          "status": "موقع متاح للعموم · إبداء الاهتمام بالتجربة",
+          "context": "عند البحث عن منحة يحتاج الطالب إلى معلومات عن المؤسسة وآخر أجل ووثائق قد تتوزع على عدة مواقع.",
+          "role": "ربطت الفهرس المتجاوب بمتحكمات Laravel وفصلت حسابات الطلبة عن إدارة الموظفين.",
+          "solution": "يبدأ التصفح من حاجة الطالب وينتقل من الفهرس إلى المؤسسة أو الفرصة بالعربية والفرنسية والإنجليزية.",
+          "capabilities": "تعرض الصفحة العامة الخدمات واختيار اللغة. ويبيّن الكود مسارات التحقق من الحساب وفصل دخول الموظفين.",
+          "limitations": "لم نختبر المشاركة في التجربة أو الاستخدام بعد الدخول. ولا يشمل العرض نشاط المجتمع أو الإشعارات أو الذكاء الاصطناعي أو تطبيقات الهاتف الأصلية.",
+          "workflows": [
+            {
+              "title": "البحث عن مؤسسة",
+              "text": "تصفح الدليل وافتح صفحة المؤسسة للاطلاع على تفاصيلها."
+            },
+            {
+              "title": "استكشاف الموارد",
+              "text": "تمر روابط المكتبة عبر متحكم للوثائق لفصل اكتشاف المورد عن صلاحية الوصول إليه."
+            }
+          ],
+          "objectives": [
+            "البحث عن مؤسسة",
+            "استكشاف الموارد"
+          ],
+          "architecture": [
+            "Laravel · Blade",
+            "Filament · Fortify"
+          ],
+          "decisions": [
+            "الحفاظ على اتجاه القراءة العربية على الشاشات الصغيرة.",
+            "الخطوة المقترحة هي اختبار المسار مع المشاركين قبل توسيع الفهرس."
+          ]
+        }
       },
-      "alt": {
-        "en": "Talib Connect · Desktop homepage",
-        "fr": "Talib Connect · Accueil sur ordinateur",
-        "ar": "Talib Connect · الصفحة الرئيسية على الحاسوب"
-      },
-      "caption": {
-        "en": "Public pilot homepage, 27 December 2026.",
-        "fr": "Accueil public du pilote, 27 décembre 2026.",
-        "ar": "الصفحة العامة للتجربة، 27 ديسمبر 2026."
-      },
-      "environment": "production",
-      "capturedAt": "2026-12-27",
-      "publicationApproved": true
-    },
-    {
-      "id": "view390",
-      "src": "/images/projects/talibconnect/390.webp",
-      "width": 390,
-      "height": 900,
-      "label": {
-        "en": "Mobile navigation",
-        "fr": "Navigation mobile",
-        "ar": "التنقل على الهاتف"
-      },
-      "alt": {
-        "en": "Talib Connect · Mobile navigation",
-        "fr": "Talib Connect · Navigation mobile",
-        "ar": "Talib Connect · التنقل على الهاتف"
-      },
-      "caption": {
-        "en": "Public pilot homepage, 27 December 2026.",
-        "fr": "Accueil public du pilote, 27 décembre 2026.",
-        "ar": "الصفحة العامة للتجربة، 27 ديسمبر 2026."
-      },
-      "environment": "production",
-      "capturedAt": "2026-12-27",
-      "publicationApproved": true
+      "gallery": [
+        {
+          "id": "view1440",
+          "src": "/images/projects/talibconnect/1440.webp",
+          "width": 1440,
+          "height": 900,
+          "label": {
+            "en": "Desktop homepage",
+            "fr": "Accueil sur ordinateur",
+            "ar": "الصفحة الرئيسية على الحاسوب"
+          },
+          "alt": {
+            "en": "Talib Connect · Desktop homepage",
+            "fr": "Talib Connect · Accueil sur ordinateur",
+            "ar": "Talib Connect · الصفحة الرئيسية على الحاسوب"
+          },
+          "caption": {
+            "en": "Public pilot homepage, 27 December 2026.",
+            "fr": "Accueil public du pilote, 27 décembre 2026.",
+            "ar": "الصفحة العامة للتجربة، 27 ديسمبر 2026."
+          },
+          "environment": "production",
+          "capturedAt": "2026-12-27",
+          "publicationApproved": true
+        },
+        {
+          "id": "view390",
+          "src": "/images/projects/talibconnect/390.webp",
+          "width": 390,
+          "height": 900,
+          "label": {
+            "en": "Mobile navigation",
+            "fr": "Navigation mobile",
+            "ar": "التنقل على الهاتف"
+          },
+          "alt": {
+            "en": "Talib Connect · Mobile navigation",
+            "fr": "Talib Connect · Navigation mobile",
+            "ar": "Talib Connect · التنقل على الهاتف"
+          },
+          "caption": {
+            "en": "Public pilot homepage, 27 December 2026.",
+            "fr": "Accueil public du pilote, 27 décembre 2026.",
+            "ar": "الصفحة العامة للتجربة، 27 ديسمبر 2026."
+          },
+          "environment": "production",
+          "capturedAt": "2026-12-27",
+          "publicationApproved": true
+        }
+      ]
     }
   ]
-}
-]
 }
