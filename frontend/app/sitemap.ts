@@ -6,6 +6,7 @@ import { locationPageSlugs } from "@/lib/location-content";
 import { servicePageSlugs } from "@/lib/service-content";
 import { siteUrl, legacyLanguages } from "@/lib/site";
 import { commercialServices, localePath } from "@/lib/consultancy";
+import { guideDate, guideParams, guidePath } from "@/lib/buyer-guides";
 
 const contentLastModified = new Date("2026-12-04T00:00:00.000Z");
 
@@ -39,6 +40,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const pages: MetadataRoute.Sitemap = [
     ...staticPages,
+    ...guideParams().flatMap(({slug}) => (["en","fr","ar"] as const).map(locale => ({
+      url: siteUrl + guidePath(locale, slug),
+      lastModified: new Date(guideDate),
+      priority: 0.7,
+    }))),
     ...(["en","fr","ar"] as const).flatMap(locale=>["/services/maintenance-support"].map(path=>({url:siteUrl+localePath(locale,path),lastModified:new Date("2026-12-04T00:00:00.000Z"),changeFrequency:"monthly" as const,priority:0.7}))),
     ...["solutions","start-project","free-website-audit","for-agencies","morocco","international","how-we-work","faq","project-estimate"].map(path=>({url:`${siteUrl}/${path}`,lastModified:new Date("2026-12-03"),priority:0.7})),
     ...commercialServices.map(s=>({url:`${siteUrl}/services/${s.slug}`,lastModified:new Date("2026-12-03"),priority:0.8})),

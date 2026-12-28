@@ -1,0 +1,49 @@
+.directory {
+  margin-block: 2.5rem;
+  scroll-margin-top: 7rem;
+}
+.directory ul {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(27rem, 100%), 1fr));
+  column-gap: 3rem;
+}
+.directory li { border-top: 1px solid var(--yy-border); }
+.directory li a { display: block; padding-block: 1rem; font-weight: 650; }
+.directory li a:hover { text-decoration: underline; text-underline-offset: 0.22em; }
+article.guide {
+  max-width: 45rem;
+  padding-block: clamp(2rem, 5vw, 5rem) 6rem;
+  overflow-wrap: anywhere;
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.8;
+}
+.guide header, .guide section { margin-block-end: 2.25rem; }
+.guide header h1 { font-size: clamp(2.3rem, 5vw, 4.75rem); margin-block: 1rem; }
+.guide:lang(ar) header h1 { font-size: clamp(1.85rem, 4vw, 3.15rem); }
+.guide:lang(ar) section h2 { font-size: clamp(1.45rem, 3vw, 2rem); }
+.guide section h2 { margin-block-end: 0.85rem; }
+.guide p.answer { color: var(--yy-text); margin-top: 2rem; font-size: 1.14em; }
+.guide a:not(:global(.yy-button)) {
+  color: var(--yy-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.evidence {
+  padding: clamp(1rem, 3vw, 2rem);
+  border-inline-start: 2px solid var(--yy-gold);
+  background: var(--yy-surface);
+}
+.links {
+  border-top: 1px solid var(--yy-border);
+  padding-top: 1.6rem;
+  margin-top: 2rem;
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+.links a:global(.yy-button) {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}

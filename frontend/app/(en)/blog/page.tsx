@@ -1,4 +1,5 @@
 import {Frame} from "@/components/consultancy/Frame";
+import { GuideList } from "@/components/consultancy/BuyerGuide";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpenText } from "lucide-react";
@@ -20,13 +21,14 @@ export default async function BlogPage() {
 
 
         <section className="mt-10 max-w-4xl">
-          <p className="text-xs uppercase tracking-[0.3em]">Technical Notes</p>
-          <h1 className="mt-4 text-balance text-4xl tracking-tight md:text-6xl">Technical articles for Laravel, React and production web platforms</h1>
+          <p className="text-xs uppercase tracking-[0.3em]">Insights</p>
+          <h1 className="mt-4 text-balance text-4xl tracking-tight md:text-6xl">Software buying guides and engineering notes</h1>
           <p className="mt-5 text-pretty text-lg leading-8">
             Practical guides about dashboards, APIs, automation, SaaS structure, deployment, Vite production fixes and technical SEO.
           </p>
         </section>
 
+        <GuideList locale="en" />
         <section className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {blogPosts.map((post) => (
             <article

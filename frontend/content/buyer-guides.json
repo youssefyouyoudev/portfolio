@@ -1,0 +1,606 @@
+[
+  {
+    "slug": "erp-vs-excel",
+    "service": "custom-software-development",
+    "project": "erplus",
+    "copy": {
+      "en": {
+        "title": "ERP or Excel? Follow one returned item",
+        "description": "A stock reconciliation exercise for growing teams. Use one return to decide whether better spreadsheet controls or an ERP pilot would be worth the effort.",
+        "answer": "Keep Excel for forecasts and occasional analysis. Consider an ERP pilot when two people can each make a reasonable update and still leave the business with the wrong stock figure.",
+        "sections": [
+          {
+            "heading": "Reconcile the shelf and the file",
+            "body": "Imagine a shop with ten units available. A salesperson dispatches two. A colleague accepts one return, which must be inspected before resale. At closing time there should be nine units on the premises and eight available to sell. Ask each colleague to make their entry in a copy of the workbook, then explain why those figures differ."
+          },
+          {
+            "heading": "Find the least costly fix",
+            "body": "If the issue is a single quantity column, split available and quarantined stock. Assign one person to reconcile the movements. If different sites still overwrite each other’s entries or a correction erases the original reason, pilot a shared transaction log for one product family. Agree who can release a return and how to reverse a mistake. Compare discrepancies and reconciliation time over one closing cycle before moving the rest of the catalogue."
+          }
+        ],
+        "evidence": "The ERPlus inventory and finance screens show where to look for the product and its supporting document. Use the sample screens to discuss which role should see each record.",
+        "cta": "Discuss an inventory pilot"
+      },
+      "fr": {
+        "title": "Excel ou ERP ? Suivez le retour d’un article",
+        "description": "Un exercice de rapprochement pour les responsables de stock. Distinguez un problème de fichier d’un problème de coordination entre magasins.",
+        "answer": "Excel reste pratique pour établir une prévision. Si deux collègues peuvent saisir chacun une opération correcte et aboutir à un stock faux, il est temps de tester une gestion partagée des mouvements.",
+        "sections": [
+          {
+            "heading": "Comptez ce que vous pouvez vendre",
+            "body": "Un magasin dispose de dix unités. Il en expédie deux et reçoit un retour à contrôler. Au moment de fermer, neuf articles sont sur place, mais huit seulement sont disponibles à la vente. Sur une copie du fichier, demandez à la personne chargée des expéditions et à celle des retours de saisir leur opération. Peuvent-elles expliquer l’écart le lendemain ?"
+          },
+          {
+            "heading": "Essayez d’abord une correction simple",
+            "body": "Séparez le stock disponible des retours en attente et confiez le rapprochement à un responsable. Si les magasins écrasent encore leurs saisies ou si une correction efface son motif, testez un journal commun sur une famille d’articles. Définissez qui peut remettre une pièce en vente. Comparez les écarts et le temps de contrôle à la prochaine clôture avant de migrer tout le catalogue."
+          }
+        ],
+        "evidence": "Les écrans de stock et de finances d’ERPlus permettent de situer la fiche produit et son justificatif. Utilisez ces exemples pour préciser qui peut consulter chaque document.",
+        "cta": "Étudier un pilote de gestion de stock"
+      },
+      "ar": {
+        "title": "متى يحتاج مخزنك إلى نظام ERP بدل Excel؟",
+        "description": "جرّب تتبّع قطعة مرتجعة من الاستلام إلى إعادة البيع لتعرف إن كان الخلل في تصميم الجدول أم في تنسيق العمل بين الفروع.",
+        "answer": "يؤدي Excel الغرض عند إعداد التوقعات ومراجعة الأرقام من حين لآخر. وتستحق تجربة نظام مشترك التفكير عندما يسجل موظفان عمليتين صحيحتين ويخرج الفريق برصيد خاطئ.",
+        "sections": [
+          {
+            "heading": "كم قطعة تستطيع بيعها اليوم؟",
+            "body": "لنفترض أن متجرك يملك عشر قطع. شحنت قطعتين واستلمت قطعة مرتجعة تنتظر الفحص. عند الإغلاق لديك تسع قطع في المحل، لكن ثماني قطع فقط متاحة للبيع. اطلب من موظف الشحن ومسؤول المرتجعات تسجيل الحركتين في نسخة من الجدول. هل يستطيع زميل ثالث تفسير الفرق في صباح اليوم التالي؟"
+          },
+          {
+            "heading": "ابدأ بأبسط تعديل",
+            "body": "خصص خانة للقطع التي تنتظر الفحص، وكلّف شخصًا بمطابقة الرصيد. إذا بقيت الفروع تكتب فوق تعديلات بعضها أو اختفى سبب التصحيح عند تغيير الرقم، فجرّب سجلًا مشتركًا لصنف واحد. حدّد من يملك صلاحية إرجاع القطعة إلى البيع وكيف تُصحَّح الحركة. قارن عدد الفروقات ووقت المراجعة عند الإغلاق المقبل قبل نقل بقية الأصناف."
+          }
+        ],
+        "evidence": "تساعدك شاشات المخزون والمالية في ERPlus على تحديد موضع بطاقة المنتج والمستند المرتبط به، ومناقشة من يحتاج إلى الاطلاع عليهما.",
+        "cta": "ناقش تجربة لإدارة المخزون"
+      }
+    }
+  },
+  {
+    "slug": "custom-software-cost-morocco",
+    "service": "custom-software-development",
+    "project": "invoix",
+    "copy": {
+      "en": {
+        "title": "What does custom software cost in Morocco?",
+        "description": "Compare Moroccan software quotes in MAD using a dispatch example. Separate the first working version, integration costs and the expense of operating it.",
+        "answer": "For a Moroccan SME planning an internal tool, my published dashboard offer starts at MAD 5,000. It covers a defined set of records, access and reports. A system coordinating several departments needs a separate estimate. The quickest way to narrow that estimate is to price one complete task.",
+        "sections": [
+          {
+            "heading": "Give both suppliers the same dispatch slip",
+            "body": "Use a fictional order. An operator assigns a driver, a supervisor can change the destination and accounting needs the final charge. Ask for two options. One ends with an approved file for accounting. The other writes directly to the accounting system and must recover when the connection drops. Ask how they will prove that a retry cannot charge twice."
+          },
+          {
+            "heading": "Compare the cost through month twelve",
+            "body": "Add implementation, data cleanup and training to twelve months of hosting, support and paid services. Confirm which taxes are included. A cheaper manual export may be sensible for a weekly batch. If staff must rekey corrections every hour, ask them to log the time for a week and compare it with the extra integration cost. Keep all amounts on the same basis before deciding."
+          }
+        ],
+        "evidence": "Invoix shows how a customer record, line items and a document fit together. Those interfaces make a useful starting point for specifying what an export must contain.",
+        "cta": "Request a scoped estimate in MAD"
+      },
+      "fr": {
+        "title": "Combien coûte un logiciel sur mesure au Maroc ?",
+        "description": "Comparez deux devis en dirhams à partir d’un bon de livraison. Isolez le coût des interfaces, de la reprise des données et de la première année.",
+        "answer": "Pour une PME marocaine, mon offre de tableau de bord démarre à 5 000 DH pour un périmètre défini de données, d’accès et de rapports. Un outil qui coordonne plusieurs services nécessite un chiffrage spécifique. Pour resserrer la fourchette, faites chiffrer une opération de bout en bout.",
+        "sections": [
+          {
+            "heading": "Soumettez le même bon de livraison",
+            "body": "Prenons une commande fictive. Un agent affecte un chauffeur, un responsable peut modifier la destination et le comptable récupère le montant définitif. Demandez une variante avec export de fichier validé et une autre avec transmission directe au logiciel comptable. Pour la seconde, exigez une démonstration de reprise après coupure sans double facturation."
+          },
+          {
+            "heading": "Calculez le budget sur douze mois",
+            "body": "Additionnez développement, reprise des données et formation, puis douze mois d’hébergement, de maintenance et de services externes. Faites préciser les taxes incluses. Un fichier hebdomadaire suffit parfois. Si les corrections imposent une ressaisie toutes les heures, mesurez ce travail pendant une semaine et comparez son coût à celui du connecteur."
+          }
+        ],
+        "evidence": "Dans Invoix, la fiche client, les lignes et le document final permettent de dresser la liste des champs à exporter avant de solliciter un devis.",
+        "cta": "Demander un chiffrage en dirhams"
+      },
+      "ar": {
+        "title": "كم يكلف تطوير برنامج خاص بمقاولتك في المغرب؟",
+        "description": "قارن عروض التطوير بالدرهم انطلاقًا من وصل تسليم واحد، واحسب تكاليف الربط ونقل البيانات وتشغيل البرنامج خلال السنة الأولى.",
+        "answer": "يبدأ عرضي للوحة تدبير داخلية من 5,000 درهم لنطاق محدد من السجلات والصلاحيات والتقارير. أما النظام الذي يربط عدة مصالح فيحتاج إلى تقدير خاص. أسهل طريقة لتوضيح التكلفة هي طلب تسعير عملية كاملة من بدايتها إلى نهايتها.",
+        "sections": [
+          {
+            "heading": "قدّم وصل التسليم نفسه لكل مطوّر",
+            "body": "لنفترض أن موظفًا يعيّن السائق، وأن المشرف يستطيع تعديل الوجهة قبل أن يتوصل المحاسب بالمبلغ النهائي. اطلب عرضين، أحدهما لتصدير ملف معتمد والآخر لنقل المعلومات مباشرة إلى برنامج المحاسبة. في العرض الثاني اطلب توضيح ما يحدث إذا انقطع الاتصال ثم أُعيد الإرسال، وكيف يُمنع احتساب المبلغ مرتين."
+          },
+          {
+            "heading": "اجمع مصاريف السنة الأولى",
+            "body": "أضف إلى التطوير تكلفة تنقية البيانات والتكوين ثم مصاريف الاستضافة والصيانة والخدمات الخارجية لمدة سنة. تأكد من الضرائب المشمولة في كل عرض. قد يكفي ملف أسبوعي، بينما تستحق التصحيحات المتكررة قياس وقت إدخالها يدويًا لأسبوع ومقارنة تكلفته بثمن الربط."
+          }
+        ],
+        "evidence": "تعرض شاشات Invoix بطاقة العميل وبنود الوثيقة وشكلها النهائي. استعملها لإعداد قائمة البيانات التي يحتاجها المحاسب قبل طلب السعر.",
+        "cta": "اطلب تقديرًا بالدرهم"
+      }
+    }
+  },
+  {
+    "slug": "saas-mvp-budget",
+    "service": "saas-development",
+    "project": "talibconnect",
+    "reference": {
+      "title": "OWASP · Authorization",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+    },
+    "copy": {
+      "en": {
+        "title": "How much should a SaaS MVP cost?",
+        "description": "A founder’s guide to pricing a SaaS pilot in Morocco, including account boundaries, support, running costs and features worth deferring.",
+        "answer": "My published SaaS MVP package starts at MAD 15,000 for one core workflow, accounts and administration. Native apps, complex billing and integrations need separate estimates. Before committing, decide what a pilot participant must achieve without you standing beside them.",
+        "sections": [
+          {
+            "heading": "Budget for the end of the trial",
+            "body": "Imagine a subscription reporting tool. A manager invites a colleague, shares a report and removes access a week later. Price all three actions. Ask for a second test organization and confirm it cannot open the first organization’s report, even with a saved link. A demo using one shared account cannot settle that question."
+          },
+          {
+            "heading": "What can wait until the second release?",
+            "body": "A founder can sometimes onboard the first teams manually. Record the minutes each invitation takes and the support requests it generates. Compare that effort with the cost of self-service onboarding. Keep access checks, recovery and a way to export pilot records in the initial budget. Add monthly storage, email and support to the one-off estimate."
+          }
+        ],
+        "evidence": "Talib Connect illustrates a public pilot entry point alongside separate student and staff access paths. It offers a useful way to discuss where discovery ends and private account handling begins.",
+        "cta": "Scope a first SaaS workflow"
+      },
+      "fr": {
+        "title": "Quel budget prévoir pour un MVP SaaS ?",
+        "description": "Préparez le budget d’un pilote SaaS au Maroc en séparant le parcours principal, les droits d’accès, les dépenses récurrentes et la suite du produit.",
+        "answer": "Mon offre de MVP SaaS commence à 15 000 DH pour un parcours principal, les comptes et l’administration. Les applications natives, la facturation complexe et les intégrations font l’objet d’un devis distinct. Avant de signer, précisez ce qu’un participant doit pouvoir faire seul.",
+        "sections": [
+          {
+            "heading": "Chiffrez aussi la sortie du pilote",
+            "body": "Imaginons un service de rapports en ligne. Une responsable invite un collègue, partage un rapport puis retire son accès une semaine après. Faites chiffrer ces trois gestes. Créez une seconde entreprise de test et vérifiez qu’elle ne peut pas ouvrir le rapport de la première, même avec le lien enregistré. Un seul compte partagé ne permet pas cette vérification."
+          },
+          {
+            "heading": "Que pouvez-vous reporter ?",
+            "body": "Au départ, vous pouvez parfois inviter les équipes vous-même. Notez le temps passé et les demandes d’aide, puis comparez cette charge au coût d’une inscription autonome. Prévoyez dès le départ le contrôle des accès, la récupération des comptes et l’export des données. Ajoutez les frais mensuels de stockage, de messagerie et d’assistance."
+          }
+        ],
+        "evidence": "Talib Connect permet d’observer une entrée publique vers un pilote et de distinguer le parcours étudiant de celui du personnel. Cette séparation aide à cadrer les premières fonctionnalités privées.",
+        "cta": "Définir le premier parcours de mon SaaS"
+      },
+      "ar": {
+        "title": "ما ميزانية إطلاق نسخة أولى من منصة SaaS؟",
+        "description": "دليل للمؤسسين في المغرب لتحديد تكلفة التجربة الأولى وحماية حسابات المؤسسات وتقدير المصاريف الشهرية واختيار ما يمكن تأجيله.",
+        "answer": "يبدأ عرضي للنسخة الأولى من منصة SaaS من 15,000 درهم، ويشمل مسار استخدام أساسيًا وحسابات ولوحة إدارة. تحتاج تطبيقات الهاتف الأصلية والفوترة المعقدة والربط الخارجي إلى تسعير منفصل. حدّد أولًا ما ينبغي للمشارك إنجازه دون مساعدة منك.",
+        "sections": [
+          {
+            "heading": "احسب تكلفة إنهاء التجربة أيضًا",
+            "body": "تخيّل خدمة لإعداد التقارير. تدعو مديرة زميلًا وتشاركه تقريرًا ثم تلغي وصوله بعد أسبوع. اطلب تسعير الخطوات الثلاث. أنشئ مؤسسة ثانية للاختبار وتأكد من أنها لا تستطيع فتح تقرير الأولى حتى باستعمال رابط محفوظ. تجربة المنصة بحساب مشترك واحد لن تكشف هذا النوع من الأخطاء."
+          },
+          {
+            "heading": "ماذا تؤجل إلى الإصدار المقبل؟",
+            "body": "قد تتمكن من دعوة الفرق الأولى بنفسك. دوّن الوقت وطلبات المساعدة وقارن هذه الكلفة بتطوير التسجيل الذاتي. خصص من البداية ميزانية لضبط الصلاحيات واسترجاع الحسابات وتصدير بيانات التجربة، ثم أضف مصاريف التخزين والبريد والدعم الشهرية."
+          }
+        ],
+        "evidence": "توضح منصة طالب كونكت الفرق بين الصفحة العامة المخصصة للتعريف بالتجربة ومسارات دخول الطلبة والموظفين. يساعدك هذا الفصل على تحديد ما يحتاج إلى حساب خاص منذ البداية.",
+        "cta": "حدّد نطاق النسخة الأولى من منصتك"
+      }
+    }
+  },
+  {
+    "slug": "custom-crm-or-ready-made",
+    "service": "custom-software-development",
+    "project": "invoix",
+    "copy": {
+      "en": {
+        "title": "Should you buy a CRM or build one?",
+        "description": "A purchasing test for sales managers comparing a packaged CRM, a custom system and a small integration with their existing invoicing tool.",
+        "answer": "Start with a packaged CRM if your team mainly tracks contacts, deals and follow-ups. Consider custom development when a necessary approval or handover repeatedly takes work outside the system. Test the handover before paying for extra seats.",
+        "sections": [
+          {
+            "heading": "Run a trial with five fictional leads",
+            "body": "Assign the first prospect to a colleague. Merge a duplicate, reopen a lost deal and change a price after a quote is sent. Finally, export the history and ask the next salesperson to explain who approved the change. If the export contains only the latest price, decide whether you need a separate approval record or a different plan."
+          },
+          {
+            "heading": "Compare three years of ownership",
+            "body": "Add the cost of growing the team, paid connectors, migration, administration and an eventual export. For a custom quote, include updates, support and a documented handover to another developer. If invoicing is the only weak link, price a connector as a third option. Agree which system owns customer addresses before synchronizing corrections."
+          }
+        ],
+        "evidence": "Invoix shows customer details next to financial documents. A useful design question is which details should follow later edits and which belong to the original document.",
+        "cta": "Review a CRM handover"
+      },
+      "fr": {
+        "title": "CRM sur mesure ou prêt à l’emploi ?",
+        "description": "Un test pour les responsables commerciaux qui hésitent entre un abonnement CRM, un développement spécifique et un connecteur de facturation.",
+        "answer": "Pour suivre les contacts, les affaires et les relances, commencez par essayer un CRM du marché. Le sur-mesure mérite un devis lorsqu’une validation indispensable oblige régulièrement les commerciaux à quitter l’outil.",
+        "sections": [
+          {
+            "heading": "Essayez cinq prospects fictifs",
+            "body": "Réaffectez un dossier à un collègue. Fusionnez un doublon, rouvrez une affaire perdue puis modifiez un tarif après l’envoi du devis. Exportez ensuite l’historique. Le commercial qui reprend le dossier peut-il retrouver la personne qui a validé le nouveau montant ? Si seul le dernier prix figure dans l’export, vérifiez les options de traçabilité de la formule proposée."
+          },
+          {
+            "heading": "Comparez les coûts sur trois ans",
+            "body": "Comptez les futurs utilisateurs, les connecteurs payants, la migration, l’administration et la sortie du contrat. Pour un logiciel spécifique, ajoutez la maintenance et le transfert à un autre développeur. Si la difficulté se limite à la facturation, faites aussi chiffrer un connecteur. Précisez quel outil fait foi pour les adresses clients."
+          }
+        ],
+        "evidence": "Invoix rapproche la fiche client des documents commerciaux. Lorsqu’une adresse change, quelles pièces doivent conserver l’ancienne adresse ? C’est une bonne question à soumettre aux deux fournisseurs.",
+        "cta": "Étudier le passage du devis à la facture"
+      },
+      "ar": {
+        "title": "هل تشتري نظام CRM جاهزًا أم تطوّره حسب الطلب؟",
+        "description": "اختبار عملي لمسؤول المبيعات لمقارنة اشتراك جاهز بنظام خاص أو ربط محدود مع برنامج الفوترة الحالي.",
+        "answer": "إذا كان فريقك يتابع العملاء والصفقات ومواعيد الاتصال، فابدأ بتجربة برنامج جاهز. اطلب عرض تطوير خاص عندما يضطر الفريق إلى الخروج من النظام باستمرار للحصول على موافقة ضرورية أو تسليم ملف إلى زميل.",
+        "sections": [
+          {
+            "heading": "جرّب خمسة ملفات وهمية",
+            "body": "انقل أحد الملفات إلى زميل، وادمج سجلين مكررين، وأعد فتح صفقة خاسرة ثم غيّر السعر بعد إرسال العرض. صدّر سجل المتابعة واطلب من زميلك تحديد من وافق على السعر الجديد. إذا لم يجد سوى المبلغ الأخير، فتحقق من إمكانية حفظ تاريخ الموافقات ضمن الاشتراك المقترح."
+          },
+          {
+            "heading": "قارن التكلفة على ثلاث سنوات",
+            "body": "احسب الاشتراكات عند توسع الفريق ورسوم الربط ونقل البيانات والإدارة وتصدير السجلات عند المغادرة. أضف للصيغة الخاصة تكاليف الصيانة وتسليم المشروع لمطوّر آخر. إذا اقتصر العائق على الفوترة فاطلب تسعير الربط وحده، وحدّد أين يُعتمد عنوان العميل عند تغييره."
+          }
+        ],
+        "evidence": "يعرض Invoix بطاقة العميل والوثائق التجارية. إذا تغيّر العنوان اليوم، فما الوثائق التي ينبغي أن تحتفظ بالعنوان السابق؟ اطرح السؤال على المورّدين.",
+        "cta": "ناقش الربط بين المبيعات والفوترة"
+      }
+    }
+  },
+  {
+    "slug": "automate-invoice-intake",
+    "service": "ai-automation",
+    "project": "invoix",
+    "reference": {
+      "title": "Stripe · Idempotent requests",
+      "url": "https://docs.stripe.com/api/idempotent_requests"
+    },
+    "copy": {
+      "en": {
+        "title": "How to automate invoice intake without paying twice",
+        "description": "Plan invoice intake from the inbox to human approval. Separate duplicate requests, corrected documents and interrupted accounting exports.",
+        "answer": "For an accounts team, a safe first automation is a review queue. Register incoming documents and flag possible duplicates. Keep the authority to release a payment with a named person.",
+        "sections": [
+          {
+            "heading": "Two emails, one invoice",
+            "body": "Suppose a supplier sends an invoice to two colleagues. Both forward it. A unique identifier can protect against retrying the same request, but the two forwarded messages may have different identifiers. Compare the supplier, purchasing entity, issue period and invoice reference as a second check. Send disagreements in amount or currency for review. A corrected invoice may legitimately reuse a reference."
+          },
+          {
+            "heading": "Rehearse an interrupted export",
+            "body": "In a test system, interrupt the connection after the accounting entry is recorded but before the acknowledgment arrives. The operator should see an unresolved item and be able to look up the external reference before retrying. If the destination cannot confirm the entry, pause for reconciliation. Automatic retries alone can create a second liability."
+          }
+        ],
+        "evidence": "The Invoix demo connects customer records, line items and documents. Those screens illustrate fields to reconcile. The supplier workflow above is a proposed exercise for your own system.",
+        "cta": "Map an approval process"
+      },
+      "fr": {
+        "title": "Automatiser la réception des factures sans doublons",
+        "description": "De la boîte mail à la validation comptable, apprenez à distinguer un double envoi, une facture corrigée et un export interrompu.",
+        "answer": "Pour une équipe comptable, le premier gain accessible consiste à préparer une file de contrôle. Enregistrez les documents reçus, signalez les doublons possibles et laissez à une personne désignée la décision de régler.",
+        "sections": [
+          {
+            "heading": "Deux courriels pour une seule facture",
+            "body": "Un fournisseur adresse sa facture à deux collègues qui la transfèrent chacun à la comptabilité. Un identifiant unique protège contre la répétition d’une même requête. Les deux courriels peuvent toutefois avoir des identifiants différents. Comparez aussi le fournisseur, la société facturée, la période et la référence. Si les montants ou les devises divergent, faites vérifier les pièces. Il peut s’agir d’une correction."
+          },
+          {
+            "heading": "Simulez une coupure pendant l’export",
+            "body": "Sur un environnement de test, coupez la connexion après l’enregistrement de l’écriture et avant l’accusé de réception. L’opérateur doit retrouver le dossier en attente et rechercher la référence externe. Si le logiciel comptable ne peut pas confirmer le résultat, suspendez l’envoi le temps du rapprochement."
+          }
+        ],
+        "evidence": "La démonstration Invoix relie clients, lignes et documents. Ces écrans illustrent les champs à rapprocher. L’exercice côté fournisseurs reste à adapter à votre circuit.",
+        "cta": "Décrire mon circuit de validation"
+      },
+      "ar": {
+        "title": "كيف تؤتمت استقبال الفواتير وتتجنب التكرار؟",
+        "description": "تتبّع مسار الفاتورة من البريد إلى المراجعة المحاسبية، وميّز بين الإرسال المكرر والوثيقة المصححة وانقطاع الاتصال أثناء التصدير.",
+        "answer": "ابدأ بقائمة مراجعة لفريق المحاسبة. سجّل الوثائق عند وصولها ونبّه المسؤول إلى حالات التكرار المحتملة، وأبقِ قرار صرف المبلغ بيد شخص محدد.",
+        "sections": [
+          {
+            "heading": "رسالتان وفاتورة واحدة",
+            "body": "أرسل مورّد فاتورة إلى موظفين فأحالها كلاهما إلى المحاسبة. يمنع المعرّف الفريد تكرار الطلب نفسه إذا أُعدّ النظام لذلك، لكن لكل رسالة معرّفها الخاص. قارن أيضًا اسم المورّد والجهة المفوترة والفترة ورقم الفاتورة. أحِل اختلاف المبلغ أو العملة إلى المراجعة، فقد يكون السبب وثيقة مصححة تحمل المرجع نفسه."
+          },
+          {
+            "heading": "اختبر انقطاع الاتصال أثناء التصدير",
+            "body": "في بيئة اختبار اقطع الاتصال بعد تسجيل القيد المحاسبي وقبل وصول التأكيد. ينبغي أن يجد الموظف العملية معلّقة وأن يتمكن من البحث عنها بالمرجع الخارجي قبل إعادة المحاولة. إذا تعذّر تأكيد وجود القيد، أوقف الإرسال حتى تنتهي المطابقة."
+          }
+        ],
+        "evidence": "تربط نسخة Invoix التجريبية بين العميل والبنود والوثيقة. توضح الشاشات الحقول اللازمة للمطابقة، ويمكن تكييف تمرين فواتير المورّدين مع إجراءات مؤسستك.",
+        "cta": "ناقش مسار الموافقة على الفواتير"
+      }
+    }
+  },
+  {
+    "slug": "ai-for-business-operations",
+    "service": "ai-automation",
+    "project": "erplus",
+    "reference": {
+      "title": "NIST · AI Risk Management Framework",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    },
+    "copy": {
+      "en": {
+        "title": "Is AI worth using for your support inbox?",
+        "description": "Compare assisted triage with ordinary rules using bilingual requests. Count missed urgent cases, corrections and review effort before choosing a tool.",
+        "answer": "Use AI where wording varies enough to defeat simple rules and a person can catch a wrong suggestion before it affects a customer. For an operations manager, routing incoming requests is a useful place to measure that trade-off.",
+        "sections": [
+          {
+            "heading": "Build a small challenge set",
+            "body": "Write fictional requests in the languages your team uses. Include a message saying a warehouse cannot dispatch orders without using the word “urgent”, and a routine question that quotes an earlier emergency. Ask two colleagues to label the requests independently. Resolve differences before testing a keyword rule and an AI suggestion on the same unseen examples."
+          },
+          {
+            "heading": "Count expensive mistakes separately",
+            "body": "Suppose a trial routes 48 of 50 messages correctly but misses both urgent requests. A 96% score hides the failure that matters. Track missed urgent cases, unnecessary escalations, handling time including review and the cost per reviewed message. Leave outgoing replies and changes to accounts with staff. If a rule works equally well, it will usually be easier to explain and maintain."
+          }
+        ],
+        "evidence": "The ERPlus workspace captures show operational records a reviewer might consult. The inbox experiment is hypothetical. It makes no claim about the accuracy of an ERPlus model.",
+        "cta": "Plan a supervised AI trial"
+      },
+      "fr": {
+        "title": "L’IA peut-elle aider à trier vos demandes clients ?",
+        "description": "Évaluez le tri assisté en français et en arabe. Mesurez les urgences manquées, les corrections et le temps de relecture face à une règle simple.",
+        "answer": "Pour un responsable du support, l’IA mérite un essai si les formulations varient beaucoup et si une personne peut corriger la suggestion avant qu’elle ait une conséquence pour le client.",
+        "sections": [
+          {
+            "heading": "Préparez des messages qui prêtent à confusion",
+            "body": "Rédigez des cas fictifs dans les langues de l’équipe. Un entrepôt ne peut plus expédier ses commandes, mais personne n’écrit « urgent ». Un autre client pose une question ordinaire en citant un ancien incident. Faites classer chaque demande par deux collègues séparément. Réglez les désaccords puis comparez une règle par mots-clés à l’IA sur les mêmes cas inédits."
+          },
+          {
+            "heading": "Isolez les erreurs coûteuses",
+            "body": "Imaginons que 48 messages sur 50 soient bien orientés, mais que les deux urgences soient manquées. Le taux de réussite de 96 % masque le vrai problème. Comptez les urgences oubliées, les fausses alertes, le temps de vérification et le coût par dossier relu. Gardez la main sur les réponses et les comptes. À résultat égal, une règle est souvent plus facile à expliquer."
+          }
+        ],
+        "evidence": "La démonstration ERPlus montre des données métier qu’un responsable peut consulter. Les chiffres de cet exercice fictif ne mesurent aucune performance du produit.",
+        "cta": "Préparer un essai encadré"
+      },
+      "ar": {
+        "title": "هل يفيد الذكاء الاصطناعي في فرز طلبات العملاء؟",
+        "description": "قارن فرز الرسائل العربية والفرنسية بقواعد بسيطة، واحسب الحالات المستعجلة التي فاتت الفريق ووقت التصحيح قبل اختيار الأداة.",
+        "answer": "يستحق الفرز بالذكاء الاصطناعي التجربة عندما تختلف صياغات العملاء كثيرًا ويستطيع موظف تصحيح التصنيف قبل أن يؤثر في الخدمة.",
+        "sections": [
+          {
+            "heading": "اختبر رسائل تحتمل أكثر من معنى",
+            "body": "اكتب حالات افتراضية بلغات فريقك. تخيّل مستودعًا تعذّر عليه شحن الطلبات دون أن ترد كلمة «عاجل» في رسالته، وعميلًا يطرح سؤالًا عاديًا ويرفق به مراسلة قديمة عن عطل خطير. اطلب من زميلين تصنيف الرسائل كل على حدة، ثم اتفقوا على الحالات المختلف فيها. اختبر الكلمات المفتاحية والأداة الذكية على المجموعة الجديدة نفسها."
+          },
+          {
+            "heading": "احسب ثمن الخطأ المهم",
+            "body": "لنفترض أن الأداة صنّفت 48 رسالة من أصل 50 بدقة لكنها أغفلت الحالتين المستعجلتين. تخفي نسبة النجاح البالغة 96٪ مشكلة كبيرة. سجّل الحالات الفائتة والإنذارات الخاطئة ووقت المراجعة وتكلفة كل رسالة. اترك الردود وتغييرات الحسابات للموظفين. إذا تعادلت النتائج، تكون القاعدة البسيطة عادة أسهل في الصيانة."
+          }
+        ],
+        "evidence": "تبيّن شاشات ERPlus نوع السجلات التي قد يراجعها المسؤول. الأرقام هنا لتمرين افتراضي ولا تصف أداء المنتج.",
+        "cta": "خطط لتجربة بإشراف فريقك"
+      }
+    }
+  },
+  {
+    "slug": "choosing-a-software-consultant",
+    "service": "custom-software-development",
+    "project": "ayakantana",
+    "copy": {
+      "en": {
+        "title": "How to choose a software consultant",
+        "description": "Compare two proposals using a failed submission, a handover rehearsal and one written acceptance test that your team can repeat.",
+        "answer": "Ask each candidate to explain the same failure in your business process. For a buyer without a technical department, the most useful answer is one your team can verify during a demonstration and repeat after handover.",
+        "sections": [
+          {
+            "heading": "Ask what happens after the spinner stops",
+            "body": "Imagine a visitor submits a quote request and loses the connection. Ask the consultant to show what the visitor sees, how the office checks receipt and what happens when the visitor tries again. Write down a pass condition together. One request should reach the office, the visitor should retain the brief and the office should be able to trace the outcome."
+          },
+          {
+            "heading": "Test whether another team could take over",
+            "body": "Ask who controls the domain, hosting, source repository and backup copies. Request a sample release checklist, a list of recurring fees and a separate price for handover. A managed service may suit a small team. If you choose one, agree how to export records and how long access continues when the contract ends."
+          }
+        ],
+        "evidence": "The AyaKantana case shows the public contact journey and project pages. It demonstrates the interface. For evidence of delivery behind a form, request a controlled test with a designated inbox.",
+        "cta": "Discuss acceptance criteria"
+      },
+      "fr": {
+        "title": "Comment choisir son consultant logiciel ?",
+        "description": "Comparez deux devis avec un incident concret, une démonstration de reprise et des critères de réception que votre équipe peut vérifier.",
+        "answer": "Soumettez le même incident aux deux prestataires. Pour une direction sans équipe informatique, la réponse la plus utile est celle qu’elle peut vérifier pendant la démonstration et reproduire après la livraison.",
+        "sections": [
+          {
+            "heading": "Que voit le client si la connexion tombe ?",
+            "body": "Imaginez une demande de devis envoyée juste avant une coupure. Faites montrer le message affiché au visiteur, la vérification côté bureau et le résultat d’un deuxième envoi. Rédigez ensemble un critère de réception. Le bureau retrouve une seule demande, le visiteur conserve sa saisie et le traitement laisse une trace consultable."
+          },
+          {
+            "heading": "Une autre équipe pourrait-elle reprendre le logiciel ?",
+            "body": "Identifiez qui contrôle le domaine, l’hébergement, le dépôt du code et les sauvegardes. Demandez un exemple de procédure de mise en ligne, les frais récurrents et le coût de la passation. Si vous préférez un service géré, précisez comment exporter les dossiers et combien de temps l’accès reste ouvert après résiliation."
+          }
+        ],
+        "evidence": "Le projet AyaKantana illustre un parcours de contact public et des pages de réalisations. Pour vérifier la remise effective d’un message, prévoyez un essai sur une boîte dédiée.",
+        "cta": "Préparer les critères de réception"
+      },
+      "ar": {
+        "title": "كيف تختار مستشارًا لتطوير برنامج شركتك؟",
+        "description": "قارن عرضين من خلال عطل محتمل وطريقة استئناف العمل ومعيار تسليم يستطيع فريقك اختباره دون خبرة تقنية متخصصة.",
+        "answer": "اطرح على كل مستشار العطل نفسه من واقع عملك. إذا لم تكن لديك إدارة تقنية، فركّز على إجابة يستطيع فريقك التحقق منها أثناء العرض وإعادة اختبارها بعد التسليم.",
+        "sections": [
+          {
+            "heading": "ماذا يرى العميل إذا انقطع الاتصال؟",
+            "body": "تخيّل عميلًا أرسل طلب عرض سعر قبل انقطاع الإنترنت مباشرة. اطلب مشاهدة الرسالة التي تظهر له، وطريقة تأكد المكتب من الاستلام، ونتيجة إعادة المحاولة. اتفقا على معيار واضح للقبول. يصل إلى المكتب طلب واحد، ويحتفظ العميل بما كتبه، ويستطيع الموظف تتبّع النتيجة."
+          },
+          {
+            "heading": "هل يستطيع فريق آخر تسلّم المشروع؟",
+            "body": "تعرّف على من يتحكم في النطاق والاستضافة ومستودع الشفرة والنسخ الاحتياطية. اطلب نموذجًا لإجراءات النشر وقائمة بالمصاريف الدورية وتكلفة نقل المشروع. قد تناسبك خدمة يتولى فيها المورّد التشغيل، لكن اتفق مسبقًا على تصدير الملفات ومدة إتاحة الوصول بعد انتهاء العقد."
+          }
+        ],
+        "evidence": "يعرض مشروع AyaKantana صفحات الأعمال وطريقة الوصول إلى نموذج التواصل. وللتحقق من وصول الرسائل فعليًا، اطلب اختبارًا مراقبًا باستخدام بريد مخصص.",
+        "cta": "ناقش معايير استلام المشروع"
+      }
+    }
+  },
+  {
+    "slug": "odoo-or-custom-software",
+    "service": "custom-software-development",
+    "project": "erplus",
+    "reference": {
+      "title": "Odoo 19 · Returns and refunds",
+      "url": "https://www.odoo.com/documentation/19.0/applications/sales/sales/products_prices/returns.html"
+    },
+    "copy": {
+      "en": {
+        "title": "Odoo or custom software for your operations?",
+        "description": "Use one partial shipment and a return to decide which work belongs in standard ERP modules, a small extension or a custom application.",
+        "answer": "For a distributor choosing between Odoo and a bespoke system, first run a difficult order through the standard tools. If an unusual approval is the only gap, compare a narrow extension with the cost of owning an entire new application.",
+        "sections": [
+          {
+            "heading": "Test the part after the sale",
+            "body": "Order ten items, ship six and leave four outstanding. Invoice the six, then accept a return of two. Ask the demonstrator to show the pending delivery, the quantity physically received and the customer balance. In Odoo 19, the documented process distinguishes a reverse transfer for the goods from a credit note for the invoiced amount. Ask your accountant to validate the treatment in your own configuration."
+          },
+          {
+            "heading": "Keep a register of exceptions",
+            "body": "For each gap, record how often it occurs, who can approve it and what a mistake costs. Classify the remedy as configuration, a change to working practice, an extension or a separate application. Ask who will retest each extension when the ERP is upgraded. Bespoke work makes a stronger case when the exceptions are frequent and central to your service."
+          }
+        ],
+        "evidence": "ERPlus has separate inventory and financial document views. Use them as a second visual reference for the records you expect to reconcile, without assuming feature parity with Odoo.",
+        "cta": "Compare an ERP extension with a custom build"
+      },
+      "fr": {
+        "title": "Odoo ou logiciel sur mesure pour votre PME ?",
+        "description": "Livraison partielle, retour et avoir permettent de distinguer ce qui relève du paramétrage, d’une extension ou d’un développement métier.",
+        "answer": "Pour une entreprise de distribution, commencez par faire traiter une commande difficile dans les modules standard. Si seule une validation particulière manque, comparez le prix d’une extension ciblée au coût d’exploitation d’une application complète.",
+        "sections": [
+          {
+            "heading": "Passez l’après-vente à l’essai",
+            "body": "Sur dix articles commandés, expédiez-en six et gardez quatre en reliquat. Facturez les six, puis enregistrez le retour de deux articles. Demandez à voir le reliquat, la quantité rentrée en stock et le solde client. La documentation Odoo 19 distingue le transfert inverse des marchandises et l’avoir lié à la facture. Faites confirmer le traitement par votre comptable dans votre configuration."
+          },
+          {
+            "heading": "Tenez un registre des écarts",
+            "body": "Pour chaque difficulté, notez la fréquence, le responsable de la validation et le coût d’une erreur. Une adaptation du travail ou un simple paramétrage suffisent parfois. Pour toute extension, identifiez qui la testera lors des mises à niveau. Une application spécifique se défend mieux lorsque les exceptions reviennent souvent et font partie du cœur de votre activité."
+          }
+        ],
+        "evidence": "ERPlus présente des vues distinctes pour le stock et les pièces financières. Elles aident à préciser les données à rapprocher, sans supposer une équivalence fonctionnelle avec Odoo.",
+        "cta": "Comparer extension et développement spécifique"
+      },
+      "ar": {
+        "title": "هل تختار Odoo أم تطوّر برنامجًا خاصًا؟",
+        "description": "استعمل طلبية بتسليم جزئي وإرجاع بضاعة لتحديد ما يمكن حله بالإعدادات وما يحتاج إلى إضافة أو برنامج مستقل.",
+        "answer": "إذا كنت تدير شركة توزيع، فابدأ بتمرير طلبية معقدة في الوحدات القياسية. إذا كانت الموافقة الخاصة هي الحلقة الوحيدة الناقصة، فقارن تكلفة إضافة محددة بتكلفة امتلاك تطبيق كامل وتشغيله.",
+        "sections": [
+          {
+            "heading": "اختبر ما بعد البيع",
+            "body": "اطلب عشر قطع واشحن ستًا واترك أربعًا في انتظار التسليم. أصدر فاتورة للست ثم استلم قطعتين مرتجعتين. اطلب رؤية الكمية المتبقية للتسليم والكمية التي عادت فعليًا إلى المخزن ورصيد العميل. تميّز وثائق Odoo 19 بين حركة إرجاع البضاعة وإشعار الدائن المرتبط بالفاتورة. راجع المعالجة مع محاسبك وفق إعدادات مؤسستك."
+          },
+          {
+            "heading": "أنشئ سجلًا للحالات الاستثنائية",
+            "body": "دوّن تكرار كل حالة ومن يوافق عليها وتكلفة الخطأ فيها. قد يكفي تعديل طريقة العمل أو إعدادات النظام. وإذا احتجت إلى إضافة فحدّد من سيختبرها عند كل ترقية. تزداد جدوى التطوير الخاص إذا تكررت الاستثناءات وكانت أساسية للخدمة التي تقدمها."
+          }
+        ],
+        "evidence": "يعرض ERPlus واجهتين للمخزون والوثائق المالية يمكن الاستعانة بهما لتحديد السجلات المطلوب مطابقتها، دون افتراض تطابق وظائف النظامين.",
+        "cta": "قارن تكلفة الإضافة بالتطوير الخاص"
+      }
+    }
+  },
+  {
+    "slug": "modernize-laravel-application",
+    "service": "api-development",
+    "project": "talibconnect",
+    "reference": {
+      "title": "Laravel · 12.x upgrade guide",
+      "url": "https://laravel.com/docs/12.x/upgrade"
+    },
+    "copy": {
+      "en": {
+        "title": "How to modernize an existing Laravel application",
+        "description": "Plan a Laravel upgrade around a working business transaction. Test access, queue handling and rollback before replacing a production release.",
+        "answer": "Ask your maintainer for a reproducible copy of the current release and tests for the work you cannot afford to interrupt. If those are missing, make them the first milestone. A rewrite can wait until you know which constraints an upgrade cannot remove.",
+        "sections": [
+          {
+            "heading": "Trace a single request beyond the page",
+            "body": "Consider a portal where a user requests a report and a background job prepares it. Record the PHP and framework versions, package lock, database engine, worker command and scheduler. In an isolated copy, verify that an authorized user receives the right report, another account cannot read it and a failed job can be retried without sending duplicates."
+          },
+          {
+            "heading": "Rehearse the change in stages",
+            "body": "Review the upgrade guide for each target major version. Separate runtime changes from business feature changes. Restart long-running workers under the new code and test outstanding work. Adding a column and reading both formats during a transition can preserve rollback options. Removing the old column too early can leave the previous release unable to run."
+          }
+        ],
+        "evidence": "Talib Connect’s Laravel catalogue, staff panel and student account routes make useful examples of boundaries to retest independently. Student enrollment data is unnecessary for these checks.",
+        "cta": "Plan a Laravel upgrade review"
+      },
+      "fr": {
+        "title": "Moderniser une application Laravel en production",
+        "description": "Organisez une mise à niveau Laravel autour d’une opération métier. Validez les accès, les traitements différés et le retour à la version précédente.",
+        "answer": "Demandez d’abord une copie reproductible de la version actuelle et des tests pour les opérations critiques. Si ces éléments manquent, faites-en le premier jalon. Vous pourrez alors évaluer les blocages qui justifieraient une réécriture.",
+        "sections": [
+          {
+            "heading": "Suivez une demande jusqu’au traitement différé",
+            "body": "Sur un portail, un utilisateur demande un rapport préparé en arrière-plan. Relevez les versions de PHP et de Laravel, le fichier de verrouillage des dépendances, le moteur de base de données et les commandes planifiées. Sur une copie isolée, vérifiez que le bon compte reçoit le rapport, qu’un autre ne peut pas le lire et qu’une relance évite les doublons."
+          },
+          {
+            "heading": "Répétez le déploiement par étapes",
+            "body": "Consultez le guide de chaque version majeure visée. Dissociez les changements techniques des évolutions métier. Redémarrez les processus de file d’attente avec le nouveau code et vérifiez les tâches en cours. Une période où les deux formats de données restent lisibles facilite le retour arrière. Supprimer une ancienne colonne trop tôt peut empêcher ce retour."
+          }
+        ],
+        "evidence": "Le catalogue Laravel de Talib Connect, son administration et les comptes étudiants illustrent trois périmètres à retester séparément avec des données fictives.",
+        "cta": "Préparer la mise à niveau de Laravel"
+      },
+      "ar": {
+        "title": "كيف تحدّث تطبيق Laravel أثناء استمرار العمل؟",
+        "description": "خطّط للترقية انطلاقًا من عملية أساسية، واختبر الصلاحيات والمهام المؤجلة وإمكان الرجوع إلى النسخة السابقة قبل النشر.",
+        "answer": "اطلب من مسؤول الصيانة نسخة قابلة لإعادة التشغيل من الإصدار الحالي واختبارات للعمليات التي لا تحتمل الانقطاع. إذا غاب أحدهما، فابدأ بتجهيزه قبل تقرير ما إذا كانت إعادة البرمجة ضرورية.",
+        "sections": [
+          {
+            "heading": "تتبّع الطلب حتى انتهاء المهمة الخلفية",
+            "body": "لنفترض أن مستخدمًا يطلب تقريرًا تجهزه مهمة في الخلفية. سجّل إصداري PHP وLaravel وملف تثبيت إصدارات الحزم ومحرك قاعدة البيانات وأوامر تشغيل المهام وجدولتها. تحقق في نسخة معزولة من وصول التقرير إلى الحساب الصحيح ومن منع الحساب الآخر من قراءته، ثم أعد تشغيل مهمة فاشلة وتأكد من عدم تكرار الإرسال."
+          },
+          {
+            "heading": "جرّب الترقية على مراحل",
+            "body": "راجع دليل كل إصدار رئيسي تستهدفه وافصل الترقية التقنية عن إضافة الوظائف. أعد تشغيل عمليات طابور المهام بالشفرة الجديدة وراجع الطلبات المعلّقة. قد يحافظ دعم صيغتي البيانات مؤقتًا على إمكان الرجوع. أما حذف عمود قديم مبكرًا فقد يمنع تشغيل الإصدار السابق."
+          }
+        ],
+        "evidence": "يمثل فهرس طالب كونكت المبني على Laravel ولوحة الإدارة وحسابات الطلبة ثلاثة أجزاء تستحق اختبارات منفصلة باستخدام بيانات تجريبية.",
+        "cta": "خطط لمراجعة ترقية Laravel"
+      }
+    }
+  },
+  {
+    "slug": "business-software-maintenance",
+    "service": "maintenance-support",
+    "project": "youssef-control",
+    "reference": {
+      "title": "OWASP · Application Security Verification Standard",
+      "url": "https://owasp.org/www-project-application-security-verification-standard/"
+    },
+    "copy": {
+      "en": {
+        "title": "How to check a software maintenance agreement",
+        "description": "Ask for a recovery rehearsal, a patch record and a named incident contact. Check what a maintenance fee actually covers before renewing.",
+        "answer": "Ask for the result of the last recovery exercise before renewing a maintenance contract. A successful backup log tells an owner when a copy was made. A timed restore shows how much work the team could recover and how long operations might be unavailable.",
+        "sections": [
+          {
+            "heading": "Recover one order and its attachment",
+            "body": "Use an isolated environment with outbound messages and payments disabled. Restore a protected test copy, then locate a sample order, its attached file and its change history. Confirm the right role can open it and an unrelated account cannot. Record the newest recoverable change separately from the elapsed restoration time. A fast restore of yesterday’s data can still leave a full day of orders to reconstruct."
+          },
+          {
+            "heading": "Define the monthly evidence",
+            "body": "Request an inventory of supported components, pending patches, certificate expiry dates and unresolved incidents. Assign an owner to each overdue item. Agree when support starts responding, who can approve emergency work and how extra hours are billed. Use OWASP ASVS to select verification checks relevant to the application rather than treating a general checklist as certification."
+          }
+        ],
+        "evidence": "The Youssef Control demonstration shows a website inventory and component views behind sign-in. These are useful inputs to a maintenance review. Recovery still requires a separate test.",
+        "cta": "Review maintenance responsibilities"
+      },
+      "fr": {
+        "title": "Comment vérifier un contrat de maintenance ?",
+        "description": "Avant le renouvellement, demandez un exercice de restauration, un suivi des correctifs et le nom du responsable en cas d’incident.",
+        "answer": "Commencez par demander le résultat du dernier exercice de reprise. Le journal de sauvegarde indique quand une copie a été faite. Une restauration chronométrée précise le délai de remise en service et le volume de travail à reconstituer.",
+        "sections": [
+          {
+            "heading": "Retrouvez une commande et sa pièce jointe",
+            "body": "Dans un environnement isolé, désactivez les envois et les paiements. Restaurez une copie de test protégée et recherchez une commande, son document et son historique. Vérifiez qu’un compte autorisé peut ouvrir la pièce et qu’un autre n’y accède pas. Notez séparément la date de la dernière modification récupérée et le temps de restauration. Une reprise rapide sur les données de la veille peut laisser toute une journée de saisie à refaire."
+          },
+          {
+            "heading": "Précisez les justificatifs mensuels",
+            "body": "Demandez la liste des composants suivis, des correctifs en attente, des certificats à renouveler et des incidents ouverts. Pour chaque retard, désignez un responsable. Distinguez délai de réponse et délai de réparation, puis fixez les règles de facturation des interventions supplémentaires. Le référentiel OWASP ASVS aide à choisir les vérifications adaptées."
+          }
+        ],
+        "evidence": "La démonstration Youssef Control montre un inventaire de sites et de composants derrière une authentification. Cet inventaire prépare la revue. La reprise doit être testée séparément.",
+        "cta": "Examiner les responsabilités de maintenance"
+      },
+      "ar": {
+        "title": "كيف تراجع عقد صيانة برامج شركتك؟",
+        "description": "قبل التجديد اطلب تجربة استرجاع موثقة وسجل التحديثات واسم المسؤول عن التدخل عند الأعطال، وتحقق مما تغطيه الرسوم.",
+        "answer": "ابدأ بنتيجة آخر تمرين لاسترجاع البيانات. يخبرك سجل النسخ الاحتياطي بموعد إنشاء النسخة، بينما تكشف تجربة الاسترجاع الموقّتة مدة توقف العمل ومقدار ما قد تضطر إلى إدخاله من جديد.",
+        "sections": [
+          {
+            "heading": "استرجع طلبية ومرفقاتها",
+            "body": "عطّل إرسال الرسائل والدفع في بيئة معزولة. استرجع نسخة اختبار محمية وابحث عن طلبية نموذجية ووثيقتها وسجل تغييراتها. تحقق من قدرة الموظف المخوّل على فتح المرفق ومن منع حساب آخر. سجّل توقيت أحدث تعديل أمكن استرجاعه والمدة التي استغرقتها العملية كلًا على حدة. قد تنجح استعادة نسخة الأمس بسرعة وتبقى أمامك طلبات يوم كامل لإعادة إدخالها."
+          },
+          {
+            "heading": "اتفق على تقرير شهري",
+            "body": "اطلب قائمة المكونات المشمولة والتحديثات المؤجلة والشهادات القريبة من الانتهاء والأعطال المفتوحة. عيّن مسؤولًا لكل إجراء متأخر. ميّز بين مهلة الرد ومدة الإصلاح، وحدّد من يجيز الساعات الإضافية وكيف تُحسب. يساعد معيار OWASP ASVS على اختيار الفحوص المناسبة لتطبيقك."
+          }
+        ],
+        "evidence": "تُظهر نسخة Youssef Control التجريبية قائمة المواقع ومكوناتها بعد تسجيل الدخول. تفيد هذه القائمة في مراجعة الصيانة ويبقى اختبار الاسترجاع خطوة مستقلة.",
+        "cta": "راجع مسؤوليات الصيانة"
+      }
+    }
+  }
+]
