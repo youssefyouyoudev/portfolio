@@ -1,0 +1,505 @@
+{
+  "collected_utc": "2026-12-28T19:08:46.185Z",
+  "scope": "Anonymous GETs, no redirects. Origin https://www.youssefyouyou.com on API host. Header allowlist only. No cookie values or request bodies. Each host lists shared headers, followed by route-specific headers.",
+  "hosts": {
+    "https://www.youssefyouyou.com": {
+      "shared": {
+        "permissions-policy": [
+          "camera=(), microphone=(), geolocation=()"
+        ],
+        "referrer-policy": [
+          "strict-origin-when-cross-origin"
+        ],
+        "strict-transport-security": [
+          "max-age=31536000"
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ],
+        "x-frame-options": [
+          "SAMEORIGIN"
+        ],
+        "cf-cache-status": [
+          "DYNAMIC"
+        ],
+        "server": [
+          "cloudflare"
+        ]
+      },
+      "routes": {
+        "/": {
+          "status": 200,
+          "headers": {
+            "cache-control": [
+              "s-maxage=60, stale-while-revalidate=31535940"
+            ]
+          },
+          "cookies": []
+        },
+        "/admin": {
+          "status": 200,
+          "headers": {
+            "cache-control": [
+              "s-maxage=31536000"
+            ]
+          },
+          "cookies": []
+        },
+        "/contact": {
+          "status": 200,
+          "headers": {
+            "cache-control": [
+              "s-maxage=300, stale-while-revalidate=31535700"
+            ]
+          },
+          "cookies": []
+        },
+        "/start-project": {
+          "status": 200,
+          "headers": {
+            "cache-control": [
+              "s-maxage=300, stale-while-revalidate=31535700"
+            ]
+          },
+          "cookies": []
+        },
+        "/projects/erplus": {
+          "status": 200,
+          "headers": {
+            "cache-control": [
+              "s-maxage=60, stale-while-revalidate=31535940"
+            ]
+          },
+          "cookies": []
+        }
+      }
+    },
+    "https://api.youssefyouyou.com": {
+      "shared": {
+        "server": [
+          "cloudflare"
+        ],
+        "strict-transport-security": [
+          "max-age=31536000"
+        ],
+        "cf-cache-status": [
+          "DYNAMIC"
+        ]
+      },
+      "routes": {
+        "/admin": {
+          "status": 302,
+          "headers": {
+            "cache-control": [
+              "no-cache, private"
+            ],
+            "x-content-type-options": [
+              "nosniff"
+            ],
+            "x-frame-options": [
+              "SAMEORIGIN"
+            ]
+          },
+          "cookies": [
+            {
+              "name": "youssef-youyou-api-session",
+              "flags": [
+                "path=/",
+                "secure",
+                "httponly",
+                "samesite=lax"
+              ]
+            }
+          ]
+        },
+        "/admin/login": {
+          "status": 200,
+          "headers": {
+            "cache-control": [
+              "max-age=0, must-revalidate, no-cache, no-store, private"
+            ],
+            "x-content-type-options": [
+              "nosniff"
+            ],
+            "x-frame-options": [
+              "SAMEORIGIN"
+            ]
+          },
+          "cookies": [
+            {
+              "name": "XSRF-TOKEN",
+              "flags": [
+                "path=/",
+                "secure",
+                "samesite=lax"
+              ]
+            },
+            {
+              "name": "youssef-youyou-api-session",
+              "flags": [
+                "path=/",
+                "secure",
+                "httponly",
+                "samesite=lax"
+              ]
+            }
+          ]
+        },
+        "/api/admin/leads": {
+          "status": 401,
+          "headers": {
+            "access-control-allow-credentials": [
+              "true"
+            ],
+            "access-control-allow-origin": [
+              "https://www.youssefyouyou.com"
+            ],
+            "cache-control": [
+              "no-cache, private"
+            ]
+          },
+          "cookies": []
+        },
+        "/api/testimonials": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-credentials": [
+              "true"
+            ],
+            "access-control-allow-origin": [
+              "https://www.youssefyouyou.com"
+            ],
+            "cache-control": [
+              "no-cache, private"
+            ],
+            "x-content-type-options": [
+              "nosniff"
+            ],
+            "x-frame-options": [
+              "SAMEORIGIN"
+            ]
+          },
+          "cookies": []
+        },
+        "/api/chatbot/settings": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-credentials": [
+              "true"
+            ],
+            "access-control-allow-origin": [
+              "https://www.youssefyouyou.com"
+            ],
+            "cache-control": [
+              "no-cache, private"
+            ],
+            "x-content-type-options": [
+              "nosniff"
+            ],
+            "x-frame-options": [
+              "SAMEORIGIN"
+            ]
+          },
+          "cookies": []
+        },
+        "/api/projects": {
+          "status": 200,
+          "headers": {
+            "access-control-allow-credentials": [
+              "true"
+            ],
+            "access-control-allow-origin": [
+              "https://www.youssefyouyou.com"
+            ],
+            "cache-control": [
+              "no-cache, private"
+            ],
+            "x-content-type-options": [
+              "nosniff"
+            ],
+            "x-frame-options": [
+              "SAMEORIGIN"
+            ]
+          },
+          "cookies": []
+        }
+      }
+    },
+    "http://127.0.0.1:3155": {
+      "shared": {
+        "content-security-policy-report-only": [
+          "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; frame-src 'self'; worker-src 'self' blob:; script-src 'self' 'sha256-zjP2BXYgSCCnXNMXI2IL1yRydoQdsGR/uCCr6kyKsD0=' 'sha256-7mu4H06fwDCjmnxxr/xNHyuQC6pLTHr4M2E4jXw5WZs=' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://api.youssefyouyou.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://api.youssefyouyou.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; report-to csp"
+        ],
+        "reporting-endpoints": [
+          "csp=\"/api/csp-report\""
+        ],
+        "x-content-type-options": [
+          "nosniff"
+        ],
+        "referrer-policy": [
+          "strict-origin-when-cross-origin"
+        ],
+        "x-frame-options": [
+          "SAMEORIGIN"
+        ],
+        "permissions-policy": [
+          "camera=(), microphone=(), geolocation=()"
+        ],
+        "strict-transport-security": [
+          "max-age=31536000"
+        ]
+      },
+      "routes": {
+        "/": {
+          "status": 200,
+          "headers": {
+            "cache-control": [
+              "s-maxage=300, stale-while-revalidate=31535700"
+            ]
+          },
+          "cookies": []
+        },
+        "/admin": {
+          "status": 200,
+          "headers": {
+            "cache-control": [
+              "private, no-cache, no-store, max-age=0, must-revalidate"
+            ]
+          },
+          "cookies": []
+        },
+        "/contact": {
+          "status": 200,
+          "headers": {
+            "cache-control": [
+              "s-maxage=300, stale-while-revalidate=31535700"
+            ]
+          },
+          "cookies": []
+        },
+        "/start-project": {
+          "status": 200,
+          "headers": {
+            "cache-control": [
+              "s-maxage=300, stale-while-revalidate=31535700"
+            ]
+          },
+          "cookies": []
+        },
+        "/projects/erplus": {
+          "status": 200,
+          "headers": {
+            "cache-control": [
+              "s-maxage=300, stale-while-revalidate=31535700"
+            ]
+          },
+          "cookies": []
+        }
+      }
+    }
+  },
+  "edgeAfterChange": {
+    "note": "Cloudflare follow-up in independent Chromium contexts after the domain-level RUM setting changed. Every attempted RUM POST was intercepted locally. Counts omit payloads and identifiers.",
+    "checks": [
+      {"time":"2026-12-28T19:10:55.587Z","routes":{"https://www.youssefyouyou.com/":{"scriptElements":1,"scriptResponses":1,"interceptedRumPosts":1},"https://www.youssefyouyou.com/admin":{"scriptElements":1,"scriptResponses":1,"interceptedRumPosts":1},"https://api.youssefyouyou.com/admin/login":{"scriptElements":1,"scriptResponses":1,"interceptedRumPosts":1}}},
+      {"time":"2026-12-28T19:11:18.490Z","routes":{"https://www.youssefyouyou.com/":{"status":200,"scriptElements":1,"scriptResponses":1,"interceptedRumPosts":1},"https://www.youssefyouyou.com/contact":{"status":200,"scriptElements":1,"scriptResponses":1,"interceptedRumPosts":1},"https://www.youssefyouyou.com/ar/projects/rifitv":{"status":200,"scriptElements":1,"scriptResponses":1,"interceptedRumPosts":1},"https://www.youssefyouyou.com/admin":{"status":200,"scriptElements":0,"scriptResponses":0,"interceptedRumPosts":0},"https://api.youssefyouyou.com/admin/login":{"status":200,"scriptElements":0,"scriptResponses":0,"interceptedRumPosts":0}}},
+      {"time":"2026-12-28T19:11:34.639Z","routes":{"https://www.youssefyouyou.com/":{"status":200,"scriptElements":0,"scriptResponses":0,"interceptedRumPosts":0},"https://www.youssefyouyou.com/contact":{"status":200,"scriptElements":0,"scriptResponses":0,"interceptedRumPosts":0},"https://www.youssefyouyou.com/ar/projects/rifitv":{"status":200,"scriptElements":0,"scriptResponses":0,"interceptedRumPosts":0},"https://www.youssefyouyou.com/admin":{"status":200,"scriptElements":0,"scriptResponses":0,"interceptedRumPosts":0},"https://api.youssefyouyou.com/admin/login":{"status":200,"scriptElements":0,"scriptResponses":0,"interceptedRumPosts":0}}}
+    ]
+  },
+  "browser": {
+    "note": "Fresh Chromium pages. Non-read requests intercepted before transmission. Script hashes compared in memory and counted by category only. Storage contents omitted.",
+    "initial": {
+      "time": "2026-12-28T19:09:27.361Z",
+      "pages": {
+        "https://www.youssefyouyou.com/": {
+          "status": 200,
+          "violationCounts": {},
+          "hasLivewire": false,
+          "login": false,
+          "ssrTitle": true,
+          "frames": 0,
+          "scripts": {
+            "local preferences": 1,
+            "timing": 2,
+            "other": 3,
+            "Next flight": 19
+          },
+          "hosts": [
+            "www.youssefyouyou.com",
+            "static.cloudflareinsights.com"
+          ],
+          "errors": [],
+          "cookies": []
+        },
+        "https://www.youssefyouyou.com/admin": {
+          "status": 200,
+          "violationCounts": {},
+          "hasLivewire": false,
+          "login": false,
+          "ssrTitle": false,
+          "frames": 0,
+          "scripts": {
+            "local preferences": 1,
+            "other": 1,
+            "Next flight": 10
+          },
+          "hosts": [
+            "www.youssefyouyou.com",
+            "static.cloudflareinsights.com"
+          ],
+          "errors": [],
+          "cookies": []
+        },
+        "https://api.youssefyouyou.com/admin/login": {
+          "status": 200,
+          "violationCounts": {},
+          "hasLivewire": true,
+          "login": true,
+          "ssrTitle": true,
+          "frames": 0,
+          "scripts": {
+            "local preferences": 1,
+            "other": 2
+          },
+          "hosts": [
+            "api.youssefyouyou.com",
+            "fonts.bunny.net",
+            "static.cloudflareinsights.com"
+          ],
+          "errors": [],
+          "cookies": [
+            {
+              "name": "XSRF-TOKEN",
+              "secure": true,
+              "httpOnly": false,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "youssef-youyou-api-session",
+              "secure": true,
+              "httpOnly": true,
+              "sameSite": "Lax"
+            }
+          ]
+        },
+        "http://127.0.0.1:3155/": {
+          "status": 200,
+          "violationCounts": {
+            "script-src-elem report inline": 23
+          },
+          "hasLivewire": false,
+          "login": false,
+          "ssrTitle": true,
+          "frames": 0,
+          "scripts": {
+            "local preferences matched hash": 1,
+            "timing matched hash": 1,
+            "other": 3,
+            "timing": 1,
+            "Next flight": 19
+          },
+          "hosts": [
+            "127.0.0.1"
+          ],
+          "errors": [],
+          "cookies": []
+        },
+        "http://127.0.0.1:3155/contact": {
+          "status": 200,
+          "violationCounts": {
+            "script-src-elem report inline": 15
+          },
+          "hasLivewire": false,
+          "login": false,
+          "ssrTitle": true,
+          "frames": 0,
+          "scripts": {
+            "local preferences matched hash": 1,
+            "other": 1,
+            "Next flight": 14
+          },
+          "hosts": [
+            "127.0.0.1"
+          ],
+          "errors": [],
+          "cookies": []
+        },
+        "http://127.0.0.1:3155/projects/erplus": {
+          "status": 200,
+          "violationCounts": {
+            "script-src-elem report inline": 19
+          },
+          "hasLivewire": false,
+          "login": false,
+          "ssrTitle": true,
+          "frames": 0,
+          "scripts": {
+            "local preferences matched hash": 1,
+            "other": 1,
+            "Next flight": 18
+          },
+          "hosts": [
+            "127.0.0.1"
+          ],
+          "errors": [],
+          "cookies": []
+        },
+        "http://127.0.0.1:3155/admin": {
+          "status": 200,
+          "violationCounts": {
+            "script-src-elem report inline": 3
+          },
+          "hasLivewire": false,
+          "login": false,
+          "ssrTitle": false,
+          "frames": 0,
+          "scripts": {
+            "local preferences matched hash": 1,
+            "other": 1,
+            "Next flight": 2
+          },
+          "hosts": [
+            "127.0.0.1"
+          ],
+          "errors": [],
+          "cookies": []
+        }
+      }
+    },
+    "edgeRepeat": {
+      "time": "2026-12-28T19:10:13.961Z",
+      "pages": {
+        "https://www.youssefyouyou.com/": {
+          "edgeScripts": [
+            [
+              200,
+              "script"
+            ]
+          ],
+          "suppressedEdgePosts": 1,
+          "element": 1
+        },
+        "https://www.youssefyouyou.com/admin": {
+          "edgeScripts": [
+            [
+              200,
+              "script"
+            ]
+          ],
+          "suppressedEdgePosts": 1,
+          "element": 1
+        },
+        "https://api.youssefyouyou.com/admin/login": {
+          "edgeScripts": [
+            [
+              200,
+              "script"
+            ]
+          ],
+          "suppressedEdgePosts": 1,
+          "element": 1
+        }
+      }
+    }
+  }
+}
