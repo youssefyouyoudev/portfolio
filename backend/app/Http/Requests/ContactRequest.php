@@ -55,15 +55,34 @@ class ContactRequest extends FormRequest
             'website_url' => ['nullable', 'required_if:inquiry_kind,audit', 'url:http,https', 'max:500'],
             'current_tools' => ['nullable', 'string', 'max:160'],
             'estimate_summary' => ['nullable', 'string', 'max:3000'],
-            'attribution' => ['nullable', 'array:landing_page,referrer,utm_source,utm_medium,utm_campaign,utm_content,utm_term'],
-            'attribution.landing_page' => ['nullable', 'string', 'max:500', 'starts_with:/'],
-            'attribution.referrer' => ['nullable', 'url:http,https', 'max:500'],
-            'attribution.utm_source' => ['nullable', 'string', 'max:160'],
-            'attribution.utm_medium' => ['nullable', 'string', 'max:160'],
-            'attribution.utm_campaign' => ['nullable', 'string', 'max:160'],
-            'attribution.utm_content' => ['nullable', 'string', 'max:160'],
-            'attribution.utm_term' => ['nullable', 'string', 'max:160'],
+            ...$this->attributionRules(),
         ];
+    }
+
+    private function attributionRules(): array
+    {
+        $fields = 'landing_page,referrer,utm_source,utm_medium,utm_campaign,utm_content,utm_term';
+        $rules = ['attribution' => ['nullable', 'array:'.$fields.',first_touch,last_touch']];
+        foreach (['attribution', 'attribution.first_touch', 'attribution.last_touch'] as $prefix) {
+            if ($prefix !== 'attribution') {
+                $rules[$prefix] = ['sometimes', 'array:'.$fields, 'required_array_keys:landing_page'];
+            }
+            $rules[$prefix.'.landing_page'] = [
+                'nullable', 'string', 'max:200', 'regex:~\A/(?:[a-z0-9-]+/)*[a-z0-9-]*\z~',
+                'not_regex:~\d{7}|[a-f0-9]{24}|^/(?:(?:ar|fr)/)?(?:admin|login|dashboard|api|private|register|reset-password|auth)(?:/|$)~',
+            ];
+            $rules[$prefix.'.referrer'] = [
+                'nullable', 'string', 'max:265', 'regex:~\Ahttps?://(?:[a-z0-9-]+\.)+[a-z]{2,}\z~i', 'not_regex:~\d{7}~',
+            ];
+            foreach (['source', 'medium', 'campaign', 'content', 'term'] as $tag) {
+                $rules[$prefix.'.utm_'.$tag] = [
+                    'nullable', 'string', 'regex:~\A[a-z0-9][a-z0-9_-]{0,59}\z~i',
+                    'not_regex:~\d{7}|[a-f0-9]{24}|password|secret|token|phone|address~i',
+                ];
+            }
+        }
+
+        return $rules;
     }
 
     public function messages(): array
