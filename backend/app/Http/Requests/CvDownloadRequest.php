@@ -14,7 +14,7 @@ class CvDownloadRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['nullable', 'email:rfc,dns', 'max:160'],
+            'email' => ['nullable', 'email:rfc', 'max:160'],
             'source' => ['nullable', 'string', 'max:120'],
         ];
     }

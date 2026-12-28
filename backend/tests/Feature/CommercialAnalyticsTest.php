@@ -32,6 +32,12 @@ it('allows only bounded attribution at each touch and keeps the legacy flat sour
     expect(ContactMessage::sole()->attribution)->toEqual($tags);
 });
 
+it('returns the legacy CV URL without retaining visitor identities or a second download counter', function () {
+    $this->postJson('/api/cv-download', ['source' => 'portfolio', 'email' => 'fixture@example.test'])
+        ->assertCreated()->assertJsonStructure(['download_url']);
+    $this->assertDatabaseCount('cv_downloads', 0);
+});
+
 it('does not retain submitted attribution unless explicitly enabled', function () {
     config(['measurement.attribution_enabled' => false]);
     $this->postJson('/api/contact', $this->payload + ['attribution' => ['utm_source' => 'partner']])->assertCreated();

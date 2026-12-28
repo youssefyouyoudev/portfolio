@@ -13,7 +13,6 @@ use App\Models\AboutSection;
 use App\Models\BlogPost;
 use App\Models\Certification;
 use App\Models\ContactMessage;
-use App\Models\CvDownload;
 use App\Models\Education;
 use App\Models\Experience;
 use App\Models\FooterSetting;
@@ -188,15 +187,11 @@ class PortfolioController extends Controller
 
     public function cvDownload(CvDownloadRequest $request): JsonResponse
     {
-        CvDownload::query()->create($request->safe()->merge([
-            'ip_address' => $request->ip(),
-            'user_agent' => substr((string) $request->userAgent(), 0, 1000),
-        ])->all());
-
+        // Compatibility for cached clients. Downloading a public file does not require visitor profiling.
         $cvUrl = Setting::query()->where('key', 'cv_file')->value('value')['url'] ?? '/cv/youssef-youyou-cv.pdf';
 
         return response()->json([
-            'message' => 'CV download tracked.',
+            'message' => 'Professional profile available.',
             'download_url' => $cvUrl,
         ], 201);
     }

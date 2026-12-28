@@ -22,7 +22,17 @@ test('professional profile remains accessible and fits mobile layouts in all lan
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(results.violations).toEqual([]);
  }
 });
-test('optional legacy download counter never replaces the selected language or blocks the PDF',async({browser,baseURL})=>{
- for(const locale of ['fr','ar'] as const){const context=await browser.newContext({baseURL}),page=await context.newPage();await page.route('**/api/cv-download',r=>r.fulfill({status:locale==='fr'?201:503,contentType:'application/json',body:JSON.stringify({download_url:'/cv/retired.pdf'})}));await page.route('**/cv/*.pdf',r=>r.fulfill({status:200,contentType:'text/html',body:'Synthetic PDF navigation target'}));await page.goto(`/${locale}/cv-download`);
- const counter=page.waitForRequest('**/api/cv-download'),pdf=page.waitForRequest(`**/cv/youssef-youyou-professional-profile-${locale}.pdf`);await page.getByRole('link',{name:content[locale].download+' (PDF)',exact:true}).click();expect((await counter).postDataJSON().source).toBe(`professional-profile-${locale}`);expect((await pdf).url()).toContain(`professional-profile-${locale}.pdf`);await context.close();}
+test('a profile download needs no legacy visitor tracking request',async({browser,baseURL})=>{
+ for(const locale of ['en','fr','ar'] as const) {
+  const context=await browser.newContext({baseURL}),page=await context.newPage();
+  let counter=0;
+  await page.route('**/api/cv-download',r=>{counter++;return r.abort()});
+  await page.route('**/cv/*.pdf',r=>r.fulfill({status:200,contentType:'text/html',body:'Synthetic PDF navigation target'}));
+  await page.goto((locale==='en'?'':'/'+locale)+'/cv-download');
+  const pdf=page.waitForRequest(`**/cv/youssef-youyou-professional-profile-${locale}.pdf`);
+  await page.getByRole('link',{name:content[locale].download+' (PDF)',exact:true}).click();
+  expect((await pdf).url()).toContain(`professional-profile-${locale}.pdf`);
+  expect(counter).toBe(0);
+  await context.close();
+ }
 });
