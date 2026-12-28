@@ -27,6 +27,11 @@ final class SecurityHeaders
         $headers->set('Reporting-Endpoints', 'csp="/csp-report"');
         $headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
         $headers->set('Referrer-Policy', 'no-referrer');
+        // Nginx already sets these on successful responses and redirects.
+        if ($response->getStatusCode() >= 400) {
+            $headers->set('X-Frame-Options', 'SAMEORIGIN');
+            $headers->set('X-Content-Type-Options', 'nosniff');
+        }
 
         if ($request->is('admin', 'admin/*', 'login', 'livewire*', 'sanctum/*', 'api/admin/*', 'api/chatbot/*', 'api/testimonials*')
             || ! $request->isMethodSafe()) {
