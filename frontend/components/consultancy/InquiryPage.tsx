@@ -1,3 +1,4 @@
+import Link from "next/link";
 import servicePackages from "@/content/service-packages.json";
 import { ContactChannels } from "./ContactChannels";
 import { Frame } from "./Frame";
@@ -7,6 +8,7 @@ import {
   copy,
   Locale,
   localeIndex,
+  localePath,
 } from "@/lib/consultancy";
 import { localized, titleFor } from "./commerceMetadata";
 export { commerceMetadata } from "./commerceMetadata";
@@ -46,16 +48,44 @@ export function InquiryPage({
               <h2>
                 {path === "for-agencies"
                   ? commercialServices[5].title[i]
+                  : path === "contact" ? tr(["Choose a contact route","Choisir un moyen de contact","اختر وسيلة التواصل"])
+                  : path === "start-project" ? tr(["What to put in your brief","Préparer votre brief","ماذا تكتب في طلب المشروع؟"])
                   : t.strap}
               </h2>
               {path === "for-agencies" && (
                 <p>{commercialServices[5].deliverables[i]}</p>
               )}
-              <ul className="yy-list">
+              {path === "contact" ? (
+                <>
+                  <p>{tr(["For a question about an existing project, use its name and the last agreed milestone. For a partnership, tell me which part of delivery you want to delegate.", "Pour un suivi, indiquez le nom du projet et la dernière étape convenue. Pour un partenariat, précisez la partie de la réalisation que vous souhaitez déléguer.", "لمتابعة مشروع قائم، اذكر اسمه وآخر مرحلة متفق عليها. وللشراكة، حدّد الجزء الذي ترغب في إسناده إليّ."])}</p>
+                  <ul className="yy-list">
+                    {[
+                      ["/start-project",tr(["Send a new project brief","Décrire un nouveau projet","تقديم مشروع جديد"])],
+                      ["/for-agencies",tr(["Agency partnerships","Partenariats avec les agences","شراكات الوكالات"])],
+                      ["/free-website-audit",tr(["Request a website review","Demander une revue de site","طلب مراجعة موقع"])],
+                      ["/faq",tr(["Common questions","Questions fréquentes","الأسئلة الشائعة"])],
+                    ].map(([href,label]) => <li key={href}><Link className="yy-text-link" href={localePath(locale,href)}>{label}</Link></li>)}
+                  </ul>
+                </>
+              ) : path === "start-project" ? (
+                <>
+                  <ol className="yy-list">
+                    <li>{tr(["Describe one task from start to finish. Where do people wait or retype information?", "Décrivez une tâche de bout en bout. Où attend-on une réponse ou ressaisit-on des données ?", "صف مهمة من البداية إلى النهاية. أين يتوقف العمل أو تتكرر كتابة البيانات؟"])}</li>
+                    <li>{tr(["List the systems to keep and the team responsible for approving changes.", "Indiquez les outils à conserver et l’équipe qui validera les changements.", "اذكر الأدوات التي تريد الاحتفاظ بها والفريق الذي سيعتمد التغييرات."])}</li>
+                    <li>{tr(["Define one result you could check at the first demo, your budget range and any fixed deadline.", "Précisez un résultat à vérifier dès la première démo, une fourchette budgétaire et les dates impératives.", "حدّد نتيجة قابلة للتحقق في العرض الأول، ونطاق الميزانية وأي موعد ملزم."])}</li>
+                  </ol>
+                  <p>{[
+                    ["/how-we-work",tr(["Delivery stages","Étapes de réalisation","مراحل التنفيذ"])],
+                    ["/morocco",tr(["Projects in Morocco","Projets au Maroc","مشاريع بالمغرب"])],
+                    ["/international",tr(["International delivery","Projets internationaux","مشاريع دولية"])],
+                    ["/contact",tr(["General inquiries","Autres demandes","استفسارات عامة"])],
+                  ].map(([href,label],index) => <span key={href}>{index > 0 && " · "}<Link className="yy-text-link" href={localePath(locale,href)}>{label}</Link></span>)}</p>
+                </>
+              ) : <ul className="yy-list">
                 {t.trust.map((s) => (
                   <li key={s}>{s}</li>
                 ))}
-              </ul>
+              </ul>}
               <p>
                 {tr([
                   "You can also email me directly:",

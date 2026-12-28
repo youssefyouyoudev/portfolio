@@ -88,7 +88,9 @@ export function titleFor(path: string, locale: Locale) {
 }
 export function commerceMetadata(path: string, locale: Locale): Metadata {
   const title =
-    path === "projects/telenador"
+    path === "services" ? localized(locale, ["Software consultancy services", "Services de conseil logiciel", "خدمات الاستشارات البرمجية"])
+      : path === "solutions" ? localized(locale, ["Business software solutions", "Solutions logicielles pour entreprises", "حلول برمجية للشركات"])
+      : path === "projects/telenador"
       ? [
           "TeleNador editorial platform",
           "TeleNador : plateforme éditoriale",

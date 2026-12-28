@@ -19,7 +19,7 @@ export type ServicePage = {
 const baseServicePages: ServicePage[] = [
   {
     slug: "web-developer-nador",
-    title: "Web Developer in Nador | Youssef Youyou",
+    title: "Web Application Development in Nador | Youssef Youyou",
     metaDescription: "Web developer in Nador building Laravel, React and Next.js websites, dashboards, APIs and business automation tools for local companies.",
     h1: "Web Developer in Nador",
     focus: "Business websites, Laravel/React platforms, dashboards, APIs and automation for Nador businesses.",
