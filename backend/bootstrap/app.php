@@ -12,6 +12,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->prepend(\App\Http\Middleware\SecurityHeaders::class);
         $middleware->redirectGuestsTo(fn (\Illuminate\Http\Request $request): ?string => $request->is('api/*') ? null : url('/admin/login'));
         $middleware->alias([
             'admin' => \App\Http\Middleware\EnsureAdmin::class,
