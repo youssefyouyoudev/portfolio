@@ -128,6 +128,7 @@ export function Navbar({
             .map((n) => links[n])
             .map((href, i) => (
               <Link
+                prefetch={false}
                 key={href}
                 href={localePath(locale, href)}
                 aria-current={
@@ -172,6 +173,7 @@ export function Navbar({
           </span>
           <ThemeToggle locale={locale} />
           <Link
+            prefetch={false}
             className="yy-button yy-nav-cta"
             href={localePath(locale, "/start-project")}
           >
@@ -212,6 +214,7 @@ export function Navbar({
           <MarketPicker locale={locale} />
           {links.map((href, i) => (
             <Link
+              prefetch={false}
               key={href}
               href={localePath(locale, href)}
               onClick={() => setOpen(false)}
@@ -220,6 +223,7 @@ export function Navbar({
             </Link>
           ))}
           <Link
+            prefetch={false}
             className="yy-button"
             href={localePath(locale, "/start-project")}
             onClick={() => setOpen(false)}
