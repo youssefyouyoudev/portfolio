@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 for(const prefix of ["","/fr","/ar"]){
  test("Pilot, quote and consent "+(prefix||"en"),async({page})=>{
-  await page.addInitScript(()=>{localStorage.setItem("yy-analytics-decided",String(Date.now()));localStorage.setItem("yy-analytics-consent","declined")});
+  await page.addInitScript(()=>{if(window!==window.top)return;localStorage.setItem("yy-analytics-decided",String(Date.now()));localStorage.setItem("yy-analytics-consent","declined")});
   await page.goto(prefix+"/projects/talibconnect");
   await expect(page.locator("html")).toHaveAttribute("dir",prefix==="/ar"?"rtl":"ltr");
   await expect(page.locator('a[href="https://talibconnect.ma/"]').first()).toBeVisible();

@@ -24,7 +24,7 @@ test("official contact anchors and entity identities are available without JavaS
 
 test("contact-channel analytics respects consent and excludes addresses, numbers and prefilled messages",async({page})=>{
  await page.route('https://www.googletagmanager.com/**',r=>r.fulfill({status:200,contentType:'application/javascript',body:'/* QA only */'}));
- await page.addInitScript(()=>{localStorage.setItem("yy-analytics-decided",String(Date.now()));localStorage.setItem('yy-analytics-consent','declined');const w=window as unknown as {events:unknown[];plausible:(name:string,options:unknown)=>void};w.events=[];w.plausible=(name,options)=>w.events.push({name,options});document.addEventListener('click',event=>{if((event.target as Element).closest('a[data-contact-channel]'))event.preventDefault();});});
+ await page.addInitScript(()=>{if(window!==window.top)return;localStorage.setItem("yy-analytics-decided",String(Date.now()));localStorage.setItem('yy-analytics-consent','declined');const w=window as unknown as {events:unknown[];plausible:(name:string,options:unknown)=>void};w.events=[];w.plausible=(name,options)=>w.events.push({name,options});document.addEventListener('click',event=>{if((event.target as Element).closest('a[data-contact-channel]'))event.preventDefault();});});
  await page.goto('/contact');
  for(const channel of ['email','telephone','whatsapp','linkedin','github','instagram','tiktok'])await page.locator(`a[data-contact-channel="${channel}"]`).first().click();
  expect(await page.evaluate(()=>(window as unknown as {events:unknown[]}).events)).toEqual([]);
