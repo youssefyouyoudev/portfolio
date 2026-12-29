@@ -1,0 +1,8 @@
+Running 6 tests using 1 worker
+  ok 1 tests\commercial-2027.spec.ts:5:2 › Pilot, quote and consent en (4.7s)
+  ok 2 tests\commercial-2027.spec.ts:5:2 › Pilot, quote and consent /fr (3.8s)
+  ok 3 tests\commercial-2027.spec.ts:5:2 › Pilot, quote and consent /ar (4.2s)
+  ok 4 tests\official-contact.spec.ts:4:1 › CV download remains a real PDF link without JavaScript (2.0s)
+  ok 5 tests\official-contact.spec.ts:10:1 › official contact anchors and entity identities are available without JavaScript (3.7s)
+  ok 6 tests\official-contact.spec.ts:25:1 › contact-channel analytics respects consent and excludes addresses, numbers and prefilled messages (1.0s)
+  6 passed (21.4s)

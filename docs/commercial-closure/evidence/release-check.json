@@ -1,0 +1,263 @@
+{
+  "build": "zDJVjk7mjMOLFUy_B68sP",
+  "responses": [
+    {
+      "url": "https://www.youssefyouyou.com/admin",
+      "status": 200,
+      "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/admin/leads",
+      "status": 200,
+      "cache": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "checks": []
+    },
+    {
+      "url": "https://api.youssefyouyou.com/admin/login",
+      "status": 200,
+      "cache": "max-age=0, no-store, private",
+      "checks": []
+    },
+    {
+      "url": "https://api.youssefyouyou.com/admin/testimonials",
+      "status": 302,
+      "cache": "max-age=0, no-store, private",
+      "checks": []
+    },
+    {
+      "url": "https://api.youssefyouyou.com/admin/commercial-analytics",
+      "status": 302,
+      "cache": "max-age=0, no-store, private",
+      "checks": []
+    },
+    {
+      "url": "https://api.youssefyouyou.com/api/admin/leads",
+      "status": 401,
+      "cache": "max-age=0, no-store, private",
+      "checks": []
+    },
+    {
+      "url": "https://api.youssefyouyou.com/api/projects",
+      "status": 200,
+      "cache": "no-cache, private",
+      "checks": []
+    },
+    {
+      "url": "https://api.youssefyouyou.com/api/testimonials?locale=en",
+      "status": 200,
+      "cache": "max-age=0, no-store, private",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/",
+      "status": 200,
+      "cache": "s-maxage=60, stale-while-revalidate=31535940",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/projects",
+      "status": 200,
+      "cache": "s-maxage=60, stale-while-revalidate=31535940",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/pricing",
+      "status": 200,
+      "cache": "s-maxage=300, stale-while-revalidate=31535700",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/projects/erplus",
+      "status": 200,
+      "cache": "s-maxage=60, stale-while-revalidate=31535940",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/projects/talibconnect",
+      "status": 200,
+      "cache": "s-maxage=60, stale-while-revalidate=31535940",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/projects/rifitv",
+      "status": 200,
+      "cache": "s-maxage=60, stale-while-revalidate=31535940",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/projects/rifimedia",
+      "status": 200,
+      "cache": "s-maxage=60, stale-while-revalidate=31535940",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/contact",
+      "status": 200,
+      "cache": "s-maxage=300, stale-while-revalidate=31535700",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/start-project",
+      "status": 200,
+      "cache": "s-maxage=300, stale-while-revalidate=31535700",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/guides/erp-vs-excel",
+      "status": 200,
+      "cache": "s-maxage=300, stale-while-revalidate=31535700",
+      "checks": []
+    },
+    {
+      "url": "https://api.youssefyouyou.com/api/testimonials?locale=fr",
+      "status": 200,
+      "cache": "max-age=0, no-store, private",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/fr",
+      "status": 200,
+      "cache": "s-maxage=60, stale-while-revalidate=31535940",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/fr/projects",
+      "status": 200,
+      "cache": "s-maxage=60, stale-while-revalidate=31535940",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/fr/pricing",
+      "status": 200,
+      "cache": "s-maxage=300, stale-while-revalidate=31535700",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/fr/projects/erplus",
+      "status": 200,
+      "cache": "s-maxage=60, stale-while-revalidate=31535940",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/fr/projects/talibconnect",
+      "status": 200,
+      "cache": "s-maxage=60, stale-while-revalidate=31535940",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/fr/projects/rifitv",
+      "status": 200,
+      "cache": "s-maxage=60, stale-while-revalidate=31535940",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/fr/projects/rifimedia",
+      "status": 200,
+      "cache": "s-maxage=60, stale-while-revalidate=31535940",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/fr/contact",
+      "status": 200,
+      "cache": "s-maxage=300, stale-while-revalidate=31535700",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/fr/start-project",
+      "status": 200,
+      "cache": "s-maxage=300, stale-while-revalidate=31535700",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/fr/guides/erp-vs-excel",
+      "status": 200,
+      "cache": "s-maxage=300, stale-while-revalidate=31535700",
+      "checks": []
+    },
+    {
+      "url": "https://api.youssefyouyou.com/api/testimonials?locale=ar",
+      "status": 200,
+      "cache": "max-age=0, no-store, private",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/ar",
+      "status": 200,
+      "cache": "s-maxage=60, stale-while-revalidate=31535940",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/ar/projects",
+      "status": 200,
+      "cache": "s-maxage=60, stale-while-revalidate=31535940",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/ar/pricing",
+      "status": 200,
+      "cache": "s-maxage=300, stale-while-revalidate=31535700",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/ar/projects/erplus",
+      "status": 200,
+      "cache": "s-maxage=60, stale-while-revalidate=31535940",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/ar/projects/talibconnect",
+      "status": 200,
+      "cache": "s-maxage=60, stale-while-revalidate=31535940",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/ar/projects/rifitv",
+      "status": 200,
+      "cache": "s-maxage=60, stale-while-revalidate=31535940",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/ar/projects/rifimedia",
+      "status": 200,
+      "cache": "s-maxage=60, stale-while-revalidate=31535940",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/ar/contact",
+      "status": 200,
+      "cache": "s-maxage=300, stale-while-revalidate=31535700",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/ar/start-project",
+      "status": 200,
+      "cache": "s-maxage=300, stale-while-revalidate=31535700",
+      "checks": []
+    },
+    {
+      "url": "https://www.youssefyouyou.com/ar/guides/erp-vs-excel",
+      "status": 200,
+      "cache": "s-maxage=300, stale-while-revalidate=31535700",
+      "checks": []
+    },
+    {
+      "url": "https://youssefyouyou.com/",
+      "status": 308,
+      "cache": null,
+      "checks": []
+    },
+    {
+      "url": "https://youssefyouyou.com/contact",
+      "status": 308,
+      "cache": null,
+      "checks": []
+    },
+    {
+      "url": "https://youssefyouyou.com/start-project",
+      "status": 308,
+      "cache": null,
+      "checks": []
+    }
+  ]
+}

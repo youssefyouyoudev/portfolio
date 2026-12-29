@@ -1,0 +1,81 @@
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true                                                                                            0.02s
+   PASS  Tests\Feature\CommercialAnalyticsTest
+  ✓ it allows only bounded attribution at each touch and keeps the legacy flat source                            0.91s
+  ✓ it returns the legacy CV URL without retaining visitor identities or a second download counter               0.04s
+  ✓ it does not retain submitted attribution unless explicitly enabled                                           0.05s
+  ✓ it accepts a stale form without retaining legacy campaign data or bypassing consent                          0.06s
+  ✓ it blocks private or unbounded attribution with ('landing_page', '/admin/leads')                             0.05s
+  ✓ data validation with email fixture
+  ✓ data validation with email fixture
+  ✓ it blocks private or unbounded attribution with ('utm_term', '212611111111')                                 0.05s
+  ✓ it blocks private or unbounded attribution with ('utm_source', 'secret-key')                                 0.05s
+  ✓ it blocks private or unbounded attribution with ('referrer', 'https://website.test/visit?private=yes')       0.04s
+  ✓ it blocks private or unbounded attribution with ('arbitrary', 'value')                                       0.04s
+  ✓ it keeps commercial analytics and milestone writes restricted to administrators                              0.11s
+  ✓ it counts only verified milestones and compares equivalent non-deleted inquiry cohorts                       1.73s
+   PASS  Tests\Feature\CommercialCatalogTest
+  ✓ it appends evidence once without overwriting owner content or changing hidden and edited galleries           0.07s
+  ✓ it applies the reviewed featured selection once while preserving legacy publication and content              0.05s
+  ✓ it previews imports without writes and preserves owner edits and deleted projects                            0.08s
+  ✓ it honors project fields and withholds unapproved galleries and commercial content                           0.05s
+  ✓ it validates translated evidence and rejects unsafe gallery paths in the existing admin                      0.11s
+  ✓ it rejects active svg uploads and directory traversal                                                        0.05s
+   PASS  Tests\Feature\ConsultancyInquiryTest
+  ✓ it returns JSON API errors when clients omit or request an HTML accept header                                0.06s
+  ✓ it restricts the preserved Filament panel to administrators in production                                    0.05s
+  ✓ it stores a commercial inquiry and history without fingerprint data                                          0.07s
+  ✓ it requires privacy acknowledgement and rejects honeypot submissions                                         0.04s
+  ✓ it preserves specific mobile maintenance and agency service interests                                        0.08s
+  ✓ it validates audit URLs without requesting them                                                              0.05s
+  ✓ it stores a replayed request once and does not repeat its notification dispatch                              0.08s
+  ✓ it rejects malformed replay keys and unsupported markets                                                     0.06s
+  ✓ it does not offer notification retry when only a log mailer is configured                                    0.06s
+  ✓ it records transport acceptance and skips accepted recipients on a sequential retry                          0.05s
+  ✓ it accepts a minimal website review and preserves optional objectives                                        0.06s
+  ✓ it rejects forged pipeline fields and attribution keys from public callers                                   0.05s
+  ✓ it preserves the legacy contact contract                                                                     0.05s
+  ✓ it keeps a saved inquiry when notification dispatch fails                                                    0.06s
+  ✓ it requires authentication and admin authorization for leads                                                 0.05s
+  ✓ it updates the pipeline with history and separates currency totals                                           0.06s
+  ✓ it requires currency when setting a lead value                                                               0.04s
+  ✓ it exports only to an authenticated admin and neutralizes spreadsheet formulas                               0.05s
+  ✓ it queues only after durable storage when notifications are enabled                                          0.05s
+   PASS  Tests\Feature\ExampleTest
+  ✓ the application returns a successful response                                                                0.06s
+   PASS  Tests\Feature\FilamentInquiryTest
+  ✓ it requires an administrator for both inquiry pages                                                          0.05s
+  ✓ it shows escaped, read-only inquiry details without dispatching notifications                                0.31s
+  ✓ it searches and filters the pipeline and excludes deleted inquiries                                          0.60s
+   PASS  Tests\Feature\InquiryMailTest
+  ✓ it renders escaped localized multipart confirmations with the approved logo and no customer message with ('… 0.07s
+  ✓ it renders escaped localized multipart confirmations with the approved logo and no customer message with ('… 0.05s
+  ✓ it renders escaped localized multipart confirmations with the approved logo and no customer message with ('… 0.04s
+  ✓ it renders escaped localized multipart confirmations with the approved logo and no customer message with ('… 0.05s
+  ✓ it renders escaped localized multipart confirmations with the approved logo and no customer message with ('… 0.05s
+  ✓ it renders escaped localized multipart confirmations with the approved logo and no customer message with ('… 0.05s
+  ✓ it renders escaped localized multipart confirmations with the approved logo and no customer message with ('… 0.04s
+  ✓ it renders escaped localized multipart confirmations with the approved logo and no customer message with ('… 0.04s
+  ✓ it renders escaped localized multipart confirmations with the approved logo and no customer message with ('… 0.05s
+  ✓ it renders escaped localized multipart confirmations with the approved logo and no customer message with ('… 0.05s
+  ✓ it renders escaped localized multipart confirmations with the approved logo and no customer message with ('… 0.05s
+  ✓ it renders escaped localized multipart confirmations with the approved logo and no customer message with ('… 0.05s
+  ✓ it uses the validated requester as owner reply-to while retaining the professional sender                    0.05s
+  ✓ it sends an HTML and plain-text alternative with an inline logo and no remote tracking image                 0.05s
+  ✓ it retains the saved lead on a partial delivery failure and retries only the missing message                 0.05s
+   PASS  Tests\Feature\ProfessionalContactTest
+  ✓ localized confirmation signatures render without sending email                                               0.06s
+  ✓ public profile matches the owner approved shared contact source                                              0.04s
+   PASS  Tests\Feature\SecurityHeadersTest
+  ✓ private panel does not send initials or fetch external fonts                                                 0.12s
+  ✓ https public origin generates secure filament modules behind http ingress                                    0.23s
+  ✓ private responses have scoped observation headers                                                            0.20s
+   PASS  Tests\Feature\TestimonialWorkflowTest
+  ✓ it denies guests and ordinary users and closes legacy CMS bypasses                                           0.10s
+  ✓ it preserves legacy drafts and never infers publication consent from old flags                               0.08s
+  ✓ it manages draft edits, search, review, verification, approved consent and publication in Filament           7.89s
+  ✓ it permits only reviewed locales and in-scope media until withdrawal                                         0.18s
+  ✓ it fails closed on missing consent evidence and excludes rejected drafts                                     0.11s
+  ✓ it rejects public contact details, scripts and disguised image uploads                                       0.08s
+  Tests:    69 passed (579 assertions)
+  Duration: 15.92s

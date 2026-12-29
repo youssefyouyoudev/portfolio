@@ -1,0 +1,56 @@
+[
+  {
+    "lang": "en",
+    "width": 1440,
+    "theme": "light",
+    "changedPixelPercent": 0.7339506172839506,
+    "before": {
+      "x": 109,
+      "y": 227.34375,
+      "width": 658.5972900390625,
+      "height": 163.03125
+    },
+    "after": {
+      "x": 109,
+      "y": 227.34375,
+      "width": 658.5972900390625,
+      "height": 163.03125
+    }
+  },
+  {
+    "lang": "fr",
+    "width": 768,
+    "theme": "dark",
+    "changedPixelPercent": 2.6168981481481484,
+    "before": {
+      "x": 61.234375,
+      "y": 154.6875,
+      "width": 350.09375,
+      "height": 86.9375
+    },
+    "after": {
+      "x": 61.234375,
+      "y": 154.6875,
+      "width": 350.09375,
+      "height": 86.9375
+    }
+  },
+  {
+    "lang": "ar",
+    "width": 390,
+    "theme": "dark",
+    "changedPixelPercent": 2.3404558404558404,
+    "before": {
+      "x": 19.5,
+      "y": 159,
+      "width": 336,
+      "height": 95.15625
+    },
+    "after": {
+      "x": 19.5,
+      "y": 159,
+      "width": 336,
+      "height": 95.15625
+    }
+  }
+]

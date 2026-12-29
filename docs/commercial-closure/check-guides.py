@@ -3,16 +3,16 @@ import argparse
 import json
 import re
 from pathlib import Path
-from urllib.request import urlopen
+import requests
 from xml.etree import ElementTree
 
 from bs4 import BeautifulSoup
 
 
 def html(origin, path):
-    with urlopen(origin + path, timeout=20) as response:
-        assert response.status == 200 and response.url == origin + path, path
-        return BeautifulSoup(response.read(), "html.parser")
+    with requests.get(origin + path, timeout=20) as response:
+        assert response.status_code == 200 and response.url == origin + path, path
+        return BeautifulSoup(response.content, "html.parser")
 
 
 def verify(live_origin):
@@ -26,8 +26,8 @@ def verify(live_origin):
     titles, descriptions = set(), set()
     internal_links = set()
     if live_origin:
-        with urlopen(live_origin + "/sitemap.xml", timeout=20) as sitemap:
-            locations = [entry.text for entry in ElementTree.parse(sitemap).findall(".//{*}loc")]
+        with requests.get(live_origin + "/sitemap.xml", timeout=20) as sitemap:
+            locations = [entry.text for entry in ElementTree.fromstring(sitemap.content).findall(".//{*}loc")]
     for lang, prefix in [("en", ""), ("fr", "/fr"), ("ar", "/ar")]:
         directory = html(live_origin, prefix + "/blog") if live_origin else None
         for article in guides:

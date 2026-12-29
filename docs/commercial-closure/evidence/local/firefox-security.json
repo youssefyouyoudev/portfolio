@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "script-src-elem-inline": 23
+  },
+  "hosts": [
+    "127.0.0.1",
+    "api.youssefyouyou.com"
+  ],
+  "storage": {
+    "local": [
+      "yy-analytics-decided",
+      "yy-analytics-consent"
+    ],
+    "session": [
+      "youssef_chat_messages"
+    ]
+  },
+  "errors": []
+}

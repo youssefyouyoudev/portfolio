@@ -1,0 +1,5 @@
+Running 3 tests using 1 worker
+  ok 1 tests\consultancy-profile.spec.ts:5:1 › consultancy profiles and downloads are localized, crawlable and retain legacy paths (4.3s)
+  ok 2 tests\consultancy-profile.spec.ts:20:1 › professional profile remains accessible and fits mobile layouts in all languages and themes (13.7s)
+  ok 3 tests\consultancy-profile.spec.ts:25:1 › a profile download needs no legacy visitor tracking request (3.5s)
+  3 passed (44.0s)

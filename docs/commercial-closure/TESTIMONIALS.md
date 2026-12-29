@@ -40,3 +40,6 @@ Accepteriez-vous de raconter un moment du projet qui a compté pour votre équip
 **العربية**
 
 هل تودون مشاركة تجربة محددة من المشروع كانت مهمة لفريقكم؟ يسعدني أن تذكروا مثالًا عمليًا وأي قيود واجهتموها. سأرسل النص وأي ترجمة إليكم للمراجعة قبل النشر. يرجى توضيح ما إذا كنتم تسمحون بعرض الاسم والصفة المهنية واسم الشركة والمشروع على موقع youssefyouyou.com. سأطلب موافقة منفصلة على رابط الشركة والصورة والشعار. يمكنكم الرفض أو سحب الموافقة في أي وقت بمراسلتي على contact@youssefyouyou.com.
+
+
+**DEPLOYED AND VERIFIED** on 29 December. The additive migration ran in batch 4. Production access, the listing and opening and closing the editor passed with an authenticated account. Three public locale feeds returned 200 with private no-store headers. Anonymous administrative navigation redirected to login. Creation, approvals, uploads and withdrawal were exercised on isolated storage and SQLite only. No production testimonial was entered, modified or published during verification. See [panel evidence](evidence/filament-smoke.json) and [isolated tests](evidence/laravel-panel.txt).

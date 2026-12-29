@@ -1,0 +1,62 @@
+[
+  {
+    "preset": "mobile",
+    "run": 1,
+    "failed": [
+      "inspector-issues"
+    ],
+    "types": [
+      "Content security policy"
+    ]
+  },
+  {
+    "preset": "mobile",
+    "run": 2,
+    "failed": [
+      "inspector-issues"
+    ],
+    "types": [
+      "Content security policy"
+    ]
+  },
+  {
+    "preset": "mobile",
+    "run": 3,
+    "failed": [
+      "inspector-issues"
+    ],
+    "types": [
+      "Content security policy"
+    ]
+  },
+  {
+    "preset": "desktop",
+    "run": 1,
+    "failed": [
+      "inspector-issues"
+    ],
+    "types": [
+      "Content security policy"
+    ]
+  },
+  {
+    "preset": "desktop",
+    "run": 2,
+    "failed": [
+      "inspector-issues"
+    ],
+    "types": [
+      "Content security policy"
+    ]
+  },
+  {
+    "preset": "desktop",
+    "run": 3,
+    "failed": [
+      "inspector-issues"
+    ],
+    "types": [
+      "Content security policy"
+    ]
+  }
+]

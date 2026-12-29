@@ -53,3 +53,6 @@ The localization deduction recognizes the lack of independent native-reader sign
 - From the repository root, `rtk proxy python docs/commercial-closure/check-guides.py` passed for 30 unique titles and descriptions, required text, service slugs, approved project references and HTTPS reference formats. It needs Python 3 and BeautifulSoup.
 - The local production build passed `rtk proxy python docs/commercial-closure/check-guides.py --origin http://127.0.0.1:3155`. All 30 pages appeared once each in the sitemap. All 54 distinct internal destinations returned 200 without redirects. Server HTML checks without JavaScript covered blog discovery, direction, headings, descriptions, canonical and language links, project and service links, inquiry paths, Article and BreadcrumbList nodes, author and date. Supply the release origin for the equivalent production check.
 - After launch, compare Search Console impressions, clicks and CTR by guide and language over equal 28-day windows. Compare consented inquiry completions separately. Retain small samples as counts and avoid claims of causality.
+
+
+**DEPLOYED AND VERIFIED.** Each of the 30 guide editions and 54 distinct internal destinations passed the public HTML check on the canonical www host. The guide CTA remains localized. External buyer response and independent linguistic review have not been measured.

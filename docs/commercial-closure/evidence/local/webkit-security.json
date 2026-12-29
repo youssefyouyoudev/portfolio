@@ -1,0 +1,16 @@
+{
+  "counts": {
+    "script-src-elem-inline": 23
+  },
+  "hosts": [
+    "127.0.0.1"
+  ],
+  "storage": {
+    "local": [
+      "yy-analytics-decided",
+      "yy-analytics-consent"
+    ],
+    "session": []
+  },
+  "errors": []
+}
