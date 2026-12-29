@@ -97,7 +97,21 @@ for(const [i,lang] of langs.entries()) for(const theme of ["light","dark"]) for(
       await fits(page);
     }
     if(j===2) for (const href of ["mailto:","tel:","https://wa.me/"])await expect(page.locator('a[href^="'+href+'"]').first()).toBeAttached();
-    if(j===0&&i===1&&theme==="light")await shot(page,name+"-guide");
+    if(j===0) {
+      await expect(page.locator(".yy-chat-launcher")).toHaveCount(0);
+      const open=page.locator('article button[aria-haspopup=dialog]');
+      await expect(open).toBeVisible();
+      expect(await open.evaluate(e=>getComputedStyle(e).position)).not.toBe("fixed");
+      if(i===1&&theme==="light")await shot(page,name+"-guide");
+      await open.press("Enter");
+      const dialog=page.locator('section[role=dialog]:visible');
+      await expect(dialog).toBeVisible();
+      await expect(dialog.locator("header button").first()).toBeFocused();
+      await page.keyboard.press("Escape");
+      await expect(dialog).toHaveCount(0);
+      await expect(open).toBeFocused();
+      await fits(page);
+    }
     expect(errors).toEqual([]);
   });
 }

@@ -43,12 +43,22 @@ function quickPrompt(action: string) {
   }[action] ?? action;
 }
 
-export function ChatWidget({initialOpen=false}:{initialOpen?:boolean}={}) {
+export function ChatWidget({initialOpen=false,onDismiss}:{initialOpen?:boolean;onDismiss?:()=>void}={}) {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const listRef = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(true);
   const [open, setOpen] = useState(initialOpen);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!onDismiss) return;
+    closeButton.current?.focus({ preventScroll: true });
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onDismiss();
+    };
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
+  }, [onDismiss]);
   const [input, setInput] = useState("");
   const [sessionId, setSessionId] = useState(() => (typeof window !== "undefined" ? localStorage.getItem(sessionIdKey) ?? "" : ""));
   const [messages, setMessages] = useState<ChatMessage[]>(() => {
@@ -216,8 +226,9 @@ export function ChatWidget({initialOpen=false}:{initialOpen?:boolean}={}) {
                 </div>
                 <button
                   type="button"
-                  onClick={() => setOpen(false)}
-                  aria-label="Close chatbot"
+                  ref={closeButton}
+                  onClick={onDismiss ?? (() => setOpen(false))}
+                  aria-label={pathname.startsWith("/ar")?"إغلاق المساعد":pathname.startsWith("/fr")?"Fermer l’assistant":"Close chatbot"}
                   className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-emerald-200/80 bg-white/80 text-slate-700 transition hover:border-emerald-400/50 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200"
                 >
                   <ChevronDown size={18} />
@@ -317,7 +328,7 @@ export function ChatWidget({initialOpen=false}:{initialOpen?:boolean}={}) {
 
       <button
         type="button"
-        onClick={() => setOpen((value) => !value)}
+        onClick={onDismiss ?? (() => setOpen((value) => !value))}
         aria-label="Open Youssef AI assistant chatbot"
         className="group relative grid h-16 w-16 place-items-center rounded-full border border-emerald-300/30 bg-slate-950 text-emerald-100 shadow-[0_20px_70px_rgba(34,211,238,.28)] transition hover:-translate-y-1 hover:border-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
       >

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Frame } from "./Frame";
+import { LazyChat } from "@/components/chatbot/LazyChat";
 import { JsonLd } from "@/components/seo/JsonLd";
 import articles from "@/content/buyer-guides.json";
 import { commercialServices, copy, localeIndex, localePath, type Locale } from "@/lib/consultancy";
@@ -101,6 +102,7 @@ export function BuyerGuide({ locale, slug }: { locale: Locale; slug: string }) {
         <Link href={localePath(locale, "/services/" + service)}>{offering.title[localeIndex(locale)]}</Link>
         <Link href={localePath(locale, "/pricing")}>{prices}</Link>
         <Link href={inquiryPath(locale, offering.type)} className="yy-button">{text.cta}</Link>
+        <LazyChat guideLabel={["Ask the AI assistant", "Poser une question à l’assistant IA", "اسأل مساعد الذكاء الاصطناعي"][localeIndex(locale)]}/>
       </div>
     </article>
   </Frame>;
