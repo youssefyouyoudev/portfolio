@@ -7,8 +7,19 @@ use Illuminate\Validation\Rule;
 
 class ContactRequest extends FormRequest
 {
+    private const LEGACY_FIELDS = 'landing_page,referrer,utm_source,utm_medium,utm_campaign,utm_content,utm_term';
+
     protected function prepareForValidation(): void
     {
+        // A form opened before the consent rollout can include free-form campaign
+        // values. Discard the known flat payload while measurement is off.
+        // Unknown keys and nested requests still go through the strict rules.
+        $tags = $this->input('attribution');
+        if (! config('measurement.attribution_enabled') && is_array($tags)
+            && ! array_diff(array_keys($tags), explode(',', self::LEGACY_FIELDS))) {
+            $this->merge(['attribution' => null]);
+        }
+
         // Only this bounded header may supply the replay key; public pipeline fields remain ignored.
         if ($this->header('Idempotency-Key') !== null) {
             $this->merge(['submission_key' => $this->header('Idempotency-Key')]);
@@ -61,7 +72,7 @@ class ContactRequest extends FormRequest
 
     private function attributionRules(): array
     {
-        $fields = 'landing_page,referrer,utm_source,utm_medium,utm_campaign,utm_content,utm_term';
+        $fields = self::LEGACY_FIELDS;
         $rules = ['attribution' => ['nullable', 'array:'.$fields.',first_touch,last_touch']];
         foreach (['attribution', 'attribution.first_touch', 'attribution.last_touch'] as $prefix) {
             if ($prefix !== 'attribution') {

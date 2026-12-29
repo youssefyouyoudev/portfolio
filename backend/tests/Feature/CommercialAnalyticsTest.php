@@ -44,7 +44,25 @@ it('does not retain submitted attribution unless explicitly enabled', function (
     expect(ContactMessage::sole()->attribution)->toBeNull();
 });
 
+it('accepts a stale form without retaining legacy campaign data or bypassing consent', function () {
+    config(['measurement.attribution_enabled' => false]);
+    $payload = $this->payload + ['attribution' => [
+        'landing_page' => '/fr/start-project',
+        'referrer' => 'https://source.example.test',
+        'utm_campaign' => 'Launch / December',
+        'utm_term' => 'solution métier',
+    ]];
+    $this->postJson('/api/contact', array_replace($payload, ['privacy_acknowledged' => false]))
+        ->assertUnprocessable()->assertJsonValidationErrors('privacy_acknowledged');
+    $this->postJson('/api/contact', $payload)->assertCreated();
+    expect(ContactMessage::sole()->attribution)->toBeNull();
+    config(['measurement.attribution_enabled' => true]);
+    $this->postJson('/api/contact', $payload)->assertUnprocessable()->assertJsonValidationErrors('attribution.utm_campaign');
+    $this->assertDatabaseCount('contact_messages', 1);
+});
+
 it('blocks private or unbounded attribution', function (string $field, string $value) {
+    config(['measurement.attribution_enabled' => true]);
     $tags = ['first_touch' => [$field => $value, ...($field === 'landing_page' ? [] : ['landing_page' => '/'])]];
     $this->postJson('/api/contact', $this->payload + ['attribution' => $tags])->assertUnprocessable();
     $this->assertDatabaseCount('contact_messages', 0);
