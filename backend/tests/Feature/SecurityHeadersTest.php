@@ -6,6 +6,17 @@ use Tests\TestCase;
 
 class SecurityHeadersTest extends TestCase
 {
+    public function test_private_panel_does_not_send_initials_or_fetch_external_fonts(): void
+    {
+        $panel = \Filament\Facades\Filament::getPanel('admin');
+        $avatar = app($panel->getDefaultAvatarProvider());
+        $first = $avatar->get(new \App\Models\User(['name' => 'First']));
+        $this->assertStringStartsWith('data:image/svg+xml;base64,', $first);
+        $this->assertSame($first, $avatar->get(new \App\Models\User(['name' => 'Second'])));
+        $this->assertSame('', $panel->getFontHtml()->toHtml());
+        $this->get('/admin/login')->assertOk()->assertDontSee('fonts.bunny.net', false);
+    }
+
     public function test_https_public_origin_generates_secure_filament_modules_behind_http_ingress(): void
     {
         config(['app.url' => 'https://api.youssefyouyou.com']);

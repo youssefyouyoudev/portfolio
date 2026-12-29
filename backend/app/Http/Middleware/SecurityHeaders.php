@@ -21,8 +21,8 @@ final class SecurityHeaders
         $policy = $json
             ? "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'"
             : "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; "
-                ."script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.bunny.net; "
-                ."font-src 'self' data: https://fonts.bunny.net; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:";
+                ."script-src 'self'; style-src 'self' 'unsafe-inline'; "
+                ."font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:";
         $headers->set('Content-Security-Policy-Report-Only', $policy.'; report-to csp');
         $headers->set('Reporting-Endpoints', 'csp="/csp-report"');
         $headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
